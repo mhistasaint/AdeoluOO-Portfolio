@@ -113,14 +113,14 @@ export default function TestimonialsSection() {
   const current = testimonials[currentIndex];
 
   return (
-    <section id="testimonials" className="py-24 border-t border-[#262626] relative overflow-hidden bg-[#0B0B0B]">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-12">
+    <section id="testimonials" className="py-12 sm:py-16 md:py-24 border-t border-[#262626] relative overflow-hidden bg-[#0B0B0B]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12">
         {/* Section Header (Left-Aligned) */}
-        <div className="space-y-3 mb-16 sm:mb-20">
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-white">
+        <div className="space-y-2 sm:space-y-3 mb-10 sm:mb-16 md:mb-20">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-white">
             Client Testimonials
           </h2>
-          <p className="text-sm text-[#8E8E8E] max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#8E8E8E] max-w-2xl leading-relaxed">
             Direct feedback from founders, creative directors, and brands that built their visual presence with Adeolu.
           </p>
         </div>
@@ -143,7 +143,7 @@ export default function TestimonialsSection() {
               className="w-full flex flex-col items-center"
             >
               {/* Top Avatar Badge */}
-              <div className="w-16 h-16 rounded-full bg-[#132A18] border border-[#22FF00]/20 flex items-center justify-center shadow-[0_0_24px_rgba(34,255,0,0.12)]">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#132A18] border border-[#22FF00]/20 flex items-center justify-center shadow-[0_0_24px_rgba(34,255,0,0.12)]">
                 {current.avatarImage ? (
                   <img
                     src={current.avatarImage}
@@ -151,35 +151,35 @@ export default function TestimonialsSection() {
                     className="w-full h-full object-cover rounded-full"
                   />
                 ) : (
-                  <span className="font-bold text-lg text-[#22FF00] tracking-tight">
+                  <span className="font-bold text-base sm:text-lg text-[#22FF00] tracking-tight">
                     {current.initials}
                   </span>
                 )}
               </div>
 
               {/* Client Info */}
-              <div className="mt-4 text-center">
-                <div className="text-lg font-bold text-white tracking-tight">
+              <div className="mt-3.5 sm:mt-4 text-center">
+                <div className="text-base sm:text-lg font-bold text-white tracking-tight">
                   {current.author}
                 </div>
-                <div className="text-xs font-medium text-[#22FF00] mt-1 tracking-normal">
+                <div className="text-xs font-medium text-[#22FF00] mt-0.5 sm:mt-1 tracking-normal">
                   {current.brand}
                 </div>
               </div>
 
               {/* Flanked Quote Row with Low-Profile Chevron Arrows */}
-              <div className="mt-10 sm:mt-12 w-full flex items-center justify-between gap-4 sm:gap-8">
+              <div className="mt-6 sm:mt-10 md:mt-12 w-full flex items-center justify-between gap-1 sm:gap-4 md:gap-8">
                 <button
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous testimonial"
-                  className="p-2 text-[#8E8E8E] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] rounded-full shrink-0"
+                  className="p-1.5 sm:p-2 text-[#8E8E8E] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] rounded-full shrink-0"
                 >
                   <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
 
-                <div className="flex-1 max-w-2xl px-2 sm:px-6">
-                  <p className="text-xl sm:text-2xl md:text-[1.6rem] italic font-normal leading-relaxed text-[#F5F5F5] text-center">
+                <div className="flex-1 max-w-2xl px-1 sm:px-6">
+                  <p className="text-base sm:text-xl md:text-2xl lg:text-[1.6rem] italic font-normal leading-relaxed text-[#F5F5F5] text-center">
                     &ldquo;{current.quote}&rdquo;
                   </p>
                 </div>
@@ -188,7 +188,7 @@ export default function TestimonialsSection() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next testimonial"
-                  className="p-2 text-[#8E8E8E] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] rounded-full shrink-0"
+                  className="p-1.5 sm:p-2 text-[#8E8E8E] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] rounded-full shrink-0"
                 >
                   <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
@@ -198,7 +198,7 @@ export default function TestimonialsSection() {
 
           {/* Pagination Indicators (Active Elongated Pill, Inactive Dots) */}
           <div
-            className="mt-12 flex items-center justify-center gap-2"
+            className="mt-8 sm:mt-12 flex items-center justify-center gap-2"
             role="tablist"
             aria-label="Testimonial pagination"
           >

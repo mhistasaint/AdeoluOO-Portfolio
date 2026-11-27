@@ -61,13 +61,13 @@ const metrics: MetricItem[] = [
 
 export default function MetricsStrip() {
   return (
-    <section className="py-16 px-6 max-w-7xl mx-auto">
+    <section className="py-10 sm:py-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6 }}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+        className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
       >
         {metrics.map((item, index) => {
           const Icon = item.icon;
@@ -79,20 +79,20 @@ export default function MetricsStrip() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ y: -4 }}
-              className="p-6 rounded-2xl bg-[#161616] border border-[#262626] hover:border-[#22FF00]/40 transition-all duration-300 flex flex-col justify-between min-h-[175px] group shadow-lg"
+              className="p-3.5 sm:p-5 md:p-6 rounded-2xl bg-[#161616] border border-[#262626] hover:border-[#22FF00]/40 transition-all duration-300 flex flex-col justify-between min-h-[140px] sm:min-h-[160px] md:min-h-[175px] group shadow-lg"
             >
               {/* Top row: Label + Muted icon badge */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-mono font-semibold tracking-wider text-[#A3A3A3] uppercase">
+                <span className="text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider text-[#A3A3A3] uppercase line-clamp-1">
                   {item.label}
                 </span>
-                <div className="w-8 h-8 rounded-full bg-[#111111] border border-[#262626] flex items-center justify-center text-[#8E8E8E] group-hover:text-[#22FF00] group-hover:border-[#22FF00]/40 transition-colors">
-                  <Icon className="w-4 h-4" />
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#111111] border border-[#262626] flex items-center justify-center text-[#8E8E8E] group-hover:text-[#22FF00] group-hover:border-[#22FF00]/40 transition-colors shrink-0">
+                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
               </div>
 
               {/* Big Stat Value */}
-              <div className="my-3 text-4xl sm:text-5xl font-extrabold tracking-[-0.04em]">
+              <div className="my-1.5 sm:my-3 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-[-0.04em]">
                 {item.valueHighlight ? (
                   <>
                     {item.valueHighlight.prefix && (
@@ -111,7 +111,7 @@ export default function MetricsStrip() {
               </div>
 
               {/* Description */}
-              <p className="text-xs text-[#8E8E8E] font-medium leading-relaxed">
+              <p className="text-[11px] sm:text-xs text-[#8E8E8E] font-medium leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {item.description}
               </p>
             </motion.div>

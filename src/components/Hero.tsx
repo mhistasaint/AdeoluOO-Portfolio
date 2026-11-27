@@ -96,9 +96,9 @@ export default function Hero() {
       </motion.div>
 
       {/* ── Main Hero Content Layout (Headline, Bio, AdeoluOO, Tagline) ── */}
-      <div className="relative z-30 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-6 sm:px-12 pt-[96px] pb-5 sm:pb-7 w-full">
+      <div className="relative z-30 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-4 sm:px-6 md:px-12 pt-[76px] sm:pt-[96px] pb-4 sm:pb-5 md:pb-7 w-full">
         {/* Mid-screen copy: Headline (left) & Bio + CTA (right) */}
-        <div className="mt-auto mb-6 sm:mb-8 pt-20 sm:pt-28 md:pt-[18vh] grid grid-cols-1 md:grid-cols-12 items-start md:items-start gap-8 [text-shadow:0_2px_24px_rgba(0,0,0,0.65)]">
+        <div className="mt-auto mb-4 sm:mb-6 md:mb-8 pt-10 sm:pt-16 md:pt-[18vh] grid grid-cols-1 md:grid-cols-12 items-start md:items-start gap-4 sm:gap-6 md:gap-8 [text-shadow:0_2px_24px_rgba(0,0,0,0.65)]">
           {/* Left — strictly two-line headline top-aligned with right bio */}
           <motion.div
             initial={{ opacity: 0, y: -24 }}
@@ -106,9 +106,9 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.15, ease: EASE_ENTRANCE }}
             className="md:col-span-6 lg:col-span-5"
           >
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold leading-[1.1] tracking-[-0.04em] text-white">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold leading-[1.12] sm:leading-[1.1] tracking-[-0.04em] text-white">
               <span className="block md:whitespace-nowrap">Visual Designer &</span>
-              <span className="block md:whitespace-nowrap mt-1">Creative Strategist</span>
+              <span className="block md:whitespace-nowrap mt-0.5 sm:mt-1">Creative Strategist</span>
             </h1>
           </motion.div>
 
@@ -119,17 +119,17 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.28, ease: EASE_ENTRANCE }}
             className="max-w-[24rem] md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9 md:max-w-[26rem] md:justify-self-end flex flex-col md:items-end"
           >
-            <p className="text-[clamp(0.9rem,1.05vw,1.05rem)] font-medium leading-[1.5] text-white">
+            <p className="text-xs sm:text-sm md:text-base font-medium leading-[1.5] text-white">
               {brandData.brand.description}
             </p>
 
-            <div className="mt-7">
+            <div className="mt-4 sm:mt-6 md:mt-7">
               <MagneticButton
                 href="#work"
-                className="group inline-flex rounded-full bg-[#22FF00] py-2 pl-2 pr-6 text-[15px] font-semibold tracking-[-0.01em] text-[#0B0B0B] [text-shadow:none] shadow-[0_0_30px_-6px_rgba(34,255,0,0.75)] transition-[background-color,box-shadow] hover:bg-[#00FF2A] hover:shadow-[0_0_44px_-6px_rgba(34,255,0,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                className="group inline-flex items-center rounded-full bg-[#22FF00] py-2 px-4 sm:py-2.5 sm:pl-2.5 sm:pr-6 text-xs sm:text-sm md:text-[15px] font-semibold tracking-[-0.01em] text-[#0B0B0B] [text-shadow:none] shadow-[0_0_25px_-6px_rgba(34,255,0,0.75)] transition-[background-color,box-shadow] hover:bg-[#00FF2A] hover:shadow-[0_0_40px_-6px_rgba(34,255,0,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#0B0B0B]">
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                <span className="flex h-7 w-7 sm:h-8 sm:w-8 md:h-9 md:w-9 items-center justify-center rounded-full bg-white text-[#0B0B0B] mr-2 sm:mr-3">
+                  <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
                 Explore my works
               </MagneticButton>
@@ -178,7 +178,7 @@ export default function Hero() {
                 </text>
               </svg>
 
-              <p className="mt-1 sm:mt-1.5 w-full flex justify-end gap-[0.45em] text-xs sm:text-base md:text-[clamp(1rem,2.1vw,2.1rem)] font-semibold tracking-[-0.03em] text-right">
+              <p className="mt-1 sm:mt-1.5 w-full flex justify-end gap-[0.45em] text-[11px] sm:text-sm md:text-[clamp(1rem,2.1vw,2.1rem)] font-semibold tracking-[-0.03em] text-right">
                 {TAGLINE.map(({ word, className }) => (
                   <span key={word} className={className}>
                     {word}

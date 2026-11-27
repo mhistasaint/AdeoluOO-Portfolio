@@ -58,20 +58,20 @@ export default function Header() {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 sm:px-12">
+      <div className="relative mx-auto flex h-16 sm:h-20 max-w-[1440px] items-center justify-between px-4 sm:px-6 md:px-12">
         {/* Left: Green circular ao monogram + Adeolu OO wordmark */}
         <a
           href="#home"
           onClick={() => setActive('#home')}
-          className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+          className="flex items-center gap-2.5 sm:gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
           aria-label={`${brandData.brand.name} - Home`}
         >
           <img
             src="/images/logo-mark.svg?v=2"
             alt="ao monogram"
-            className="w-9 h-9 object-contain shrink-0 group-hover:scale-105 transition-transform"
+            className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0 group-hover:scale-105 transition-transform"
           />
-          <span className="text-xl font-bold tracking-[-0.04em] text-white">
+          <span className="text-lg sm:text-xl font-bold tracking-[-0.04em] text-white">
             {brandData.brand.name}
           </span>
         </a>
@@ -129,7 +129,7 @@ export default function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden border-t border-[#262626] bg-[#0B0B0B]/95 backdrop-blur-xl px-6 py-5 flex flex-col gap-2.5 overflow-hidden"
+            className="md:hidden border-t border-[#262626] bg-[#0B0B0B]/95 backdrop-blur-xl px-4 sm:px-6 py-4 sm:py-5 flex flex-col gap-2.5 overflow-hidden"
           >
             {navLinks.map((link) => {
               const isActive = active === link.href;

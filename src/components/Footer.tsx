@@ -11,27 +11,27 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-[#0B0B0B] border-t border-[#262626] pt-16 pb-12 px-6 sm:px-12">
-      <div className="max-w-[1440px] mx-auto space-y-12">
+    <footer className="w-full bg-[#0B0B0B] border-t border-[#262626] py-10 sm:py-14 md:py-16 px-4 sm:px-6 md:px-12">
+      <div className="max-w-[1440px] mx-auto space-y-8 sm:space-y-12">
         {/* Main Footer Row */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 sm:gap-8">
           {/* Left: Brand Monogram + Title */}
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-3">
             <a
               href="#home"
-              className="flex items-center gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] rounded-full"
+              className="flex items-center gap-3 sm:gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] rounded-full"
               aria-label="Adeolu OO - Back to top"
             >
               <img
                 src="/images/logo-mark.svg?v=2"
                 alt="ao monogram"
-                className="w-10 h-10 object-contain shrink-0"
+                className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
               />
               <div className="space-y-0.5">
-                <span className="block text-lg font-bold tracking-[-0.03em] text-white">
+                <span className="block text-base sm:text-lg font-bold tracking-[-0.03em] text-white">
                   Adeolu OO
                 </span>
-                <span className="block text-xs font-medium text-[#8E8E8E] tracking-tight">
+                <span className="block text-[11px] sm:text-xs font-medium text-[#8E8E8E] tracking-tight">
                   Creative Strategist &amp; Visual Designer
                 </span>
               </div>
@@ -41,13 +41,13 @@ export default function Footer() {
           {/* Center: Clean Nav Links */}
           <nav
             aria-label="Footer Navigation"
-            className="flex flex-wrap items-center gap-6 sm:gap-8"
+            className="flex flex-wrap items-center gap-4 sm:gap-6 md:gap-8"
           >
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-sm font-medium text-[#A3A3A3] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] rounded-md px-1 py-0.5"
+                className="text-xs sm:text-sm font-medium text-[#A3A3A3] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] rounded-md px-1 py-0.5"
               >
                 {link.label}
               </a>
@@ -55,12 +55,12 @@ export default function Footer() {
           </nav>
 
           {/* Right: Circular Dark Social / Connect Buttons */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             {/* Email */}
             <a
               href="mailto:adeolu@adeolu.design"
               aria-label="Send Email"
-              className="w-10 h-10 rounded-full bg-[#161616] border border-[#262626] text-[#A3A3A3] hover:text-[#22FF00] hover:border-[#22FF00]/50 hover:bg-[#111111] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#161616] border border-[#262626] text-[#A3A3A3] hover:text-[#22FF00] hover:border-[#22FF00]/50 hover:bg-[#111111] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
             >
               <Mail className="w-4 h-4" />
             </a>
@@ -71,9 +71,9 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram Profile"
-              className="w-10 h-10 rounded-full bg-[#161616] border border-[#262626] text-[#A3A3A3] hover:text-[#22FF00] hover:border-[#22FF00]/50 hover:bg-[#111111] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#161616] border border-[#262626] text-[#A3A3A3] hover:text-[#22FF00] hover:border-[#22FF00]/50 hover:bg-[#111111] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
             >
-              <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
+              <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" strokeLinecap="round" strokeWidth="2.5" />
@@ -86,9 +86,9 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="X Profile"
-              className="w-10 h-10 rounded-full bg-[#161616] border border-[#262626] text-[#A3A3A3] hover:text-[#22FF00] hover:border-[#22FF00]/50 hover:bg-[#111111] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#161616] border border-[#262626] text-[#A3A3A3] hover:text-[#22FF00] hover:border-[#22FF00]/50 hover:bg-[#111111] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
             >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
               </svg>
             </a>
@@ -99,9 +99,9 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn Profile"
-              className="w-10 h-10 rounded-full bg-[#161616] border border-[#262626] text-[#A3A3A3] hover:text-[#22FF00] hover:border-[#22FF00]/50 hover:bg-[#111111] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#161616] border border-[#262626] text-[#A3A3A3] hover:text-[#22FF00] hover:border-[#22FF00]/50 hover:bg-[#111111] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
             >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24">
                 <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
               </svg>
             </a>
@@ -112,9 +112,9 @@ export default function Footer() {
               target="_blank"
               rel="noreferrer"
               aria-label="TikTok Profile"
-              className="w-10 h-10 rounded-full bg-[#161616] border border-[#262626] text-[#A3A3A3] hover:text-[#22FF00] hover:border-[#22FF00]/50 hover:bg-[#111111] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#161616] border border-[#262626] text-[#A3A3A3] hover:text-[#22FF00] hover:border-[#22FF00]/50 hover:bg-[#111111] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
             >
-              <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24">
                 <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-1.01-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
               </svg>
             </a>
@@ -125,7 +125,7 @@ export default function Footer() {
         <div className="h-[1px] w-full bg-[#262626]" />
 
         {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-[11px] sm:text-xs font-medium">
           <p className="text-[#8E8E8E] tracking-tight text-center sm:text-left">
             &copy; {currentYear} Adeolu Olumide Oluwole. All rights reserved.
           </p>

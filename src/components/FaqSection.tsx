@@ -55,26 +55,26 @@ export default function FaqSection() {
   };
 
   return (
-    <section className="py-24 px-6 max-w-5xl mx-auto border-t border-[#262626]">
+    <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-5xl mx-auto border-t border-[#262626]">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6 }}
-        className="space-y-12"
+        className="space-y-8 sm:space-y-12"
       >
         {/* Section Header */}
-        <div className="space-y-4 text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-white">
+        <div className="space-y-3 sm:space-y-4 text-center max-w-2xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-white">
             Frequently Asked Questions
           </h2>
-          <p className="text-sm text-[#8E8E8E] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#8E8E8E] leading-relaxed">
             Direct answers to common questions regarding timelines, scope, deliverables, and booking a sprint.
           </p>
         </div>
 
         {/* Accordion List */}
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {faqs.map((faq, idx) => {
             const isOpen = openId === faq.id;
             return (
@@ -84,7 +84,7 @@ export default function FaqSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
-                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                className={`rounded-xl sm:rounded-2xl border transition-all duration-300 overflow-hidden ${
                   isOpen
                     ? 'bg-[#161616] border-[#22FF00]/50 shadow-[0_0_25px_rgba(34,255,0,0.12)]'
                     : 'bg-[#161616]/70 border-[#262626] hover:border-[#262626]'
@@ -94,19 +94,19 @@ export default function FaqSection() {
                   type="button"
                   onClick={() => toggle(faq.id)}
                   aria-expanded={isOpen}
-                  className="w-full p-6 text-left flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
                 >
                   <div className="space-y-1">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#22FF00]">
+                    <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#22FF00]">
                       0{idx + 1} / {faq.category}
                     </span>
-                    <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                    <h3 className="text-sm sm:text-base md:text-lg font-bold text-white tracking-tight">
                       {faq.question}
                     </h3>
                   </div>
 
                   <div
-                    className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 ${
                       isOpen
                         ? 'bg-[#22FF00] text-[#0B0B0B] border-[#22FF00] rotate-180'
                         : 'bg-[#111111] text-[#8E8E8E] border-[#262626]'
@@ -124,8 +124,8 @@ export default function FaqSection() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3, ease: 'easeInOut' }}
                     >
-                      <div className="px-6 pb-6 pt-2 border-t border-[#262626]/60">
-                        <p className="text-sm text-[#A3A3A3] leading-relaxed">
+                      <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-1 sm:pt-2 border-t border-[#262626]/60">
+                        <p className="text-xs sm:text-sm text-[#A3A3A3] leading-relaxed">
                           {faq.answer}
                         </p>
                       </div>
@@ -138,7 +138,7 @@ export default function FaqSection() {
         </div>
 
         {/* Quick Help Footer Card */}
-        <div className="p-6 rounded-2xl bg-[#161616] border border-[#262626] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-[#161616] border border-[#262626] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left">
           <p className="text-xs text-[#8E8E8E]">
             Have a distinct project requirement not covered here?
           </p>
