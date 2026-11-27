@@ -87,6 +87,12 @@ export default function Hero() {
             </div>
           )}
 
+          {/* Mobile & Tablet bottom-up fade overlay (lg:hidden) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 lg:hidden bg-[linear-gradient(to_top,#0B0B0B_0%,#0B0B0B_38%,rgba(11,11,11,0.75)_58%,transparent_80%)]"
+          />
+
           {/* Subtle bottom-only black gradient fade at the very bottom hem */}
           <div
             aria-hidden
