@@ -10,7 +10,7 @@ export default function GlobalSpotlight() {
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
-  const spotlightBg = useMotionTemplate`radial-gradient(650px circle at ${smoothX}px ${smoothY}px, rgba(34, 255, 0, 0.085), transparent 80%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(550px circle at ${smoothX}px ${smoothY}px, rgba(34, 255, 0, 0.24) 0%, rgba(34, 255, 0, 0.09) 35%, transparent 75%)`;
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -25,7 +25,7 @@ export default function GlobalSpotlight() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-30 overflow-hidden"
+      className="fixed inset-0 pointer-events-none z-30 overflow-hidden mix-blend-screen"
       style={{ background: spotlightBg }}
     />
   );
