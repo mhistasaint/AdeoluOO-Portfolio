@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
+import GlobalSpotlight from './components/GlobalSpotlight';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import MetricsStrip from './components/MetricsStrip';
@@ -28,17 +30,20 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B0B0B] text-[#FFFFFF] font-sans selection:bg-[#22FF00] selection:text-[#0B0B0B]">
-      <Header />
-      <Hero />
-      <MetricsStrip />
-      <ProjectGrid />
-      <AboutExperience />
-      <ToolsStack />
-      <TestimonialsSection />
-      <FaqSection />
-      <ContactSection />
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="never">
+      <div className="relative min-h-screen bg-[#0B0B0B] text-[#FFFFFF] font-sans selection:bg-[#22FF00] selection:text-[#0B0B0B]">
+        <GlobalSpotlight />
+        <Header />
+        <Hero />
+        <MetricsStrip />
+        <ProjectGrid />
+        <AboutExperience />
+        <ToolsStack />
+        <TestimonialsSection />
+        <FaqSection />
+        <ContactSection />
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

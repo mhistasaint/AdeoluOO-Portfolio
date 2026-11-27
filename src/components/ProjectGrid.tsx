@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import {
   projectsData,
@@ -16,40 +16,24 @@ export default function ProjectGrid() {
   const gridContainerRef = useRef<HTMLDivElement>(null);
 
   // Floating "View Case Study" cursor pill tracking (viewport coords)
-  const pillClientX = useMotionValue(-100);
-  const pillClientY = useMotionValue(-100);
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
 
   // Spring physics for butter-smooth cursor following
   const springConfig = { damping: 25, stiffness: 350, mass: 0.2 };
-  const cursorX = useSpring(pillClientX, springConfig);
-  const cursorY = useSpring(pillClientY, springConfig);
+  const cursorX = useSpring(mouseX, springConfig);
+  const cursorY = useSpring(mouseY, springConfig);
 
   // Track global mouse position for floating pill
   useEffect(() => {
-    const handleGlobalMouseMove = (e: MouseEvent) => {
-      pillClientX.set(e.clientX);
-      pillClientY.set(e.clientY);
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
     };
 
-    window.addEventListener('mousemove', handleGlobalMouseMove);
-    return () => window.removeEventListener('mousemove', handleGlobalMouseMove);
-  }, [pillClientX, pillClientY]);
-
-  // Mouse-tracking neon green spotlight across Projects area
-  const mouseX = useMotionValue(-1000);
-  const mouseY = useMotionValue(-1000);
-  const spotlightBg = useMotionTemplate`radial-gradient(600px circle at ${mouseX}px ${mouseY}px, rgba(34, 255, 0, 0.08), transparent 80%)`;
-
-  const handleSectionMouseMove = ({ currentTarget, clientX, clientY }: React.MouseEvent<HTMLElement>) => {
-    const { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
-  };
-
-  const handleSectionMouseLeave = () => {
-    mouseX.set(-1000);
-    mouseY.set(-1000);
-  };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, [mouseX, mouseY]);
 
   // Filter projects based on active tab
   const filteredProjects =
@@ -76,24 +60,7 @@ export default function ProjectGrid() {
   };
 
   return (
-    <section
-      id="work"
-      onMouseMove={handleSectionMouseMove}
-      onMouseLeave={handleSectionMouseLeave}
-      className="relative py-24 px-6 max-w-7xl mx-auto border-t border-[#262626] overflow-hidden"
-    >
-      {/* Mouse-Tracking Subtle Green Spotlight Across Projects (behind and across cards) */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
-        style={{ background: spotlightBg }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
-        style={{ background: spotlightBg }}
-      />
-
+    <section id="work" className="relative py-24 px-6 max-w-7xl mx-auto border-t border-[#262626]">
       {/* Floating "View Case Study" Cursor Pill */}
       <motion.div
         style={{

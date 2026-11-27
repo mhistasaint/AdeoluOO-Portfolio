@@ -1,0 +1,32 @@
+import { useEffect } from 'react';
+import { motion, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
+
+export default function GlobalSpotlight() {
+  const mouseX = useMotionValue(-1000);
+  const mouseY = useMotionValue(-1000);
+
+  // Smooth, organic trailing physics
+  const springConfig = { damping: 28, stiffness: 300, mass: 0.5 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+
+  const spotlightBg = useMotionTemplate`radial-gradient(650px circle at ${smoothX}px ${smoothY}px, rgba(34, 255, 0, 0.085), transparent 80%)`;
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, [mouseX, mouseY]);
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none z-30 overflow-hidden"
+      style={{ background: spotlightBg }}
+    />
+  );
+}

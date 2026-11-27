@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { brandData } from '../data/brandData';
 import MagneticButton from './MagneticButton';
@@ -17,7 +17,6 @@ export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const svgTextRef = useRef<SVGTextElement>(null);
   const [svgViewBox, setSvgViewBox] = useState('0 16 850 95');
-  const reduceMotion = useReducedMotion();
   const [portraitMissing, setPortraitMissing] = useState(false);
 
   useEffect(() => {
@@ -48,9 +47,8 @@ export default function Hero() {
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 180]);
-  const taglineY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 110]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 60]);
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, 180]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 60]);
 
   return (
     <section
@@ -64,9 +62,9 @@ export default function Hero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 top-[80px] z-10 flex items-end justify-center md:top-[96px]"
       >
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.85, ease: EASE_ENTRANCE }}
+          initial={{ opacity: 0, scale: 0.96, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: EASE_ENTRANCE }}
           className="relative h-full origin-bottom flex items-end justify-center"
         >
           <img
@@ -103,9 +101,9 @@ export default function Hero() {
         <div className="mt-auto mb-6 sm:mb-8 pt-20 sm:pt-28 md:pt-[18vh] grid grid-cols-1 md:grid-cols-12 items-start md:items-start gap-8 [text-shadow:0_2px_24px_rgba(0,0,0,0.65)]">
           {/* Left — strictly two-line headline top-aligned with right bio */}
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: -24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: EASE_ENTRANCE }}
+            transition={{ duration: 0.75, delay: 0.15, ease: EASE_ENTRANCE }}
             className="md:col-span-6 lg:col-span-5"
           >
             <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold leading-[1.1] tracking-[-0.04em] text-white">
@@ -116,9 +114,9 @@ export default function Hero() {
 
           {/* Right — subheadline top-aligned with left headline + magnetic CTA */}
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: -24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: EASE_ENTRANCE }}
+            transition={{ duration: 0.75, delay: 0.28, ease: EASE_ENTRANCE }}
             className="max-w-[24rem] md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9 md:max-w-[26rem] md:justify-self-end flex flex-col md:items-end"
           >
             <p className="text-[clamp(0.9rem,1.05vw,1.05rem)] font-medium leading-[1.5] text-white">
@@ -146,9 +144,9 @@ export default function Hero() {
             className="w-full"
           >
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 36 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.35, ease: EASE_ENTRANCE }}
+              transition={{ duration: 0.85, delay: 0.38, ease: EASE_ENTRANCE }}
               className="w-full"
             >
               <svg
@@ -179,25 +177,15 @@ export default function Hero() {
                   AdeoluOO
                 </text>
               </svg>
-            </motion.div>
-          </motion.div>
 
-          <motion.div
-            style={{ y: taglineY }}
-            className="w-full"
-          >
-            <motion.p
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.45, ease: EASE_ENTRANCE }}
-              className="mt-1 sm:mt-1.5 w-full flex justify-end gap-[0.45em] text-xs sm:text-base md:text-[clamp(1rem,2.1vw,2.1rem)] font-semibold tracking-[-0.03em] text-right"
-            >
-              {TAGLINE.map(({ word, className }) => (
-                <span key={word} className={className}>
-                  {word}
-                </span>
-              ))}
-            </motion.p>
+              <p className="mt-1 sm:mt-1.5 w-full flex justify-end gap-[0.45em] text-xs sm:text-base md:text-[clamp(1rem,2.1vw,2.1rem)] font-semibold tracking-[-0.03em] text-right">
+                {TAGLINE.map(({ word, className }) => (
+                  <span key={word} className={className}>
+                    {word}
+                  </span>
+                ))}
+              </p>
+            </motion.div>
           </motion.div>
         </div>
       </div>
