@@ -1,0 +1,155 @@
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
+
+interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  category: string;
+}
+
+const faqs: FaqItem[] = [
+  {
+    id: 'process',
+    category: 'Process',
+    question: 'What is your strategic branding and layout design process?',
+    answer:
+      'Our workflow is organized into four rigorous phases: 01 Discovery & Audit (commercial positioning, competitor audit, and visual benchmarks), 02 Conceptual Architecture (exploring typographic systems, grid hierarchy, and geometry), 03 Systemic Refinement (building token systems, physical print specs, and interface states), and 04 Production Delivery (packaged guidelines and master assets).',
+  },
+  {
+    id: 'timelines',
+    category: 'Timelines',
+    question: 'What are standard project turnaround timelines?',
+    answer:
+      'Comprehensive brand identity systems typically span 3 to 5 weeks from kickoff to final master asset delivery. Complex editorial monographs and publication designs generally require 4 to 6 weeks depending on page count and print proofing. Dedicated expedited sprints can be arranged for time-critical brand launches.',
+  },
+  {
+    id: 'deliverables',
+    category: 'Deliverables',
+    question: 'What final files and production assets do I receive?',
+    answer:
+      'You receive a complete production-grade delivery matrix: master vector files (.AI, .EPS, .SVG), digital exports optimized for retina displays (.PNG, .WebP), comprehensive brand guideline manuals (.PDF), tokenized Figma component libraries, and press-ready CMYK offset files with crop marks, bleed, and spot UV / foil die specifications.',
+  },
+  {
+    id: 'revisions',
+    category: 'Revisions',
+    question: 'How are revision rounds and design feedback handled?',
+    answer:
+      'Every project includes two structured review and refinement rounds per milestone. Feedback is collected asynchronously via Figma or milestone reviews, ensuring all adjustments are deliberate, strategic, and focused on communicative power rather than arbitrary cosmetic tweaks.',
+  },
+  {
+    id: 'booking',
+    category: 'Booking',
+    question: 'How do we book a project slot and initiate onboarding?',
+    answer:
+      'Begin by transmitting your brief through the contact form below or emailing adeolu@adeolu.design. Following an alignment review, we provide a detailed proposal and contract. A 50% deposit confirms your reserved sprint on our production calendar.',
+  },
+];
+
+export default function FaqSection() {
+  const [openId, setOpenId] = useState<string | null>(faqs[0].id);
+
+  const toggle = (id: string) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
+
+  return (
+    <section className="py-24 px-6 max-w-5xl mx-auto border-t border-[#262626]">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.6 }}
+        className="space-y-12"
+      >
+        {/* Section Header */}
+        <div className="space-y-4 text-center max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-white">
+            Frequently Asked Questions
+          </h2>
+          <p className="text-sm text-[#8E8E8E] leading-relaxed">
+            Direct answers to common questions regarding timelines, scope, deliverables, and booking a sprint.
+          </p>
+        </div>
+
+        {/* Accordion List */}
+        <div className="space-y-4">
+          {faqs.map((faq, idx) => {
+            const isOpen = openId === faq.id;
+            return (
+              <motion.div
+                key={faq.id}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                  isOpen
+                    ? 'bg-[#161616] border-[#22FF00]/50 shadow-[0_0_25px_rgba(34,255,0,0.12)]'
+                    : 'bg-[#161616]/70 border-[#262626] hover:border-[#262626]'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => toggle(faq.id)}
+                  aria-expanded={isOpen}
+                  className="w-full p-6 text-left flex items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+                >
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#22FF00]">
+                      0{idx + 1} / {faq.category}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                      {faq.question}
+                    </h3>
+                  </div>
+
+                  <div
+                    className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                      isOpen
+                        ? 'bg-[#22FF00] text-[#0B0B0B] border-[#22FF00] rotate-180'
+                        : 'bg-[#111111] text-[#8E8E8E] border-[#262626]'
+                    }`}
+                  >
+                    <ChevronDown className="w-4 h-4" />
+                  </div>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: 'easeInOut' }}
+                    >
+                      <div className="px-6 pb-6 pt-2 border-t border-[#262626]/60">
+                        <p className="text-sm text-[#A3A3A3] leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Quick Help Footer Card */}
+        <div className="p-6 rounded-2xl bg-[#161616] border border-[#262626] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <p className="text-xs text-[#8E8E8E]">
+            Have a distinct project requirement not covered here?
+          </p>
+          <a
+            href="#contact"
+            className="text-xs font-bold text-[#22FF00] hover:underline whitespace-nowrap"
+          >
+            Direct Inquiry &rarr;
+          </a>
+        </div>
+      </motion.div>
+    </section>
+  );
+}

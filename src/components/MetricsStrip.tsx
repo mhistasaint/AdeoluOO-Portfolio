@@ -1,0 +1,123 @@
+import { motion } from 'framer-motion';
+import { Layers, DollarSign, Award, Clock } from 'lucide-react';
+
+interface MetricItem {
+  id: string;
+  label: string;
+  value: string;
+  valueHighlight?: {
+    prefix?: string;
+    neon: string;
+    suffix?: string;
+  };
+  description: string;
+  icon: typeof Layers;
+}
+
+const metrics: MetricItem[] = [
+  {
+    id: 'projects-handled',
+    label: 'PROJECTS HANDLED',
+    value: '100+',
+    valueHighlight: {
+      neon: '100+',
+    },
+    description: 'Delivered for clients & brands',
+    icon: Layers,
+  },
+  {
+    id: 'earnings',
+    label: 'EARNINGS',
+    value: '$2k+',
+    valueHighlight: {
+      prefix: '$',
+      neon: '2',
+      suffix: 'k+',
+    },
+    description: 'Total client engagement & commission volume',
+    icon: DollarSign,
+  },
+  {
+    id: 'trusted-brands',
+    label: 'TRUSTED BRANDS',
+    value: '10+',
+    valueHighlight: {
+      neon: '10+',
+    },
+    description: 'Collaborated across music, technology & design spaces',
+    icon: Award,
+  },
+  {
+    id: 'years-experience',
+    label: 'YEARS OF EXPERIENCE',
+    value: '6+',
+    valueHighlight: {
+      neon: '6+',
+    },
+    description: 'Crafting layout-driven visual systems & code',
+    icon: Clock,
+  },
+];
+
+export default function MetricsStrip() {
+  return (
+    <section className="py-16 px-6 max-w-7xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.6 }}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+      >
+        {metrics.map((item, index) => {
+          const Icon = item.icon;
+          return (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ y: -4 }}
+              className="p-6 rounded-2xl bg-[#161616] border border-[#262626] hover:border-[#22FF00]/40 transition-all duration-300 flex flex-col justify-between min-h-[175px] group shadow-lg"
+            >
+              {/* Top row: Label + Muted icon badge */}
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-mono font-semibold tracking-wider text-[#A3A3A3] uppercase">
+                  {item.label}
+                </span>
+                <div className="w-8 h-8 rounded-full bg-[#111111] border border-[#262626] flex items-center justify-center text-[#8E8E8E] group-hover:text-[#22FF00] group-hover:border-[#22FF00]/40 transition-colors">
+                  <Icon className="w-4 h-4" />
+                </div>
+              </div>
+
+              {/* Big Stat Value */}
+              <div className="my-3 text-4xl sm:text-5xl font-extrabold tracking-[-0.04em]">
+                {item.valueHighlight ? (
+                  <>
+                    {item.valueHighlight.prefix && (
+                      <span className="text-white">{item.valueHighlight.prefix}</span>
+                    )}
+                    <span className="text-[#22FF00] drop-shadow-[0_0_18px_rgba(34,255,0,0.45)]">
+                      {item.valueHighlight.neon}
+                    </span>
+                    {item.valueHighlight.suffix && (
+                      <span className="text-white">{item.valueHighlight.suffix}</span>
+                    )}
+                  </>
+                ) : (
+                  <span className="text-[#22FF00]">{item.value}</span>
+                )}
+              </div>
+
+              {/* Description */}
+              <p className="text-xs text-[#8E8E8E] font-medium leading-relaxed">
+                {item.description}
+              </p>
+            </motion.div>
+          );
+        })}
+      </motion.div>
+    </section>
+  );
+}

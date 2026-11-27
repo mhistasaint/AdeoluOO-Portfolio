@@ -1,0 +1,169 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { brandData } from '../data/brandData';
+
+export default function Header() {
+  const [active, setActive] = useState('#home');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Track window scroll to transition navbar from transparent to frosted-glass
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Scrollspy: track active section
+  useEffect(() => {
+    const sectionIds = ['home', 'work', 'about', 'contact'];
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (!sections.length) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: '-30% 0px -50% 0px' }
+    );
+
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
+  const navLinks = [
+    { label: 'Home', href: '#home' },
+    { label: 'Projects', href: '#work' },
+    { label: 'About', href: '#about' },
+    { label: 'Contact', href: '#contact' },
+  ];
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-[#0B0B0B]/60 backdrop-blur-xl border-b border-white/10 shadow-lg shadow-black/20'
+          : 'bg-transparent border-b border-transparent'
+      }`}
+    >
+      <div className="relative mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 sm:px-12">
+        {/* Left: Green circular ao monogram + Adeolu OO wordmark */}
+        <a
+          href="#home"
+          onClick={() => setActive('#home')}
+          className="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+          aria-label={`${brandData.brand.name} - Home`}
+        >
+          <img
+            src="/images/logo-mark.svg?v=2"
+            alt="ao monogram"
+            className="w-9 h-9 object-contain shrink-0 group-hover:scale-105 transition-transform"
+          />
+          <span className="text-xl font-bold tracking-[-0.04em] text-white">
+            {brandData.brand.name}
+          </span>
+        </a>
+
+        {/* Right: Navigation Links + Hire me CTA Button */}
+        <nav className="hidden md:flex items-center gap-3" aria-label="Main Navigation">
+          {navLinks.map((link) => {
+            const isActive = active === link.href;
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={() => setActive(link.href)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`text-sm font-semibold transition-all duration-200 rounded-full px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] ${
+                  isActive
+                    ? 'border border-[#22FF00] text-[#22FF00] bg-[#22FF00]/5 shadow-[0_0_15px_rgba(34,255,0,0.2)]'
+                    : 'text-[#A3A3A3] hover:text-white hover:bg-white/[0.04]'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+
+          {/* Solid neon green Hire me pill CTA button */}
+          <a
+            href="#contact"
+            onClick={() => setActive('#contact')}
+            className="ml-2 px-6 py-2 rounded-full bg-[#22FF00] hover:bg-[#00FF2A] text-[#0B0B0B] font-bold text-sm tracking-[-0.01em] transition-all shadow-[0_0_20px_rgba(34,255,0,0.4)] hover:shadow-[0_0_30px_rgba(34,255,0,0.6)] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            Hire me
+          </a>
+        </nav>
+
+        {/* Mobile Menu Button */}
+        <div className="flex items-center gap-3 md:hidden">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-label="Toggle navigation menu"
+            className="w-10 h-10 rounded-full bg-[#161616] border border-[#262626] text-white flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+          >
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.nav
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="md:hidden border-t border-[#262626] bg-[#0B0B0B]/95 backdrop-blur-xl px-6 py-5 flex flex-col gap-2.5 overflow-hidden"
+          >
+            {navLinks.map((link) => {
+              const isActive = active === link.href;
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => {
+                    setActive(link.href);
+                    setMenuOpen(false);
+                  }}
+                  className={`px-5 py-3 rounded-2xl text-sm font-semibold transition-colors ${
+                    isActive
+                      ? 'border border-[#22FF00] text-[#22FF00] bg-[#22FF00]/10'
+                      : 'text-white hover:bg-[#161616]'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+            <a
+              href="#contact"
+              onClick={() => {
+                setActive('#contact');
+                setMenuOpen(false);
+              }}
+              className="mt-2 py-3 rounded-full bg-[#22FF00] text-[#0B0B0B] text-center font-bold text-sm shadow-[0_0_20px_rgba(34,255,0,0.4)]"
+            >
+              Hire me
+            </a>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
