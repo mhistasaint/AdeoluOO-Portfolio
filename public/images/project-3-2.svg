@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
   <defs>
-    <!-- Background Grid -->
     <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c1c1c" stroke-width="1" />
     </pattern>
     <pattern id="dot-pattern" width="30" height="30" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.2" fill="#262626" />
     </pattern>
-    <!-- Gradients -->
     <linearGradient id="neon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#22FF00" />
       <stop offset="100%" stop-color="#00FF2A" />
@@ -20,16 +18,11 @@
       <stop offset="0%" stop-color="#181818" />
       <stop offset="100%" stop-color="#111111" />
     </linearGradient>
-    <linearGradient id="surface-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#222222" />
-      <stop offset="100%" stop-color="#141414" />
-    </linearGradient>
     <linearGradient id="silver-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="50%" stop-color="#A3A3A3" />
       <stop offset="100%" stop-color="#555555" />
     </linearGradient>
-    <!-- Glow Filters -->
     <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="10" result="blur" />
       <feMerge>
@@ -50,136 +43,53 @@
   <rect width="100%" height="100%" fill="#0B0B0B" />
   
   <!-- Subtle Grid Pattern -->
-  <rect width="100%" height="100%" fill="url(#grid-pattern)" opacity="0.65" />
+  <rect width="100%" height="100%" fill="url(#grid-pattern)" opacity="0.6" />
   
-  <!-- Subtle Radial Background Glow -->
-  <circle cx="800" cy="500" r="450" fill="#22FF00" opacity="0.035" filter="url(#soft-glow)" />
-
-  <!-- Outer Frame & Corner Tech Markers -->
-  <rect x="24" y="24" width="1552" height="952" fill="none" stroke="#222222" stroke-width="1.5" rx="16" />
+  <!-- Outer Subtle Tech Frame -->
+  <rect x="24" y="24" width="1552" height="952" fill="none" stroke="#222222" stroke-width="1.5" rx="0" />
   
   <!-- Corner Crosshairs -->
-  <g stroke="#22FF00" stroke-width="1.5" opacity="0.6">
+  <g stroke="#22FF00" stroke-width="1.5" opacity="0.5">
     <path d="M 40 50 L 40 40 L 50 40" fill="none" />
     <path d="M 1550 40 L 1560 40 L 1560 50" fill="none" />
     <path d="M 40 950 L 40 960 L 50 960" fill="none" />
     <path d="M 1550 960 L 1560 960 L 1560 950" fill="none" />
   </g>
 
+  <!-- Top Metadata Bar (No 'Slide' text) -->
+  <g transform="translate(60, 65)">
+    <rect x="0" y="0" width="160" height="26" rx="6" fill="#161616" stroke="#262626" />
+    <circle cx="12" cy="13" r="3.5" fill="#22FF00" />
+    <text x="24" y="17" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">DIGITAL</text>
+    <text x="180" y="18" fill="#8E8E8E" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="14" font-weight="600">DESIGN SYSTEM PRIMITIVES &amp; MICRO-STATES</text>
+    <text x="1480" y="18" text-anchor="end" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="12">ARCHITECTURAL SYSTEM // DELIVERABLE</text>
+  </g>
+
+  <!-- Header Text -->
+  <g transform="translate(60, 130)">
+    <text x="0" y="32" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="32" font-weight="800">DESIGN SYSTEM PRIMITIVES &amp; MICRO-STATES</text>
+    <text x="0" y="62" fill="#8E8E8E" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="16">Zero-Latency Keyboard Shortcuts, High-Density Canvas Streams, and Dark UI Ergonomics</text>
+  </g>
+
+  <!-- Slide Body Content -->
   
-    <!-- Slide Header -->
-    <g transform="translate(60, 65)">
-      <rect x="0" y="0" width="130" height="26" rx="13" fill="#161616" stroke="#262626" />
-      <text x="14" y="17" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">SLIDE 02 / 03</text>
-      <text x="150" y="18" fill="#8E8E8E" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="14" font-weight="600">SYNTHETIX AI ENGINE // DIGITAL PLATFORM</text>
-      <text x="1480" y="18" text-anchor="end" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="12">DESIGN SYSTEM PRIMITIVES</text>
-    </g>
-
-    <g transform="translate(60, 130)">
-      <text x="0" y="32" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="34" font-weight="800">COMPONENT PRIMITIVES &amp; HUD GAUGES</text>
-      <text x="0" y="62" fill="#8E8E8E" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="16">Tokenized Monospaced Controls, Toggle Radios, Status Badges, and Micro-Interaction Tokens</text>
-    </g>
-
-    <!-- UI Component Sheet Grid -->
     <g transform="translate(60, 220)">
-      <!-- Card 1: Buttons & Interactive Triggers -->
-      <g transform="translate(0, 0)">
-        <rect x="0" y="0" width="460" height="330" rx="16" fill="#141414" stroke="#262626" />
-        <text x="30" y="40" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="12">01 // INTERACTIVE TRIGGERS</text>
-        
-        <g transform="translate(30, 70)">
-          <!-- Primary Glow Button -->
-          <rect x="0" y="0" width="180" height="46" rx="23" fill="#22FF00" />
-          <text x="35" y="28" fill="#0B0B0B" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="13" font-weight="700">TRIGGER SYNC</text>
-
-          <!-- Secondary Ghost Button -->
-          <g transform="translate(200, 0)">
-            <rect x="0" y="0" width="180" height="46" rx="23" fill="#181818" stroke="#262626" />
-            <text x="35" y="28" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="13" font-weight="600">INSPECT RUN</text>
-          </g>
-
-          <!-- Outline Danger Button -->
-          <g transform="translate(0, 70)">
-            <rect x="0" y="0" width="180" height="46" rx="8" fill="#1A1212" stroke="#FF5F56" stroke-opacity="0.4" />
-            <text x="40" y="28" fill="#FF5F56" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="13" font-weight="700">TERMINATE</text>
-          </g>
-
-          <!-- Disabled Button -->
-          <g transform="translate(200, 70)">
-            <rect x="0" y="0" width="180" height="46" rx="8" fill="#141414" stroke="#222222" />
-            <text x="45" y="28" fill="#555555" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="13" font-weight="600">QUEUED...</text>
-          </g>
-        </g>
-      </g>
-
-      <!-- Card 2: Status Badges & Pills -->
-      <g transform="translate(500, 0)">
-        <rect x="0" y="0" width="460" height="330" rx="16" fill="#141414" stroke="#262626" />
-        <text x="30" y="40" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="12">02 // STATUS METADATA PILLS</text>
-
-        <g transform="translate(30, 80)">
-          <!-- Active Pill -->
-          <rect x="0" y="0" width="160" height="34" rx="17" fill="#162616" stroke="#22FF00" stroke-width="1.5" />
-          <circle cx="18" cy="17" r="4" fill="#22FF00" />
-          <text x="32" y="22" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">STATUS: LIVE</text>
-
-          <!-- Calibrating Pill -->
-          <g transform="translate(190, 0)">
-            <rect x="0" y="0" width="190" height="34" rx="17" fill="#262214" stroke="#FFBD2E" stroke-width="1.5" />
-            <circle cx="18" cy="17" r="4" fill="#FFBD2E" />
-            <text x="32" y="22" fill="#FFBD2E" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">CALIBRATING</text>
-          </g>
-
-          <!-- Error Pill -->
-          <g transform="translate(0, 60)">
-            <rect x="0" y="0" width="160" height="34" rx="17" fill="#261616" stroke="#FF5F56" stroke-width="1.5" />
-            <circle cx="18" cy="17" r="4" fill="#FF5F56" />
-            <text x="32" y="22" fill="#FF5F56" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">TIMEOUT 504</text>
-          </g>
-        </g>
-      </g>
-
-      <!-- Card 3: Monospace Slider & Range Inputs -->
-      <g transform="translate(1000, 0)">
-        <rect x="0" y="0" width="480" height="330" rx="16" fill="#141414" stroke="#262626" />
-        <text x="30" y="40" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="12">03 // TACTILE RANGE CONTROLS</text>
-
-        <g transform="translate(30, 80)">
-          <text x="0" y="0" fill="#A3A3A3" font-family="'JetBrains Mono', monospace" font-size="12">TEMPERATURE COEFFICIENT: 0.72</text>
-          <rect x="0" y="15" width="400" height="8" rx="4" fill="#1A1A1A" />
-          <rect x="0" y="15" width="288" height="8" rx="4" fill="#22FF00" />
-          <circle cx="288" cy="19" r="10" fill="#22FF00" filter="url(#neon-glow)" />
-          <circle cx="288" cy="19" r="4" fill="#0B0B0B" />
-
-          <g transform="translate(0, 70)">
-            <text x="0" y="0" fill="#A3A3A3" font-family="'JetBrains Mono', monospace" font-size="12">TOP_P NUCLEUS SAMPLING: 0.95</text>
-            <rect x="0" y="15" width="400" height="8" rx="4" fill="#1A1A1A" />
-            <rect x="0" y="15" width="380" height="8" rx="4" fill="#FFFFFF" />
-            <circle cx="380" cy="19" r="10" fill="#FFFFFF" />
-          </g>
-        </g>
+      <rect x="0" y="0" width="800" height="700" rx="14" fill="#141414" stroke="#262626" />
+      <text x="40" y="45" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="12">MODAL &amp; DRAWER COMPONENT SYSTEM</text>
+      <g transform="translate(40, 80)">
+        <rect x="0" y="0" width="720" height="540" rx="12" fill="#0B0B0B" stroke="#22FF00" stroke-width="1.5" />
+        <rect x="0" y="0" width="720" height="50" rx="12" fill="#161616" />
+        <circle cx="25" cy="25" r="5" fill="#22FF00" />
+        <text x="45" y="30" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="13">HYPERPARAMETER TUNING CONSOLE</text>
       </g>
     </g>
-
-    <!-- Bottom Specs Grid -->
-    <g transform="translate(60, 580)">
-      <rect x="0" y="0" width="1480" height="320" rx="16" fill="#141414" stroke="#262626" />
-      <g transform="translate(40, 45)">
-        <text x="0" y="0" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="20" font-weight="700">RADIX UI &amp; TAILWIND CSS COMPATIBILITY</text>
-        <text x="0" y="35" fill="#A3A3A3" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="14">
-          All primitives conform to strict WAI-ARIA authoring practices with keyboard focus rings, roving tabindex,
-          and zero CSS runtime overhead through compiled utility classes.
-        </text>
-        
-        <!-- Code snippet representation -->
-        <g transform="translate(0, 75)">
-          <rect x="0" y="0" width="1400" height="150" rx="10" fill="#0E0E0E" stroke="#222222" />
-          <text x="25" y="38" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="13">export const TelemetryGauge = ({ value, label, max = 100 }: GaugeProps) =&gt; {</text>
-          <text x="50" y="68" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="13">  return &lt;div className="p-4 rounded-xl bg-[#161616] border border-[#262626] font-mono"&gt;</text>
-          <text x="75" y="98" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="13">    &lt;span className="text-xs text-[#8E8E8E]"&gt;{label}&lt;/span&gt;&lt;span className="text-xl text-[#22FF00]"&gt;{value}&lt;/span&gt;</text>
-          <text x="25" y="128" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="13">};</text>
-        </g>
+    <g transform="translate(900, 220)">
+      <rect x="0" y="0" width="640" height="700" rx="14" fill="#141414" stroke="#262626" />
+      <text x="40" y="45" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="12">MICRO-INTERACTION SPECS</text>
+      <g transform="translate(40, 80)">
+        <text x="0" y="30" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="13">SPRING DAMPING: 28 / STIFFNESS: 320</text>
+        <text x="0" y="70" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="13">FRAME RATE TARGET: 120 FPS PROMOTION</text>
       </g>
     </g>
-  
+    
 </svg>
