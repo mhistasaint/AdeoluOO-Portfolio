@@ -11,9 +11,10 @@ import CaseStudyDrawer from './CaseStudyDrawer';
 
 export default function ProjectGrid() {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [direction, setDirection] = useState(0);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [isHoveringCard, setIsHoveringCard] = useState(false);
-  const gridContainerRef = useRef<HTMLDivElement>(null);
 
   // Floating "View Case Study" cursor pill tracking (viewport coords)
   const mouseX = useMotionValue(-100);
@@ -41,26 +42,90 @@ export default function ProjectGrid() {
       ? projectsData
       : projectsData.filter((p) => p.category === selectedCategory);
 
-  // Bento span calculation for visually balanced layout
-  const getBentoClasses = (index: number) => {
-    // 7/5 and 5/7 alternating spans for a striking Bento grid
-    const pattern = index % 4;
-    switch (pattern) {
-      case 0:
-        return 'lg:col-span-7 min-h-[260px] sm:min-h-[340px] md:min-h-[420px]';
-      case 1:
-        return 'lg:col-span-5 min-h-[260px] sm:min-h-[340px] md:min-h-[420px]';
-      case 2:
-        return 'lg:col-span-5 min-h-[260px] sm:min-h-[340px] md:min-h-[420px]';
-      case 3:
-        return 'lg:col-span-7 min-h-[260px] sm:min-h-[340px] md:min-h-[420px]';
-      default:
-        return 'lg:col-span-6 min-h-[260px] sm:min-h-[340px] md:min-h-[420px]';
-    }
+  // Reset to first page when category changes
+  const handleCategorySelect = (category: ProjectCategory) => {
+    setSelectedCategory(category);
+    setCurrentIndex(0);
+    setDirection(0);
   };
 
+  const totalPages = filteredProjects.length;
+  // Ensure currentIndex stays within bounds
+  const activeIndex = totalPages > 0 ? Math.min(currentIndex, totalPages - 1) : 0;
+  const currentProject = filteredProjects[activeIndex];
+  const nextProject = totalPages > 1 ? filteredProjects[(activeIndex + 1) % totalPages] : null;
+
+  const handleNext = () => {
+    if (totalPages <= 1) return;
+    setDirection(1);
+    setCurrentIndex((prev) => (prev + 1) % totalPages);
+  };
+
+  const handlePrev = () => {
+    if (totalPages <= 1) return;
+    setDirection(-1);
+    setCurrentIndex((prev) => (prev === 0 ? totalPages - 1 : prev - 1));
+  };
+
+  // Keyboard navigation for page flip (ArrowLeft / ArrowRight)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Don't flip pages if modal is open
+      if (activeProject || totalPages <= 1) return;
+      if (e.key === 'ArrowRight') {
+        setDirection(1);
+        setCurrentIndex((prev) => (prev + 1) % totalPages);
+      } else if (e.key === 'ArrowLeft') {
+        setDirection(-1);
+        setCurrentIndex((prev) => (prev === 0 ? totalPages - 1 : prev - 1));
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeProject, totalPages]);
+
+  // Framer Motion variants for tactile 3D Left-Spine Book Page Flip
+  const pageVariants = {
+    enter: (dir: number) => ({
+      rotateY: dir < 0 ? -135 : 0,
+      opacity: 1,
+      scale: 1,
+      zIndex: dir < 0 ? 30 : 20,
+      transition: {
+        rotateY: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const },
+        opacity: { duration: 0.3 },
+      },
+    }),
+    center: {
+      rotateY: 0,
+      opacity: 1,
+      scale: 1,
+      zIndex: 20,
+      transition: {
+        rotateY: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const },
+        opacity: { duration: 0.3 },
+      },
+    },
+    exit: (dir: number) => ({
+      rotateY: dir > 0 ? -135 : 0,
+      opacity: dir > 0 ? [1, 1, 0] : [1, 0.8, 0],
+      scale: 1,
+      zIndex: dir > 0 ? 30 : 15,
+      transition: {
+        rotateY: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const },
+        opacity: { duration: 0.9, times: [0, 0.72, 1] },
+      },
+    }),
+  };
+
+  const isDraggingRef = useRef(false);
+
   return (
-    <section id="work" className="relative py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[#262626]">
+    <section
+      id="work"
+      className="relative py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[#262626]"
+    >
       {/* Floating "View Case Study" Cursor Pill */}
       <motion.div
         style={{
@@ -84,11 +149,17 @@ export default function ProjectGrid() {
       {/* Header & Category Filters */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-6 sm:gap-8">
         <div className="space-y-2 sm:space-y-3">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#22FF00] animate-pulse" />
+            <span className="text-xs font-mono uppercase tracking-wider text-[#22FF00]">
+              Interactive Portfolio Deck
+            </span>
+          </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-white">
             Featured Works
           </h2>
           <p className="text-xs sm:text-sm text-[#8E8E8E] max-w-lg leading-relaxed">
-            A curated selection of high-precision brand systems, editorial layouts, and digital experiences engineered to convert.
+            Flip through my curated brand systems, tactile monographs, and digital interfaces like a collector's design annual.
           </p>
         </div>
 
@@ -106,7 +177,7 @@ export default function ProjectGrid() {
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => setSelectedCategory(category)}
+                onClick={() => handleCategorySelect(category)}
                 className={`relative px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.02em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] ${
                   isSelected ? 'text-[#0B0B0B]' : 'text-[#8E8E8E] hover:text-white'
                 }`}
@@ -126,93 +197,231 @@ export default function ProjectGrid() {
         </div>
       </div>
 
-      {/* Bento Grid */}
-      <div
-        ref={gridContainerRef}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6"
-      >
-        <AnimatePresence mode="popLayout">
-          {filteredProjects.map((project, idx) => {
-            const bentoSpan = getBentoClasses(idx);
-            return (
-              <motion.article
-                layout
-                key={project.id}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
-                onClick={() => setActiveProject(project)}
-                onMouseEnter={() => setIsHoveringCard(true)}
-                onMouseLeave={() => setIsHoveringCard(false)}
-                className={`group relative rounded-2xl sm:rounded-3xl bg-[#161616] border border-[#262626] hover:border-[#22FF00]/50 transition-colors duration-500 overflow-hidden cursor-pointer flex flex-col justify-between ${bentoSpan}`}
+      {/* ================= 3D BOOK-FLIPPING PORTFOLIO DECK ================= */}
+      {currentProject && (
+        <div className="relative mx-auto w-full max-w-4xl pt-2 pb-6 pr-6 sm:pr-8">
+          {/* 3D Perspective Container */}
+          <div className="relative w-full [perspective:2000px]">
+            {/* Thick Multi-Page Paper Stack on the Right */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-2 translate-y-1.5 rounded-2xl sm:rounded-3xl border border-[#2A2A2A] bg-[#121212] shadow-sm pointer-events-none -z-10"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-4 translate-y-3 rounded-2xl sm:rounded-3xl border border-[#2A2A2A] bg-[#121212] shadow-md pointer-events-none -z-20"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 translate-x-6 translate-y-4.5 rounded-2xl sm:rounded-3xl border border-[#2A2A2A] bg-[#121212] shadow-xl pointer-events-none -z-30"
+            />
+
+            {/* Next Page visible underneath (z-10) as top card hinges open to the left */}
+            {nextProject && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-2xl sm:rounded-3xl bg-[#161616] border border-[#262626] border-l-2 border-l-[#333333] overflow-hidden shadow-xl flex flex-col pointer-events-none z-10 before:absolute before:inset-y-0 before:left-0 before:w-6 before:bg-gradient-to-r before:from-black/65 before:via-black/20 before:to-transparent before:pointer-events-none before:z-20"
               >
-                {/* Background Image Container with Smooth Zoom */}
-                <div className="absolute inset-0 overflow-hidden bg-[#111111]">
+                {/* Physical Bound Spine Crease Accent */}
+                <div
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 bottom-0 w-3 sm:w-4 bg-gradient-to-r from-black/80 via-black/25 to-transparent border-r border-[#333333]/40 z-20 pointer-events-none"
+                />
+
+                {/* Underneath Cover Frame */}
+                <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-[#0D0D0D]">
                   <img
-                    src={project.coverImage}
-                    alt={project.title}
-                    className="w-full h-full object-cover opacity-65 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700 ease-out"
+                    src={nextProject.coverImage}
+                    alt=""
+                    draggable={false}
+                    className="w-full h-full object-cover select-none"
                   />
-                  {/* Gradients for obsidian immersion and typography contrast */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/60 to-transparent opacity-95 group-hover:opacity-85 transition-opacity duration-500" />
-                  <div className="absolute inset-0 bg-radial-at-t from-transparent via-[#0B0B0B]/40 to-[#0B0B0B]/90" />
                 </div>
 
-                {/* Card Top Meta Badges */}
-                <div className="relative z-10 p-4 sm:p-6 md:p-8 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-1.5 sm:gap-2">
-                    <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider bg-[#0B0B0B]/85 backdrop-blur-md text-[#22FF00] border border-[#262626] group-hover:border-[#22FF00]/40 transition-colors">
-                      {project.category}
-                    </span>
-                    <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-mono bg-[#0B0B0B]/85 backdrop-blur-md text-[#8E8E8E] border border-[#262626]">
-                      {project.year}
-                    </span>
-                  </div>
-
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#0B0B0B]/85 backdrop-blur-md border border-[#262626] text-white flex items-center justify-center group-hover:bg-[#22FF00] group-hover:text-[#0B0B0B] group-hover:border-[#22FF00] transition-all duration-300 shadow-lg shrink-0">
-                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </div>
-
-                {/* Card Bottom Content */}
-                <div className="relative z-10 p-4 sm:p-6 md:p-8 space-y-2 sm:space-y-3">
-                  {project.client && (
-                    <div className="text-[11px] sm:text-xs font-mono text-[#8E8E8E] tracking-wider uppercase">
-                      {project.client}
+                {/* Underneath Caption Bar */}
+                <div className="p-4 sm:p-5 md:p-6 bg-[#161616] border-t border-[#262626] flex items-center justify-between gap-4 shrink-0">
+                  <div className="space-y-1 min-w-0">
+                    <h3 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight text-white truncate">
+                      {nextProject.title}
+                    </h3>
+                    <div className="flex items-center gap-2 text-xs text-[#8E8E8E]">
+                      <span className="font-semibold text-[#22FF00]">
+                        {nextProject.category}
+                      </span>
+                      <span>•</span>
+                      <span className="font-mono text-[#A3A3A3]">
+                        {nextProject.year}
+                      </span>
+                      {nextProject.client && (
+                        <>
+                          <span className="hidden sm:inline">•</span>
+                          <span className="hidden sm:inline text-[#8E8E8E] truncate">
+                            {nextProject.client}
+                          </span>
+                        </>
+                      )}
                     </div>
-                  )}
+                  </div>
 
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-[-0.04em] text-white group-hover:text-[#22FF00] transition-colors duration-300">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-[#A3A3A3] line-clamp-2 max-w-xl leading-relaxed">
-                    {project.summary}
-                  </p>
-
-                  {/* Deliverables Pills */}
-                  <div className="pt-1.5 sm:pt-2 flex flex-wrap gap-1 sm:gap-1.5">
-                    {project.deliverables.slice(0, 3).map((item, dIdx) => (
-                      <span
-                        key={dIdx}
-                        className="text-[10px] sm:text-[11px] font-medium px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-[#0B0B0B]/80 text-[#8E8E8E] border border-[#262626] backdrop-blur-sm"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                    {project.deliverables.length > 3 && (
-                      <span className="text-[10px] sm:text-[11px] font-medium px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-[#0B0B0B]/80 text-[#22FF00] border border-[#262626]">
-                        +{project.deliverables.length - 3} more
-                      </span>
-                    )}
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#22FF00] shrink-0">
+                    <span className="hidden sm:inline tracking-tight">
+                      Click to inspect project
+                    </span>
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#0B0B0B] border border-[#262626] text-white flex items-center justify-center shadow-md">
+                      <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    </div>
                   </div>
                 </div>
-              </motion.article>
-            );
-          })}
-        </AnimatePresence>
-      </div>
+              </div>
+            )}
+
+            {/* Active Book Page Card */}
+            <div className="relative w-full min-h-[300px]">
+              <AnimatePresence mode="popLayout" custom={direction} initial={false}>
+                <motion.article
+                  key={currentProject.id}
+                  custom={direction}
+                  variants={pageVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  style={{
+                    transformOrigin: 'left center',
+                    backfaceVisibility: 'hidden',
+                    transformStyle: 'preserve-3d',
+                  }}
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.25}
+                  onDragStart={() => {
+                    isDraggingRef.current = true;
+                  }}
+                  onDragEnd={(_e, { offset, velocity }) => {
+                    setTimeout(() => {
+                      isDraggingRef.current = false;
+                    }, 50);
+
+                    const swipeThreshold = 50;
+                    const swipeVelocity = 400;
+
+                    if (offset.x < -swipeThreshold || velocity.x < -swipeVelocity) {
+                      handleNext();
+                    } else if (offset.x > swipeThreshold || velocity.x > swipeVelocity) {
+                      handlePrev();
+                    }
+                  }}
+                  onClick={() => {
+                    if (isDraggingRef.current) return;
+                    setActiveProject(currentProject);
+                  }}
+                  onMouseEnter={() => setIsHoveringCard(true)}
+                  onMouseLeave={() => setIsHoveringCard(false)}
+                  className="group relative rounded-2xl sm:rounded-3xl bg-[#161616] border border-[#262626] border-l-2 border-l-[#333333] hover:border-[#22FF00] hover:border-l-[#22FF00] transition-colors duration-300 overflow-hidden cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col before:absolute before:inset-y-0 before:left-0 before:w-6 before:bg-gradient-to-r before:from-black/65 before:via-black/20 before:to-transparent before:pointer-events-none before:z-20"
+                >
+                  {/* Dynamic Darkening Shadow Overlay During Page Turn */}
+                  <motion.div
+                    aria-hidden="true"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 0 }}
+                    exit={{
+                      opacity: direction > 0 ? [0, 0.35, 0.8] : 0,
+                      transition: { duration: 0.9, times: [0, 0.35, 1] },
+                    }}
+                    className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-black/90 pointer-events-none z-30"
+                  />
+
+                  {/* Physical Bound Book Left Spine Crease Accent */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute left-0 top-0 bottom-0 w-3 sm:w-4 bg-gradient-to-r from-black/80 via-black/25 to-transparent border-r border-[#333333]/40 z-20 pointer-events-none"
+                  />
+
+                  {/* Clean Cover Frame (aspect 16/10 on mobile, 16/9 on desktop) */}
+                  <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-[#0D0D0D]">
+                    <img
+                      src={currentProject.coverImage}
+                      alt={currentProject.title}
+                      draggable={false}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025] select-none pointer-events-none"
+                    />
+                  </div>
+
+                  {/* Minimal Caption Bar Beneath the Image Frame */}
+                  <div className="p-4 sm:p-5 md:p-6 bg-[#161616] border-t border-[#262626] flex items-center justify-between gap-4 shrink-0">
+                    <div className="space-y-1 min-w-0">
+                      <h3 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight text-white group-hover:text-[#22FF00] transition-colors truncate">
+                        {currentProject.title}
+                      </h3>
+                      <div className="flex items-center gap-2 text-xs text-[#8E8E8E]">
+                        <span className="font-semibold text-[#22FF00]">
+                          {currentProject.category}
+                        </span>
+                        <span>•</span>
+                        <span className="font-mono text-[#A3A3A3]">
+                          {currentProject.year}
+                        </span>
+                        {currentProject.client && (
+                          <>
+                            <span className="hidden sm:inline">•</span>
+                            <span className="hidden sm:inline text-[#8E8E8E] truncate">
+                              {currentProject.client}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#22FF00] shrink-0">
+                      <span className="hidden sm:inline tracking-tight">
+                        Click to inspect project
+                      </span>
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#0B0B0B] border border-[#262626] text-white flex items-center justify-center group-hover:bg-[#22FF00] group-hover:text-[#0B0B0B] group-hover:border-[#22FF00] transition-all duration-300 shadow-md">
+                        <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </div>
+                    </div>
+                  </div>
+                </motion.article>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* ================= CLEAN BOTTOM CONTROLS ================= */}
+          <div className="mt-6 flex items-center justify-between px-2">
+            {/* Bottom Left: Subtle instructional copy */}
+            <p className="text-xs sm:text-sm text-[#8E8E8E]">
+              Swipe to flip through projects
+            </p>
+
+            {/* Bottom Right: Clickable pill / dot pagination indicators */}
+            <div
+              role="group"
+              aria-label="Projects pagination"
+              className="flex items-center gap-1.5 sm:gap-2"
+            >
+              {filteredProjects.map((proj, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={proj.id}
+                    type="button"
+                    onClick={() => {
+                      setDirection(idx > activeIndex ? 1 : -1);
+                      setCurrentIndex(idx);
+                    }}
+                    aria-label={`Go to page ${idx + 1}: ${proj.title}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] ${
+                      isActive
+                        ? 'w-6 h-1.5 rounded-full bg-[#22FF00] shadow-[0_0_10px_rgba(34,255,0,0.6)]'
+                        : 'w-1.5 h-1.5 rounded-full bg-[#333333] hover:bg-[#666666]'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Case Study Slide-over Drawer */}
       <CaseStudyDrawer

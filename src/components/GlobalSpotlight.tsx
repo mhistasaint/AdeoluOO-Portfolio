@@ -25,7 +25,7 @@ export default function GlobalSpotlight() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-30 overflow-hidden mix-blend-screen"
+      className="fixed inset-0 pointer-events-none z-[70] overflow-hidden mix-blend-screen"
       style={{ background: spotlightBg }}
     />
   );

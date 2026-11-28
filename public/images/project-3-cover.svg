@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <!-- Background Grid -->
+    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c1c1c" stroke-width="1" />
+    </pattern>
+    <pattern id="dot-pattern" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#262626" />
+    </pattern>
+    <!-- Gradients -->
+    <linearGradient id="neon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22FF00" />
+      <stop offset="100%" stop-color="#00FF2A" />
+    </linearGradient>
+    <linearGradient id="neon-glow-fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22FF00" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#22FF00" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="dark-card-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181818" />
+      <stop offset="100%" stop-color="#111111" />
+    </linearGradient>
+    <linearGradient id="surface-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222222" />
+      <stop offset="100%" stop-color="#141414" />
+    </linearGradient>
+    <linearGradient id="silver-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#A3A3A3" />
+      <stop offset="100%" stop-color="#555555" />
+    </linearGradient>
+    <!-- Glow Filters -->
+    <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base Abyss Background -->
+  <rect width="100%" height="100%" fill="#0B0B0B" />
+  
+  <!-- Subtle Grid Pattern -->
+  <rect width="100%" height="100%" fill="url(#grid-pattern)" opacity="0.65" />
+  
+  <!-- Subtle Radial Background Glow -->
+  <circle cx="800" cy="500" r="450" fill="#22FF00" opacity="0.035" filter="url(#soft-glow)" />
+
+  <!-- Outer Frame & Corner Tech Markers -->
+  <rect x="24" y="24" width="1552" height="952" fill="none" stroke="#222222" stroke-width="1.5" rx="16" />
+  
+  <!-- Corner Crosshairs -->
+  <g stroke="#22FF00" stroke-width="1.5" opacity="0.6">
+    <path d="M 40 50 L 40 40 L 50 40" fill="none" />
+    <path d="M 1550 40 L 1560 40 L 1560 50" fill="none" />
+    <path d="M 40 950 L 40 960 L 50 960" fill="none" />
+    <path d="M 1550 960 L 1560 960 L 1560 950" fill="none" />
+  </g>
+
+  
+    <!-- Top Header Bar -->
+    <g transform="translate(60, 70)">
+      <rect x="0" y="0" width="160" height="28" rx="14" fill="#161616" stroke="#262626" />
+      <circle cx="14" cy="14" r="4" fill="#22FF00" />
+      <text x="26" y="18" fill="#22FF00" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">DIGITAL PLATFORM</text>
+
+      <text x="180" y="19" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="12">ENGINE // SYNTHETIX-CORE-V2</text>
+      <text x="1480" y="19" text-anchor="end" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="12">REACT + TS + HARDWARE SHADERS</text>
+    </g>
+
+    <!-- Main Title & Telemetry Block -->
+    <g transform="translate(60, 150)">
+      <text x="0" y="60" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="56" font-weight="800" letter-spacing="-2">SYNTHETIX AI ENGINE</text>
+      <text x="0" y="105" fill="#8E8E8E" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="20" font-weight="400">Autonomous Neural Telemetry &amp; Real-Time Model Orchestration</text>
+      
+      <!-- Metrics Badge -->
+      <g transform="translate(0, 135)">
+        <rect x="0" y="0" width="280" height="38" rx="8" fill="#161616" stroke="#22FF00" stroke-opacity="0.4" />
+        <text x="18" y="24" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700">★ 4.8X FASTER TASK EXECUTION</text>
+      </g>
+    </g>
+
+    <!-- Center Interactive Digital HUD Terminal Display -->
+    <g transform="translate(760, 220)">
+      <!-- Terminal Frame Window -->
+      <rect x="0" y="0" width="780" height="470" rx="18" fill="#111111" stroke="#262626" stroke-width="1.5" />
+      
+      <!-- Title Bar -->
+      <rect x="0" y="0" width="780" height="44" rx="18" fill="#181818" />
+      <circle cx="28" cy="22" r="5" fill="#FF5F56" />
+      <circle cx="46" cy="22" r="5" fill="#FFBD2E" />
+      <circle cx="64" cy="22" r="5" fill="#27C93F" />
+      <text x="95" y="27" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="12">synthetix@gpu-cluster-04:~# ./orchestrate --stream</text>
+      
+      <!-- HUD Telemetry Gauges inside terminal -->
+      <g transform="translate(30, 70)">
+        <!-- Cluster Node 1 -->
+        <rect x="0" y="0" width="220" height="120" rx="12" fill="#161616" stroke="#262626" />
+        <text x="16" y="30" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="11">INFERENCE LATENCY</text>
+        <text x="16" y="70" fill="#22FF00" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="32" font-weight="800">1.14 ms</text>
+        <text x="16" y="98" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="11">● SUB-MILLISECOND</text>
+
+        <!-- Cluster Node 2 -->
+        <rect x="250" y="0" width="220" height="120" rx="12" fill="#161616" stroke="#262626" />
+        <text x="16" y="30" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="11">MODEL THROUGHPUT</text>
+        <text x="16" y="70" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="32" font-weight="800">14.8k t/s</text>
+        <text x="16" y="98" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="11">H100 NVLINK ACTIVE</text>
+
+        <!-- Cluster Node 3 -->
+        <rect x="500" y="0" width="220" height="120" rx="12" fill="#161616" stroke="#262626" />
+        <text x="16" y="30" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="11">MEMORY ALLOCATED</text>
+        <text x="16" y="70" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="32" font-weight="800">768 GB</text>
+        <text x="16" y="98" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="11">99.98% POOL STABILITY</text>
+      </g>
+
+      <!-- Real-time Canvas Neural Waveform -->
+      <g transform="translate(30, 215)">
+        <rect x="0" y="0" width="720" height="225" rx="12" fill="#141414" stroke="#22FF00" stroke-opacity="0.3" />
+        
+        <!-- Gridlines -->
+        <line x1="0" y1="112" x2="720" y2="112" stroke="#222222" stroke-width="1" />
+        <line x1="180" y1="0" x2="180" y2="225" stroke="#222222" stroke-width="1" />
+        <line x1="360" y1="0" x2="360" y2="225" stroke="#222222" stroke-width="1" />
+        <line x1="540" y1="0" x2="540" y2="225" stroke="#222222" stroke-width="1" />
+
+        <!-- Sine Neural Wave -->
+        <path d="M 0 112 Q 90 20, 180 112 T 360 112 T 540 112 T 720 112" fill="none" stroke="#22FF00" stroke-width="3" filter="url(#neon-glow)" />
+        <path d="M 0 112 Q 90 60, 180 112 T 360 112 T 540 112 T 720 112" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.8" />
+        <text x="25" y="30" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="11">LIVE TENSOR ATTENTION HEAD DIVERGENCE STREAM</text>
+      </g>
+    </g>
+
+    <!-- Bottom Left Specs Card -->
+    <g transform="translate(60, 710)">
+      <rect x="0" y="0" width="460" height="190" rx="14" fill="#141414" stroke="#262626" />
+      <rect x="0" y="0" width="4" height="190" fill="#22FF00" rx="2" />
+      
+      <text x="28" y="38" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="16" font-weight="700">ENGINEERING DELIVERABLES</text>
+      
+      <g transform="translate(28, 65)">
+        <circle cx="6" cy="6" r="3" fill="#22FF00" />
+        <text x="20" y="10" fill="#A3A3A3" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="13">High-Frequency Telemetry Canvas Dashboard</text>
+
+        <circle cx="6" cy="36" r="3" fill="#22FF00" />
+        <text x="20" y="40" fill="#A3A3A3" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="13">Headless Keyboard-First Terminal Command Palette</text>
+
+        <circle cx="6" cy="66" r="3" fill="#22FF00" />
+        <text x="20" y="70" fill="#A3A3A3" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="13">Zero-Latency Dark Mode Micro-Interactions</text>
+      </g>
+      
+      <text x="28" y="165" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="11">CLIENT: SYNTHETIX SYSTEMS INC • SAN FRANCISCO, CA</text>
+    </g>
+  
+</svg>

@@ -191,7 +191,7 @@ export const brandData: BrandData = {
       tagline: 'Autonomous AI orchestration engine with real-time streaming visuals.',
       description:
         'Next-generation intelligent agent runner featuring zero-latency reactive rendering and hardware-accelerated graphics.',
-      image: '/images/project-1.jpg',
+      image: '/images/project-3-cover.svg',
       tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
       metrics: '4.8x faster execution, 99.99% uptime',
       liveUrl: 'https://example.com/project-1',
@@ -205,7 +205,7 @@ export const brandData: BrandData = {
       tagline: 'Decentralized liquidity vault with cryptographic safety guarantees.',
       description:
         'A resilient institutional-grade liquidity engine operating with sub-second finality and biometric authorization.',
-      image: '/images/project-2.jpg',
+      image: '/images/project-1-cover.svg',
       tags: ['TypeScript', 'Tailwind CSS', 'Web3', 'Node.js'],
       metrics: '$240M+ TVL secured',
       liveUrl: 'https://example.com/project-2',
@@ -219,7 +219,7 @@ export const brandData: BrandData = {
       tagline: 'Ultra-low latency telemetry ingest and streaming visualization matrix.',
       description:
         'Distributed monitoring system capable of ingesting billions of events daily with instant percentile queries.',
-      image: '/images/project-3.jpg',
+      image: '/images/project-2-cover.svg',
       tags: ['React', 'Lenis', 'Tailwind CSS', 'WebGL'],
       metrics: '<12ms query response at scale',
       liveUrl: 'https://example.com/project-3',
@@ -233,7 +233,7 @@ export const brandData: BrandData = {
       tagline: 'Hyper-minimalist, tokenized component system for enterprise design teams.',
       description:
         'Strictly typed headless design primitives engineered for accessible micro-interactions and dark-mode elegance.',
-      image: '/images/project-4.jpg',
+      image: '/images/project-4-cover.svg',
       tags: ['Framer Motion', 'Tailwind CSS', 'Accessibility'],
       metrics: 'Over 50 accessible primitives',
       liveUrl: 'https://example.com/project-4',
@@ -247,7 +247,7 @@ export const brandData: BrandData = {
       tagline: 'Interactive 3D product showcase powered by modern WebGL shaders.',
       description:
         'A fluid cinematic journey showcasing luxury hardware through smooth kinetic physics and interactive cameras.',
-      image: '/images/project-5.jpg',
+      image: '/images/project-5-cover.svg',
       tags: ['Three.js', 'Lenis', 'TypeScript', 'Tailwind'],
       metrics: '60 FPS silky smooth interactions',
       liveUrl: 'https://example.com/project-5',
@@ -261,7 +261,7 @@ export const brandData: BrandData = {
       tagline: 'Global edge deployments and configuration management with instant diffs.',
       description:
         'Unified edge orchestration CLI and dashboard enabling effortless multi-cloud canary rollouts.',
-      image: '/images/project-6.jpg',
+      image: '/images/project-6-cover.svg',
       tags: ['React', 'TypeScript', 'Tailwind CSS', 'GraphQL'],
       metrics: 'Instant atomic rollbacks in 150ms',
       liveUrl: 'https://example.com/project-6',

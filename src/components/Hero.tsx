@@ -123,7 +123,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: -24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.28, ease: EASE_ENTRANCE }}
-            className="max-w-[24rem] md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9 md:max-w-[26rem] md:justify-self-end flex flex-col md:items-end"
+            className="max-w-[24rem] md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9 md:max-w-[26rem] md:justify-self-end flex flex-col items-start text-left"
           >
             <p className="text-xs sm:text-sm md:text-base font-medium leading-[1.5] text-white">
               {brandData.brand.description}

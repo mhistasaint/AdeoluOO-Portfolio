@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <!-- Background Grid -->
+    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1c1c1c" stroke-width="1" />
+    </pattern>
+    <pattern id="dot-pattern" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#262626" />
+    </pattern>
+    <!-- Gradients -->
+    <linearGradient id="neon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22FF00" />
+      <stop offset="100%" stop-color="#00FF2A" />
+    </linearGradient>
+    <linearGradient id="neon-glow-fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22FF00" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#22FF00" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="dark-card-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181818" />
+      <stop offset="100%" stop-color="#111111" />
+    </linearGradient>
+    <linearGradient id="surface-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222222" />
+      <stop offset="100%" stop-color="#141414" />
+    </linearGradient>
+    <linearGradient id="silver-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#A3A3A3" />
+      <stop offset="100%" stop-color="#555555" />
+    </linearGradient>
+    <!-- Glow Filters -->
+    <filter id="neon-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base Abyss Background -->
+  <rect width="100%" height="100%" fill="#0B0B0B" />
+  
+  <!-- Subtle Grid Pattern -->
+  <rect width="100%" height="100%" fill="url(#grid-pattern)" opacity="0.65" />
+  
+  <!-- Subtle Radial Background Glow -->
+  <circle cx="800" cy="500" r="450" fill="#22FF00" opacity="0.035" filter="url(#soft-glow)" />
+
+  <!-- Outer Frame & Corner Tech Markers -->
+  <rect x="24" y="24" width="1552" height="952" fill="none" stroke="#222222" stroke-width="1.5" rx="16" />
+  
+  <!-- Corner Crosshairs -->
+  <g stroke="#22FF00" stroke-width="1.5" opacity="0.6">
+    <path d="M 40 50 L 40 40 L 50 40" fill="none" />
+    <path d="M 1550 40 L 1560 40 L 1560 50" fill="none" />
+    <path d="M 40 950 L 40 960 L 50 960" fill="none" />
+    <path d="M 1550 960 L 1560 960 L 1560 950" fill="none" />
+  </g>
+
+  
+    <!-- Slide Header -->
+    <g transform="translate(60, 65)">
+      <rect x="0" y="0" width="130" height="26" rx="13" fill="#161616" stroke="#262626" />
+      <text x="14" y="17" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">SLIDE 02 / 03</text>
+      <text x="150" y="18" fill="#8E8E8E" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="14" font-weight="600">KRYPTON PROTOCOL // BRAND IDENTITY</text>
+      <text x="1480" y="18" text-anchor="end" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="12">COLOR &amp; TYPE TOKENS</text>
+    </g>
+
+    <!-- Main Title -->
+    <g transform="translate(60, 130)">
+      <text x="0" y="32" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="34" font-weight="800">TYPOGRAPHY &amp; CHROMATIC SPECTRUM</text>
+      <text x="0" y="62" fill="#8E8E8E" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="16">Monochrome Obsidian Foundations Powered by High-Chroma Electric Neon Accents</text>
+    </g>
+
+    <!-- Color Palette Swatches -->
+    <g transform="translate(60, 220)">
+      <!-- Swatch 1: Neon Lime -->
+      <g transform="translate(0, 0)">
+        <rect x="0" y="0" width="270" height="230" rx="14" fill="#22FF00" />
+        <rect x="0" y="150" width="270" height="80" rx="0" fill="#111111" />
+        <text x="18" y="176" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="14" font-weight="700">ACCENT NEON GREEN</text>
+        <text x="18" y="196" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="12">#22FF00 • RGB(34, 255, 0)</text>
+        <text x="18" y="214" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="11">CMYK: 68, 0, 100, 0</text>
+      </g>
+
+      <!-- Swatch 2: Abyss Black -->
+      <g transform="translate(295, 0)">
+        <rect x="0" y="0" width="270" height="230" rx="14" fill="#0B0B0B" stroke="#262626" />
+        <rect x="0" y="150" width="270" height="80" fill="#161616" />
+        <text x="18" y="176" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="14" font-weight="700">ABYSS OBSIDIAN</text>
+        <text x="18" y="196" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="12">#0B0B0B • RGB(11, 11, 11)</text>
+        <text x="18" y="214" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="11">PRIMARY BASE CANVAS</text>
+      </g>
+
+      <!-- Swatch 3: Elevated Card Carbon -->
+      <g transform="translate(590, 0)">
+        <rect x="0" y="0" width="270" height="230" rx="14" fill="#161616" stroke="#262626" />
+        <rect x="0" y="150" width="270" height="80" fill="#111111" />
+        <text x="18" y="176" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="14" font-weight="700">ELEVATED CARD SURFACE</text>
+        <text x="18" y="196" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="12">#161616 • BORDER #262626</text>
+        <text x="18" y="214" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="11">CARD &amp; CONTAINER LAYER</text>
+      </g>
+
+      <!-- Swatch 4: Saint Pure White -->
+      <g transform="translate(885, 0)">
+        <rect x="0" y="0" width="270" height="230" rx="14" fill="#FFFFFF" />
+        <rect x="0" y="150" width="270" height="80" fill="#111111" />
+        <text x="18" y="176" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="14" font-weight="700">SAINT PURE WHITE</text>
+        <text x="18" y="196" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="12">#FFFFFF • RGB(255, 255, 255)</text>
+        <text x="18" y="214" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="11">HEADLINES &amp; MAXIMUM CONTRAST</text>
+      </g>
+
+      <!-- Swatch 5: Smoke Neutral -->
+      <g transform="translate(1180, 0)">
+        <rect x="0" y="0" width="270" height="230" rx="14" fill="#8E8E8E" />
+        <rect x="0" y="150" width="270" height="80" fill="#111111" />
+        <text x="18" y="176" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="14" font-weight="700">GRAY SMOKE NEUTRAL</text>
+        <text x="18" y="196" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="12">#8E8E8E • RGB(142, 142, 142)</text>
+        <text x="18" y="214" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="11">BODY COPY &amp; SECONDARY LABELS</text>
+      </g>
+    </g>
+
+    <!-- Typography Specimen Showcase -->
+    <g transform="translate(60, 490)">
+      <!-- Left Column: Display Typography (Plus Jakarta Sans) -->
+      <rect x="0" y="0" width="715" height="430" rx="16" fill="#141414" stroke="#262626" />
+      <text x="35" y="45" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="12">PRIMARY HEADLINE TYPEFACE</text>
+      <text x="35" y="90" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="36" font-weight="800">Plus Jakarta Sans</text>
+      
+      <text x="35" y="145" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="28" font-weight="700" letter-spacing="-1">
+        Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz
+      </text>
+      
+      <text x="35" y="195" fill="#8E8E8E" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="20">
+        0123456789 • !@#$%&amp;*()_+-=[]{}|;:?
+      </text>
+
+      <g transform="translate(35, 240)">
+        <line x1="0" y1="0" x2="645" y2="0" stroke="#262626" stroke-width="1" />
+        <text x="0" y="35" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="22" font-weight="800">Display 800 — Institutional Authority</text>
+        <text x="0" y="70" fill="#FFFFFF" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="18" font-weight="600">Headline 600 — Architectural Elegance</text>
+        <text x="0" y="105" fill="#A3A3A3" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="15" font-weight="400">Body 400 — Optimized for sustained readability across all form factors</text>
+      </g>
+
+      <!-- Right Column: Monospaced Telemetry (JetBrains Mono) -->
+      <g transform="translate(735, 0)">
+        <rect x="0" y="0" width="715" height="430" rx="16" fill="#141414" stroke="#262626" />
+        <text x="35" y="45" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="12">TECHNICAL &amp; METRIC TYPEFACE</text>
+        <text x="35" y="90" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="34" font-weight="700">JetBrains Mono</text>
+        
+        <text x="35" y="145" fill="#22FF00" font-family="'JetBrains Mono', monospace" font-size="22">
+          const KRYPTON_ENGINE = { status: "ACTIVE", tvl: "$240M" };
+        </text>
+
+        <text x="35" y="195" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="18">
+          0123456789 // 0xDEADBEEF // LATENCY &lt; 1.2ms
+        </text>
+
+        <g transform="translate(35, 240)">
+          <line x1="0" y1="0" x2="645" y2="0" stroke="#262626" stroke-width="1" />
+          <text x="0" y="35" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700">BOLD 700 — Telemetry Gauges &amp; Callouts</text>
+          <text x="0" y="70" fill="#A3A3A3" font-family="'JetBrains Mono', monospace" font-size="15">MEDIUM 500 — Coordinate Values &amp; Currency Feeds</text>
+          <text x="0" y="105" fill="#8E8E8E" font-family="'JetBrains Mono', monospace" font-size="14">REGULAR 400 — Audit Hashes &amp; Protocol Metadata</text>
+        </g>
+      </g>
+    </g>
+  
+</svg>

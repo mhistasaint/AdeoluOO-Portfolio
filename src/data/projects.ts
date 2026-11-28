@@ -9,6 +9,7 @@ export interface Project {
   solution: string;
   deliverables: string[];
   coverImage: string;
+  galleryImages: string[];
   tagline?: string;
   metrics?: string;
   accentColor?: string;
@@ -36,7 +37,7 @@ export const projectsData: Project[] = [
     challenge:
       'The client operated in a crowded DeFi and web3 market plagued by neon cliches and uninspired gradients. They needed an austere, institutional aesthetic that communicated sovereign-grade reliability, regulatory confidence, and mathematical precision.',
     solution:
-      'Engineered an architectural brand identity rooted in monolithic geometry, deep obsidian obsidian surfaces, and high-visibility kinetic highlights. Developed custom typography rules, grid matrices, and physical collateral specifications.',
+      'Engineered an architectural brand identity rooted in monolithic geometry, deep obsidian surfaces, and high-visibility kinetic highlights. Developed custom typography rules, grid matrices, and physical collateral specifications.',
     deliverables: [
       'Brand Architecture & Guidelines',
       'Custom Geometric Logomark & Monogram',
@@ -44,7 +45,12 @@ export const projectsData: Project[] = [
       'Physical Stationery & Metallic Print Specs',
       'Spatial Event Graphics & Exhibition Stage',
     ],
-    coverImage: '/images/project-1.jpg',
+    coverImage: '/images/project-1-cover.svg',
+    galleryImages: [
+      '/images/project-1-1.svg',
+      '/images/project-1-2.svg',
+      '/images/project-1-3.svg',
+    ],
     metrics: '$240M+ TVL secured post-rebrand',
     accentColor: '#22FF00',
   },
@@ -68,7 +74,12 @@ export const projectsData: Project[] = [
       'Duotone Photo Color Correction Matrix',
       'Exhibition Companion Booklet & Poster Print',
     ],
-    coverImage: '/images/project-2.jpg',
+    coverImage: '/images/project-2-cover.svg',
+    galleryImages: [
+      '/images/project-2-1.svg',
+      '/images/project-2-2.svg',
+      '/images/project-2-3.svg',
+    ],
     metrics: 'Sold out 2,500 copies within 72 hours',
     accentColor: '#00FF2A',
   },
@@ -92,7 +103,12 @@ export const projectsData: Project[] = [
       'Interactive Micro-Animations & Sound FX Spec',
       'Design Engineering Prototype (React + TS)',
     ],
-    coverImage: '/images/project-3.jpg',
+    coverImage: '/images/project-3-cover.svg',
+    galleryImages: [
+      '/images/project-3-1.svg',
+      '/images/project-3-2.svg',
+      '/images/project-3-3.svg',
+    ],
     metrics: '4.8x faster user task execution',
     accentColor: '#22FF00',
   },
@@ -116,8 +132,71 @@ export const projectsData: Project[] = [
       'Limited Edition Slipcase & Packaging Box',
       'Digital Reader Experience & Micro-site',
     ],
-    coverImage: '/images/project-4.jpg',
+    coverImage: '/images/project-4-cover.svg',
+    galleryImages: [
+      '/images/project-4-1.svg',
+      '/images/project-4-2.svg',
+      '/images/project-4-3.svg',
+    ],
     metrics: 'Featured in European Design Awards 2024',
+    accentColor: '#22FF00',
+  },
+  {
+    id: 'vortex-spatial',
+    title: 'Vortex Spatial Studio',
+    category: 'Digital',
+    year: '2025',
+    client: 'Vortex Interactive AB',
+    tagline: 'Cinematic 3D WebGL configurator and spatial audio engine.',
+    summary:
+      'An interactive hardware showroom engineered with real-time PBR shaders, procedural lighting, and zero-latency physics.',
+    challenge:
+      'Showcasing intricate mechanical hardware in real-time 3D on consumer mobile devices without thermal throttling or frame rate degradation.',
+    solution:
+      'Architected an ultra-lightweight WebGL pipeline featuring custom GLSL raymarching shaders, compressed glTF Draco meshes, dynamic level-of-detail (LOD), and spatial HRTF audio feedback.',
+    deliverables: [
+      'Interactive 3D Product Configurator',
+      'Custom GLSL PBR Shaders & Lighting Engine',
+      'WebAudio Spatial HRTF Acoustic Engine',
+      'Performance Optimization & LOD System',
+      'Headless E-Commerce Integration Pipeline',
+    ],
+    coverImage: '/images/project-5-cover.svg',
+    galleryImages: [
+      '/images/project-5-1.svg',
+      '/images/project-5-2.svg',
+      '/images/project-5-3.svg',
+    ],
+    metrics: '60 FPS sustained on mobile devices',
+    accentColor: '#22FF00',
+  },
+  {
+    id: 'nexus-cloud',
+    title: 'Nexus Cloud Control',
+    category: 'Brand Identity',
+    year: '2024',
+    client: 'Nexus Edge Systems',
+    tagline: 'Sovereign global edge infrastructure and canary deployment mesh.',
+    summary:
+      'A comprehensive brand architecture and mission-critical developer console design for globally distributed edge compute networks.',
+    challenge:
+      'Enterprise DevOps infrastructure products often look intimidating and generic. Nexus needed an uncompromising, precision-engineered brand presence that commands trust from Fortune 500 SREs.',
+    solution:
+      'Devised a monolithic brand identity system inspired by telecommunication conduits and optical laser matrices, complete with strict technical documentation templates, physical datacenter signage, and CLI aesthetics.',
+    deliverables: [
+      'Global Brand Identity & Design Tokens',
+      'Technical Documentation & SRE Guide System',
+      'Datacenter Environmental Wayfinding & Signage',
+      'Developer Console Interface & Terminal Theme',
+      'Branded Enterprise Merchandise & Hardware Tags',
+    ],
+    coverImage: '/images/project-6-cover.svg',
+    galleryImages: [
+      '/images/project-6-1.svg',
+      '/images/project-6-2.svg',
+      '/images/project-6-3.svg',
+    ],
+    metrics: '150ms global atomic rollbacks',
     accentColor: '#22FF00',
   },
 ];
