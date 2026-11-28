@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import type { Project } from '../data/projects';
 
+type ViewMode = 'split' | 'gallery-full' | 'details-full';
+
 interface CaseStudyDrawerProps {
   project: Project | null;
   onClose: () => void;
@@ -19,9 +21,18 @@ interface CaseStudyDrawerProps {
 
 export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerProps) {
   const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(null);
+  const [viewMode, setViewMode] = useState<ViewMode>('split');
+
+  // Reset viewMode back to 'split' whenever a new project is selected
+  const [prevProjectId, setPrevProjectId] = useState<string | undefined>(project?.id);
+  if (project?.id !== prevProjectId) {
+    setPrevProjectId(project?.id);
+    setViewMode('split');
+  }
 
   const handleClose = useCallback(() => {
     setActiveLightboxIndex(null);
+    setViewMode('split');
     onClose();
   }, [onClose]);
 
@@ -80,18 +91,138 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
         aria-modal="true"
         aria-label={`${project.title} Case Study`}
       >
-        {/* Full-Viewport 2-Column Split Layout */}
+        {/* Mobile Top Segmented Bar (< 1024px) */}
+        <div className="lg:hidden sticky top-0 z-40 bg-[#0B0B0B]/95 backdrop-blur-md px-3 sm:px-4 py-2.5 border-b border-[#262626] flex items-center justify-between gap-2 shrink-0">
+          <div
+            role="tablist"
+            aria-label="Select mobile view mode"
+            className="flex items-center p-0.5 sm:p-1 rounded-full bg-[#161616] border border-[#262626]"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'split'}
+              onClick={() => setViewMode('split')}
+              className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-tight transition-all duration-200 ${
+                viewMode === 'split'
+                  ? 'bg-[#22FF00] text-[#0B0B0B] shadow-[0_0_12px_rgba(34,255,0,0.4)]'
+                  : 'text-[#8E8E8E] hover:text-white'
+              }`}
+            >
+              Split
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'gallery-full'}
+              onClick={() => setViewMode('gallery-full')}
+              className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-tight transition-all duration-200 ${
+                viewMode === 'gallery-full'
+                  ? 'bg-[#22FF00] text-[#0B0B0B] shadow-[0_0_12px_rgba(34,255,0,0.4)]'
+                  : 'text-[#8E8E8E] hover:text-white'
+              }`}
+            >
+              Gallery
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'details-full'}
+              onClick={() => setViewMode('details-full')}
+              className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-tight transition-all duration-200 ${
+                viewMode === 'details-full'
+                  ? 'bg-[#22FF00] text-[#0B0B0B] shadow-[0_0_12px_rgba(34,255,0,0.4)]'
+                  : 'text-[#8E8E8E] hover:text-white'
+              }`}
+            >
+              Case Study
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Close project showcase modal"
+            className="w-8 h-8 rounded-full bg-[#161616] border border-[#262626] text-white flex items-center justify-center hover:bg-[#22FF00] hover:text-[#0B0B0B] hover:border-[#22FF00] transition-colors shrink-0 shadow-md"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Floating Restore Bar when Right Case Study Panel is collapsed (gallery-full) */}
+        {viewMode === 'gallery-full' && (
+          <div className="fixed top-4 right-4 sm:top-5 sm:right-5 z-[60] flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setViewMode('split')}
+              className="px-3.5 sm:px-4 py-2 rounded-full bg-[#161616]/90 backdrop-blur-md border border-[#262626] hover:border-[#22FF00] text-white hover:text-[#22FF00] text-xs font-mono font-medium flex items-center gap-1.5 shadow-xl transition-all duration-200"
+            >
+              <ChevronLeft className="w-3.5 h-3.5 text-[#22FF00]" />
+              <span>Show Case Study</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close project showcase modal"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#161616]/90 backdrop-blur-md border border-[#262626] text-white flex items-center justify-center hover:bg-[#22FF00] hover:text-[#0B0B0B] hover:border-[#22FF00] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] shadow-xl"
+            >
+              <X className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+          </div>
+        )}
+
+        {/* Center Divider Collapse / Expand Controls (Desktop Only in split mode) */}
+        {viewMode === 'split' && (
+          <div
+            aria-label="Panel view controls"
+            className="hidden lg:flex flex-col items-center gap-1.5 p-1 rounded-full bg-[#161616]/95 backdrop-blur-md border border-[#262626] shadow-[0_4px_25px_rgba(0,0,0,0.7)] absolute left-[60%] top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 transition-all duration-200 hover:border-[#22FF00]/50"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode('details-full')}
+              title="Collapse Gallery / Expand Case Study"
+              aria-label="Collapse Gallery and expand Case Study full width"
+              className="w-7 h-7 rounded-full flex items-center justify-center text-[#8E8E8E] hover:text-[#22FF00] hover:bg-[#222222] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00]"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="w-3.5 h-[1px] bg-[#262626]" />
+            <button
+              type="button"
+              onClick={() => setViewMode('gallery-full')}
+              title="Collapse Case Study / Expand Gallery"
+              aria-label="Collapse Case Study and expand Gallery full width"
+              className="w-7 h-7 rounded-full flex items-center justify-center text-[#8E8E8E] hover:text-[#22FF00] hover:bg-[#222222] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00]"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {/* Full-Viewport 2-Column Split / Full-Width Layout */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
           transition={{ duration: 0.35, ease: 'easeOut' }}
-          className="flex-1 flex flex-col lg:flex-row h-full w-full overflow-y-auto lg:overflow-hidden"
+          className="flex-1 flex flex-col lg:flex-row h-full w-full overflow-y-auto lg:overflow-hidden relative"
         >
           {/* ================= LEFT PANEL: SEAMLESS 5-SLIDE GALLERY ================= */}
-          <div className="w-full lg:w-[60%] h-auto lg:h-full lg:overflow-y-auto p-0 border-b lg:border-b-0 lg:border-r border-[#262626] bg-[#0B0B0B]">
+          <div
+            className={`h-auto lg:h-full lg:overflow-y-auto p-0 border-b lg:border-b-0 border-[#262626] bg-[#0B0B0B] transition-all duration-300 ease-out ${
+              viewMode === 'details-full'
+                ? 'hidden lg:hidden'
+                : viewMode === 'gallery-full'
+                ? 'w-full lg:w-full lg:border-r-0'
+                : 'w-full lg:w-[60%] lg:border-r'
+            }`}
+          >
             {/* Gallery Images Vertical Stack - Seamless edge-to-edge */}
-            <div className="flex flex-col space-y-0 gap-0 p-0">
+            <div
+              className={`flex flex-col space-y-0 gap-0 p-0 transition-all duration-300 ${
+                viewMode === 'gallery-full' ? 'max-w-6xl mx-auto' : 'w-full'
+              }`}
+            >
               {galleryImages.map((imgSrc, idx) => (
                 <div
                   key={idx}
@@ -117,10 +248,22 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
           </div>
 
           {/* ================= RIGHT PANEL: CASE STUDY DETAILS ================= */}
-          <div className="w-full lg:w-[40%] h-auto lg:h-full lg:overflow-y-auto p-5 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-[#0E0E0E]">
+          <div
+            className={`h-auto lg:h-full lg:overflow-y-auto p-5 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-[#0E0E0E] transition-all duration-300 ease-out ${
+              viewMode === 'gallery-full'
+                ? 'hidden lg:hidden'
+                : viewMode === 'details-full'
+                ? 'w-full lg:w-full'
+                : 'w-full lg:w-[40%]'
+            }`}
+          >
             {/* Main Details Body */}
-            <div className="space-y-6 flex-1">
-              {/* Top Header: Project Name & Subtitle on Left, Close X on Right */}
+            <div
+              className={`space-y-6 flex-1 transition-all duration-300 ${
+                viewMode === 'details-full' ? 'max-w-4xl mx-auto w-full' : 'w-full'
+              }`}
+            >
+              {/* Top Header: Project Name & Subtitle on Left, Action Buttons on Right */}
               <div className="flex items-start justify-between gap-4 pb-2 border-b border-[#262626]/80">
                 <div className="space-y-1.5 min-w-0">
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white leading-tight">
@@ -133,15 +276,27 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
                   )}
                 </div>
 
-                {/* Close X Button aligned cleanly at the top right */}
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  aria-label="Close project showcase modal"
-                  className="w-10 h-10 rounded-full bg-[#161616] border border-[#262626] text-white flex items-center justify-center hover:bg-[#22FF00] hover:text-[#0B0B0B] hover:border-[#22FF00] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] shrink-0 shadow-lg"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                {/* Right controls: Restore Gallery button (if collapsed) + Close X button */}
+                <div className="flex items-center gap-2 shrink-0">
+                  {viewMode === 'details-full' && (
+                    <button
+                      type="button"
+                      onClick={() => setViewMode('split')}
+                      className="px-3.5 py-2 rounded-full bg-[#161616] border border-[#262626] hover:border-[#22FF00] text-white hover:text-[#22FF00] text-xs font-mono font-medium flex items-center gap-1.5 transition-all duration-200 shadow-md"
+                    >
+                      <ChevronRight className="w-3.5 h-3.5 text-[#22FF00]" />
+                      <span>Show Gallery</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleClose}
+                    aria-label="Close project showcase modal"
+                    className="w-10 h-10 rounded-full bg-[#161616] border border-[#262626] text-white flex items-center justify-center hover:bg-[#22FF00] hover:text-[#0B0B0B] hover:border-[#22FF00] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] shrink-0 shadow-lg"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
               </div>
 
               {/* Compact Client / Year / Domain metadata row */}
@@ -232,7 +387,11 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
             </div>
 
             {/* Bottom Action Footer */}
-            <div className="pt-6 border-t border-[#262626] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0">
+            <div
+              className={`pt-6 border-t border-[#262626] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shrink-0 ${
+                viewMode === 'details-full' ? 'max-w-4xl mx-auto w-full' : 'w-full'
+              }`}
+            >
               <a
                 href="#contact"
                 onClick={handleClose}
@@ -261,7 +420,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setActiveLightboxIndex(null)}
-            className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-center p-3 sm:p-6 md:p-10 cursor-zoom-out"
+            className="fixed inset-0 z-[80] bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-center p-3 sm:p-6 md:p-10 cursor-zoom-out"
           >
             {/* Top Lightbox Bar */}
             <div
