@@ -14,14 +14,14 @@ const graphicTools: ToolItem[] = [
     level: 'Expert',
     icon: () => (
       <svg className="w-8 h-8 sm:w-10 sm:h-10 shrink-0" viewBox="0 0 40 40" fill="none">
-        <circle cx="20" cy="20" r="18" fill="#0B0B0B" stroke="#22C55E" strokeWidth="2.5" />
+        <circle cx="20" cy="20" r="18" fill="#0B0B0B" stroke="#22FF00" strokeWidth="2.5" />
         <path
           d="M26 14C23.5 11.5 17 11.5 14.5 15.5C12 19.5 13 25 17 28C21 31 25.5 28 26.5 26"
-          stroke="#22C55E"
+          stroke="#22FF00"
           strokeWidth="3"
           strokeLinecap="round"
         />
-        <circle cx="20" cy="20" r="4.5" fill="#22C55E" />
+        <circle cx="20" cy="20" r="4.5" fill="#22FF00" />
       </svg>
     ),
   },
@@ -102,9 +102,9 @@ const webTools: ToolItem[] = [
     highlightLevel: true,
     icon: () => (
       <svg className="w-8 h-8 sm:w-10 sm:h-10 shrink-0" viewBox="0 0 40 40" fill="none">
-        <circle cx="20" cy="20" r="18" fill="#0B0B0B" stroke="#22C55E" strokeWidth="2.5" />
-        <polygon points="20,10 29,28 11,28" stroke="#22C55E" strokeWidth="2.5" fill="none" />
-        <circle cx="20" cy="22" r="2.5" fill="#22C55E" />
+        <circle cx="20" cy="20" r="18" fill="#0B0B0B" stroke="#22FF00" strokeWidth="2.5" />
+        <polygon points="20,10 29,28 11,28" stroke="#22FF00" strokeWidth="2.5" fill="none" />
+        <circle cx="20" cy="22" r="2.5" fill="#22FF00" />
       </svg>
     ),
   },

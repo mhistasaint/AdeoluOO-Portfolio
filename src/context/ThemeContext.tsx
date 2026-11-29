@@ -1,4 +1,4 @@
-﻿import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 export type Theme = 'dark' | 'light';
 
@@ -16,11 +16,37 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     try {
       const stored = localStorage.getItem('portfolio-theme') as Theme | null;
       if (stored === 'light' || stored === 'dark') return stored;
+      return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     } catch {
-      // ignore
+      return 'dark';
     }
-    return 'dark';
   });
+
+  // Track if user explicitly chose a theme
+  const [hasExplicitPreference, setHasExplicitPreference] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const stored = localStorage.getItem('portfolio-theme');
+      return stored === 'light' || stored === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  // Listen to live system preference changes if no manual override was set
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: light)');
+    const handleMediaChange = (e: MediaQueryListEvent) => {
+      // Only auto-switch if the user hasn't explicitly set a preference
+      if (!hasExplicitPreference) {
+        setThemeState(e.matches ? 'light' : 'dark');
+      }
+    };
+
+    mediaQuery.addEventListener('change', handleMediaChange);
+    return () => mediaQuery.removeEventListener('change', handleMediaChange);
+  }, [hasExplicitPreference]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -31,18 +57,22 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       root.classList.remove('light');
       root.classList.add('dark');
     }
-    try {
-      localStorage.setItem('portfolio-theme', theme);
-    } catch {
-      // ignore
+    if (hasExplicitPreference) {
+      try {
+        localStorage.setItem('portfolio-theme', theme);
+      } catch {
+        // ignore
+      }
     }
-  }, [theme]);
+  }, [theme, hasExplicitPreference]);
 
   const toggleTheme = () => {
+    setHasExplicitPreference(true);
     setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   const setTheme = (t: Theme) => {
+    setHasExplicitPreference(true);
     setThemeState(t);
   };
 

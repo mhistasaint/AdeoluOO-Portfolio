@@ -146,7 +146,7 @@ export default function Hero() {
                 className={`group inline-flex items-center rounded-full py-2 px-4 sm:py-2.5 sm:pl-2.5 sm:pr-6 text-xs sm:text-sm md:text-[15px] font-semibold tracking-[-0.01em] transition-[background-color,box-shadow,transform] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] border ${
                   theme === 'light'
                     ? 'bg-[#15803D] hover:bg-[#166534] text-[#FFFFFF] shadow-[0_4px_18px_rgba(21,128,61,0.35)] border-[#15803D]'
-                    : 'bg-[#22C55E] hover:bg-[#16A34A] text-[#0B0B0B] shadow-[0_0_25px_-6px_rgba(34,197,94,0.65)] hover:shadow-[0_0_35px_-6px_rgba(34,197,94,0.85)] border-[#16A34A]'
+                    : 'bg-[#22FF00] hover:bg-[#00FF2A] text-[#0B0B0B] shadow-[0_0_25px_-6px_rgba(34,255,0,0.75)] hover:shadow-[0_0_40px_-6px_rgba(34,255,0,0.95)] border-[#18B800]'
                 }`}
               >
                 <span className="flex h-7 w-7 sm:h-8 sm:w-8 md:h-9 md:w-9 items-center justify-center rounded-full bg-white text-[#0B0B0B] mr-2 sm:mr-3 shadow-sm">
@@ -188,8 +188,8 @@ export default function Hero() {
                     <linearGradient id="adeoluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#FFFFFF" />
                       <stop offset="68%" stopColor="#FFFFFF" />
-                      <stop offset="72%" stopColor="#4ADE80" />
-                      <stop offset="100%" stopColor="#4ADE80" />
+                      <stop offset="72%" stopColor="#22FF00" />
+                      <stop offset="100%" stopColor="#22FF00" />
                     </linearGradient>
                   )}
                 </defs>
@@ -213,7 +213,7 @@ export default function Hero() {
                 <span className={theme === 'light' ? 'text-[#0B0B0B]' : 'text-[#FFFFFF]'}>
                   God.
                 </span>
-                <span className={theme === 'light' ? 'text-[#15803D]' : 'text-[#4ADE80] drop-shadow-[0_0_12px_rgba(74,222,128,0.35)]'}>
+                <span className={theme === 'light' ? 'text-[#15803D]' : 'text-[#22FF00] drop-shadow-[0_0_12px_rgba(34,255,0,0.45)]'}>
                   Graphics.
                 </span>
                 <span className={theme === 'light' ? 'text-[#0B0B0B]' : 'text-[#FFFFFF]'}>

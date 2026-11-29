@@ -94,7 +94,7 @@ export default function Header() {
                   isActive
                     ? theme === 'light'
                       ? 'border border-[#15803D] text-[#15803D] bg-[#15803D]/10 shadow-sm'
-                      : 'border border-[#22C55E] text-[#4ADE80] bg-[#22C55E]/10 shadow-[0_0_15px_rgba(34,197,94,0.2)]'
+                      : 'border border-[#22FF00] text-[#22FF00] bg-[#22FF00]/10 shadow-[0_0_15px_rgba(34,255,0,0.25)]'
                     : theme === 'light'
                     ? 'text-[#18181B] hover:text-[#0B0B0B] hover:bg-black/5'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.04]'
@@ -120,7 +120,7 @@ export default function Header() {
               transition={{ duration: 0.25 }}
             >
               {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-[#4ADE80]" />
+                <Sun className="w-4 h-4 text-[#22FF00]" />
               ) : (
                 <Moon className="w-4 h-4 text-[#15803D]" />
               )}
@@ -134,7 +134,7 @@ export default function Header() {
             className={`ml-1 px-6 py-2 rounded-full font-bold text-sm tracking-[-0.01em] transition-all hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] border ${
               theme === 'light'
                 ? 'bg-[#15803D] hover:bg-[#166534] text-[#FFFFFF] shadow-[0_4px_18px_rgba(21,128,61,0.35)] border-[#15803D]'
-                : 'bg-[#22C55E] hover:bg-[#16A34A] text-[#0B0B0B] shadow-[0_0_20px_rgba(34,197,94,0.4)] hover:shadow-[0_0_28px_rgba(34,197,94,0.6)] border-[#16A34A]'
+                : 'bg-[#22FF00] hover:bg-[#00FF2A] text-[#0B0B0B] shadow-[0_0_20px_rgba(34,255,0,0.4)] hover:shadow-[0_0_28px_rgba(34,255,0,0.6)] border-[#18B800]'
             }`}
           >
             Hire me
@@ -150,7 +150,7 @@ export default function Header() {
             className="w-10 h-10 rounded-full flex items-center justify-center bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-fill)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)]"
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-[#4ADE80]" />
+              <Sun className="w-4 h-4 text-[#22FF00]" />
             ) : (
               <Moon className="w-4 h-4 text-[#15803D]" />
             )}
@@ -192,7 +192,7 @@ export default function Header() {
                     isActive
                       ? theme === 'light'
                         ? 'border border-[#15803D] text-[#15803D] bg-[#15803D]/10'
-                        : 'border border-[#22C55E] text-[#4ADE80] bg-[#22C55E]/10'
+                        : 'border border-[#22FF00] text-[#22FF00] bg-[#22FF00]/10'
                       : theme === 'light'
                       ? 'text-[#18181B] hover:bg-[var(--bg-surface-elevated)]'
                       : 'text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
@@ -211,7 +211,7 @@ export default function Header() {
               className={`mt-2 py-3 rounded-full text-center font-bold text-sm border transition-all ${
                 theme === 'light'
                   ? 'bg-[#15803D] text-[#FFFFFF] border-[#15803D] shadow-[0_4px_18px_rgba(21,128,61,0.35)]'
-                  : 'bg-[#22C55E] text-[#0B0B0B] border-[#16A34A] shadow-[0_0_20px_rgba(34,197,94,0.4)]'
+                  : 'bg-[#22FF00] text-[#0B0B0B] border-[#18B800] shadow-[0_0_20px_rgba(34,255,0,0.4)]'
               }`}
             >
               Hire me
