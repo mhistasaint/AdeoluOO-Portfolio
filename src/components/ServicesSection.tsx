@@ -59,7 +59,7 @@ export default function ServicesSection() {
     >
       {/* Mobile / Tablet Header (< 1024px) */}
       <div className="lg:hidden mb-6 sm:mb-8 space-y-1.5 sm:space-y-2">
-        <h2 className="text-xl sm:text-2xl font-extrabold tracking-[-0.03em] uppercase text-[var(--accent-text)]">
+        <h2 className="text-3xl sm:text-4xl font-black tracking-wider uppercase text-[var(--accent-text)]">
           SERVICES
         </h2>
         <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -68,19 +68,18 @@ export default function ServicesSection() {
       </div>
 
       {/* Main Container: 90°-Rotated Left Label + Cards */}
-      <div className="flex flex-col lg:flex-row items-stretch gap-3 sm:gap-5 lg:gap-4 xl:gap-5">
-        {/* Desktop 90° Rotated SERVICES Title Bar (lg:flex) */}
-        <div className="hidden lg:flex flex-col items-center justify-center py-8 px-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm shrink-0 w-14 xl:w-16 h-[460px] select-none">
-          {/* 90°-Rotated Bold Green Uppercase Label */}
-          <div
+      <div className="flex flex-col lg:flex-row items-stretch gap-3 sm:gap-5 lg:gap-6 xl:gap-8">
+        {/* Desktop 90° Rotated SERVICES Display Heading (No Pill Box Wrapper) */}
+        <div className="hidden lg:flex items-center justify-center shrink-0 w-16 xl:w-20 h-[460px] select-none">
+          <h2
             style={{
               writingMode: 'vertical-rl',
               transform: 'rotate(180deg)',
             }}
-            className="flex items-center justify-center tracking-[0.28em] text-sm xl:text-base font-extrabold uppercase text-[var(--accent-text)]"
+            className="text-4xl xl:text-5xl font-black tracking-wider uppercase text-[var(--accent-text)]"
           >
             SERVICES
-          </div>
+          </h2>
         </div>
 
         {/* Desktop Accordion Row (lg:flex) */}
@@ -104,7 +103,7 @@ export default function ServicesSection() {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 style={{
-                  background: 'var(--card-service-bg)',
+                  backgroundColor: 'var(--card-service-bg)',
                   borderColor: isExpanded
                     ? 'var(--card-service-border-active)'
                     : 'var(--card-service-border)',
@@ -112,17 +111,6 @@ export default function ServicesSection() {
                 }}
                 className="relative rounded-2xl overflow-hidden border transition-colors duration-300 cursor-pointer flex flex-col group"
               >
-                {/* Background Artwork Layer for both states */}
-                <div className="absolute inset-0 pointer-events-none opacity-20 dark:opacity-25 overflow-hidden">
-                  <img
-                    src={service.illustration}
-                    alt=""
-                    aria-hidden="true"
-                    className="w-full h-full object-cover filter blur-[2px] scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10 dark:from-black/40 dark:to-transparent" />
-                </div>
-
                 {/* Collapsed Vertical State (Visible when not expanded) */}
                 <AnimatePresence>
                   {!isExpanded && (
@@ -165,15 +153,14 @@ export default function ServicesSection() {
                       transition={{ duration: 0.35, delay: 0.08 }}
                       className="relative z-10 w-full h-full p-6 flex flex-col justify-between"
                     >
-                      {/* Framed Visual Preview Window */}
+                      {/* Framed Visual Preview Window (strictly contained thumbnail) */}
                       <div className="relative mb-3 w-full h-44 rounded-xl overflow-hidden border border-[var(--card-service-border)] bg-[var(--bg-primary)] shadow-inner group">
                         <img
                           src={service.illustration}
                           alt={service.title}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)]/70 via-transparent to-transparent pointer-events-none" />
-                        <div className="absolute top-2.5 right-2.5 px-2 py-1 rounded-md bg-[var(--bg-primary)]/90 backdrop-blur-md border border-[var(--border-subtle)] flex items-center gap-1 text-[10px] font-mono text-[var(--text-secondary)]">
+                        <div className="absolute top-2.5 right-2.5 px-2 py-1 rounded-md bg-[var(--bg-primary)]/90 border border-[var(--border-subtle)] flex items-center gap-1 text-[10px] font-mono text-[var(--text-secondary)]">
                           <span>PREVIEW</span>
                           <ArrowUpRight className="w-3 h-3 text-[var(--accent-text)]" />
                         </div>
@@ -220,7 +207,7 @@ export default function ServicesSection() {
                 key={service.id}
                 onClick={() => setMobileExpandedId(isExpanded ? '' : service.id)}
                 style={{
-                  background: 'var(--card-service-bg)',
+                  backgroundColor: 'var(--card-service-bg)',
                   borderColor: isExpanded
                     ? 'var(--card-service-border-active)'
                     : 'var(--card-service-border)',

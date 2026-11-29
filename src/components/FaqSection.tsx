@@ -74,7 +74,7 @@ export default function FaqSection() {
         </div>
 
         {/* Accordion List */}
-        <div className="space-y-3 sm:space-y-4">
+        <div className="space-y-2.5">
           {faqs.map((faq, idx) => {
             const isOpen = openId === faq.id;
             return (
@@ -94,19 +94,14 @@ export default function FaqSection() {
                   type="button"
                   onClick={() => toggle(faq.id)}
                   aria-expanded={isOpen}
-                  className="w-full p-3.5 sm:p-5 md:p-6 text-left flex items-center justify-between gap-2.5 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)]"
+                  className="w-full py-3.5 px-4 sm:py-4 sm:px-6 text-left flex items-center justify-between gap-3 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)]"
                 >
-                  <div className="space-y-0.5 sm:space-y-1">
-                    <span className="text-[9px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--accent-text)]">
-                      0{idx + 1} / {faq.category}
-                    </span>
-                    <h3 className="text-sm sm:text-base md:text-lg font-bold text-[var(--text-primary)] tracking-tight">
-                      {faq.question}
-                    </h3>
-                  </div>
+                  <h3 className="text-sm sm:text-base md:text-lg font-bold text-[var(--text-primary)] tracking-tight pr-2">
+                    {faq.question}
+                  </h3>
 
                   <div
-                    className={`w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                    className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 ${
                       isOpen
                         ? 'bg-[var(--accent-fill)] text-[var(--bg-primary)] border-[var(--accent-fill)] rotate-180'
                         : 'bg-[var(--bg-surface-elevated)] text-[var(--text-muted)] border-[var(--border-subtle)]'
@@ -124,7 +119,7 @@ export default function FaqSection() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3, ease: 'easeInOut' }}
                     >
-                      <div className="px-3.5 sm:px-6 pb-3.5 sm:pb-6 pt-1 sm:pt-2 border-t border-[var(--border-subtle)]">
+                      <div className="px-4 sm:px-6 pb-3.5 sm:pb-4 pt-1 sm:pt-1.5 border-t border-[var(--border-subtle)]">
                         <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                           {faq.answer}
                         </p>
