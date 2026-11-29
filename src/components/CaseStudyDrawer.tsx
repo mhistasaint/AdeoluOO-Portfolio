@@ -91,52 +91,15 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
         aria-modal="true"
         aria-label={`${project.title} Case Study`}
       >
-        {/* Mobile Top Segmented Bar (< 1024px) */}
-        <div className="lg:hidden sticky top-0 z-40 bg-[var(--bg-primary)]/95 backdrop-blur-md px-3 sm:px-4 py-2.5 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 shrink-0">
-          <div
-            role="tablist"
-            aria-label="Select mobile view mode"
-            className="flex items-center p-0.5 sm:p-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === 'split'}
-              onClick={() => setViewMode('split')}
-              className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-tight transition-all duration-200 ${
-                viewMode === 'split'
-                  ? 'bg-[#22FF00] text-[#0B0B0B] shadow-[0_0_12px_rgba(34,255,0,0.4)]'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              Split
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === 'gallery-full'}
-              onClick={() => setViewMode('gallery-full')}
-              className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-tight transition-all duration-200 ${
-                viewMode === 'gallery-full'
-                  ? 'bg-[#22FF00] text-[#0B0B0B] shadow-[0_0_12px_rgba(34,255,0,0.4)]'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              Gallery
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === 'details-full'}
-              onClick={() => setViewMode('details-full')}
-              className={`px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-tight transition-all duration-200 ${
-                viewMode === 'details-full'
-                  ? 'bg-[#22FF00] text-[#0B0B0B] shadow-[0_0_12px_rgba(34,255,0,0.4)]'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              Case Study
-            </button>
+        {/* Mobile Top Close Header (< 1024px) */}
+        <div className="lg:hidden sticky top-0 z-40 bg-[var(--bg-primary)]/95 backdrop-blur-md px-4 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-xs font-bold tracking-tight text-[var(--text-primary)] truncate">
+              {project.title}
+            </span>
+            <span className="text-[11px] font-mono text-[var(--accent-text)] shrink-0">
+              {project.category}
+            </span>
           </div>
 
           <button
@@ -149,13 +112,13 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
           </button>
         </div>
 
-        {/* Floating Restore Bar when Right Case Study Panel is collapsed (gallery-full) */}
+        {/* Floating Restore Bar when Right Case Study Panel is collapsed on Desktop (gallery-full) */}
         {viewMode === 'gallery-full' && (
-          <div className="fixed top-4 right-4 sm:top-5 sm:right-5 z-[60] flex items-center gap-2">
+          <div className="hidden lg:flex fixed top-5 right-5 z-[60] items-center gap-2">
             <button
               type="button"
               onClick={() => setViewMode('split')}
-              className="px-3.5 sm:px-4 py-2 rounded-full bg-[var(--bg-surface)]/90 backdrop-blur-md border border-[var(--border-subtle)] hover:border-[#22FF00] text-[var(--text-primary)] hover:text-[#22FF00] text-xs font-mono font-medium flex items-center gap-1.5 shadow-xl transition-all duration-200"
+              className="px-4 py-2 rounded-full bg-[var(--bg-surface)]/90 backdrop-blur-md border border-[var(--border-subtle)] hover:border-[#22FF00] text-[var(--text-primary)] hover:text-[#22FF00] text-xs font-mono font-medium flex items-center gap-1.5 shadow-xl transition-all duration-200"
             >
               <ChevronLeft className="w-3.5 h-3.5 text-[#22FF00]" />
               <span>Show Case Study</span>
@@ -164,9 +127,9 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
               type="button"
               onClick={handleClose}
               aria-label="Close project showcase modal"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--bg-surface)]/90 backdrop-blur-md border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:bg-[#22FF00] hover:text-[#0B0B0B] hover:border-[#22FF00] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] shadow-xl"
+              className="w-10 h-10 rounded-full bg-[var(--bg-surface)]/90 backdrop-blur-md border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:bg-[#22FF00] hover:text-[#0B0B0B] hover:border-[#22FF00] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] shadow-xl"
             >
-              <X className="w-4 h-4 sm:w-5 sm:h-5" />
+              <X className="w-5 h-5" />
             </button>
           </div>
         )}
@@ -209,18 +172,18 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
         >
           {/* ================= LEFT PANEL: SEAMLESS 5-SLIDE GALLERY ================= */}
           <div
-            className={`h-auto lg:h-full lg:overflow-y-auto p-0 border-b lg:border-b-0 border-[var(--border-subtle)] bg-[#0B0B0B] transition-all duration-300 ease-out ${
+            className={`w-full h-auto lg:h-full lg:overflow-y-auto p-0 border-b lg:border-b-0 border-[var(--border-subtle)] bg-[#0B0B0B] transition-all duration-300 ease-out ${
               viewMode === 'details-full'
-                ? 'hidden lg:hidden'
+                ? 'lg:hidden'
                 : viewMode === 'gallery-full'
-                ? 'w-full lg:w-full lg:border-r-0'
-                : 'w-full lg:w-[60%] lg:border-r'
+                ? 'lg:w-full lg:border-r-0'
+                : 'lg:w-[60%] lg:border-r'
             }`}
           >
             {/* Gallery Images Vertical Stack - Seamless edge-to-edge */}
             <div
               className={`flex flex-col space-y-0 gap-0 p-0 transition-all duration-300 ${
-                viewMode === 'gallery-full' ? 'max-w-6xl mx-auto' : 'w-full'
+                viewMode === 'gallery-full' ? 'lg:max-w-6xl lg:mx-auto w-full' : 'w-full'
               }`}
             >
               {galleryImages.map((imgSrc, idx) => (
@@ -249,18 +212,18 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
 
           {/* ================= RIGHT PANEL: CASE STUDY DETAILS ================= */}
           <div
-            className={`h-auto lg:h-full lg:overflow-y-auto p-5 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-[var(--bg-primary)] transition-all duration-300 ease-out ${
+            className={`w-full h-auto lg:h-full lg:overflow-y-auto p-5 sm:p-8 lg:p-10 flex flex-col justify-between space-y-6 bg-[var(--bg-primary)] transition-all duration-300 ease-out ${
               viewMode === 'gallery-full'
-                ? 'hidden lg:hidden'
+                ? 'lg:hidden'
                 : viewMode === 'details-full'
-                ? 'w-full lg:w-full'
-                : 'w-full lg:w-[40%]'
+                ? 'lg:w-full'
+                : 'lg:w-[40%]'
             }`}
           >
             {/* Main Details Body */}
             <div
               className={`space-y-6 flex-1 transition-all duration-300 ${
-                viewMode === 'details-full' ? 'max-w-4xl mx-auto w-full' : 'w-full'
+                viewMode === 'details-full' ? 'lg:max-w-4xl lg:mx-auto w-full' : 'w-full'
               }`}
             >
               {/* Top Header: Project Name & Subtitle on Left, Action Buttons on Right */}
@@ -282,7 +245,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
                     <button
                       type="button"
                       onClick={() => setViewMode('split')}
-                      className="px-3.5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#22FF00] text-[var(--text-primary)] hover:text-[#22FF00] text-xs font-mono font-medium flex items-center gap-1.5 transition-all duration-200 shadow-sm"
+                      className="hidden lg:flex px-3.5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#22FF00] text-[var(--text-primary)] hover:text-[#22FF00] text-xs font-mono font-medium items-center gap-1.5 transition-all duration-200 shadow-sm"
                     >
                       <ChevronRight className="w-3.5 h-3.5 text-[#22FF00]" />
                       <span>Show Gallery</span>
