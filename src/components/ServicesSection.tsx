@@ -59,7 +59,7 @@ export default function ServicesSection() {
     >
       {/* Mobile / Tablet Header (< 1024px) */}
       <div className="lg:hidden mb-6 sm:mb-8 space-y-1.5 sm:space-y-2">
-        <h2 className="text-3xl sm:text-4xl font-black tracking-wider uppercase text-[var(--accent-text)]">
+        <h2 className="text-4xl sm:text-5xl font-black tracking-tight uppercase bg-gradient-to-r from-[var(--accent-text)] via-[var(--accent-text)]/75 to-[var(--accent-text)]/40 bg-clip-text text-transparent">
           SERVICES
         </h2>
         <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -69,17 +69,45 @@ export default function ServicesSection() {
 
       {/* Main Container: 90°-Rotated Left Label + Cards */}
       <div className="flex flex-col lg:flex-row items-stretch gap-3 sm:gap-5 lg:gap-6 xl:gap-8">
-        {/* Desktop 90° Rotated SERVICES Display Heading (No Pill Box Wrapper) */}
+        {/* Desktop 90° Rotated SERVICES Display Heading (Exact 460px Span & Faded Watermark) */}
         <div className="hidden lg:flex items-center justify-center shrink-0 w-16 xl:w-20 h-[460px] select-none overflow-hidden">
-          <h2
-            style={{
-              writingMode: 'vertical-rl',
-              transform: 'rotate(180deg)',
-            }}
-            className="text-[52px] xl:text-[58px] font-black uppercase leading-none tracking-[0.14em] text-[var(--accent-text)]"
+          <svg
+            viewBox="0 0 100 460"
+            className="h-[460px] w-auto overflow-visible pointer-events-none"
+            aria-label="SERVICES"
           >
-            SERVICES
-          </h2>
+            <defs>
+              {/* Dark Mode Gradient */}
+              <linearGradient id="services-fade-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#22FF00" stopOpacity="0.32" />
+                <stop offset="50%" stopColor="#22FF00" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="#22FF00" stopOpacity="0.08" />
+              </linearGradient>
+
+              {/* Light Mode Gradient */}
+              <linearGradient id="services-fade-light" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#15803D" stopOpacity="0.35" />
+                <stop offset="50%" stopColor="#15803D" stopOpacity="0.20" />
+                <stop offset="100%" stopColor="#15803D" stopOpacity="0.08" />
+              </linearGradient>
+            </defs>
+
+            {/* Rotated -90deg stretched text spanning exactly y=0 to y=460 */}
+            <text
+              x="-230"
+              y="74"
+              transform="rotate(-90)"
+              textLength="460"
+              lengthAdjust="spacingAndGlyphs"
+              fontFamily="'Bebas Neue', 'Plus Jakarta Sans', sans-serif"
+              fontSize="96"
+              fontWeight="900"
+              letterSpacing="2"
+              className="fill-[url(#services-fade-dark)] dark:fill-[url(#services-fade-dark)] light:fill-[url(#services-fade-light)] [html.light_&]:fill-[url(#services-fade-light)]"
+            >
+              SERVICES
+            </text>
+          </svg>
         </div>
 
         {/* Desktop Accordion Row (lg:flex) */}
