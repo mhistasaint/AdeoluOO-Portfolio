@@ -198,13 +198,6 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
                     loading="lazy"
                     className="w-full h-auto block select-none transition-transform duration-300 ease-out group-hover:scale-[1.01]"
                   />
-
-                  {/* Minimal Hover Label: plain text 'Click to zoom' inside a minimal pill */}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center pointer-events-none">
-                    <span className="px-4 py-1.5 rounded-full bg-[#0B0B0B]/90 backdrop-blur-md text-[var(--accent-text)] border border-[var(--accent-fill)]/40 text-xs font-mono font-medium shadow-[0_0_20px_rgba(34,197,94,0.3)] select-none">
-                      Click to zoom
-                    </span>
-                  </div>
                 </div>
               ))}
             </div>

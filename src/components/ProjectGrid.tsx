@@ -112,12 +112,9 @@ export default function ProjectGrid() {
 
       {/* ================= Centered Section Intro & Category Filter Bar ================= */}
       <div className="flex flex-col items-center text-center mb-12 sm:mb-16 md:mb-20 space-y-4">
-        {/* Centered Heading with Dynamic Superscript Count */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] inline-flex items-start justify-center gap-1.5">
-          <span>Featured projects</span>
-          <span className="text-sm sm:text-base font-mono font-semibold text-[var(--accent-text)] tracking-normal mt-0.5 sm:mt-1">
-            ({String(totalProjects).padStart(2, '0')})
-          </span>
+        {/* Centered Heading */}
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)]">
+          Featured projects
         </h2>
 
         {/* Short 2-line Subtitle */}
@@ -126,11 +123,11 @@ export default function ProjectGrid() {
           engineered with uncompromising attention to typography and structure.
         </p>
 
-        {/* Clean Category Filter Pills */}
+        {/* Clean Category Filter Pills: single row flex-nowrap on mobile or overflow-x-auto */}
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="flex flex-wrap items-center justify-center gap-1.5 p-1 sm:p-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] backdrop-blur-sm max-w-full overflow-x-auto shadow-sm mt-2"
+          className="flex items-center justify-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] backdrop-blur-sm max-w-full overflow-x-auto no-scrollbar shadow-sm mt-2"
         >
           {CATEGORIES.map((category) => {
             const isSelected = selectedCategory === category;
@@ -141,7 +138,7 @@ export default function ProjectGrid() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleCategorySelect(category)}
-                className={`relative px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.02em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] cursor-pointer ${
+                className={`relative px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-sm font-semibold tracking-[-0.02em] whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] cursor-pointer shrink-0 ${
                   isSelected
                     ? 'text-[var(--bg-primary)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -269,11 +266,6 @@ export default function ProjectGrid() {
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)]/40 via-transparent to-transparent pointer-events-none" />
-
-                  {/* Corner Index Tag */}
-                  <div className="absolute bottom-4 right-4 px-3 py-1 rounded-md bg-[var(--bg-primary)]/85 backdrop-blur-md border border-[var(--border-subtle)] font-mono text-xs text-[var(--text-secondary)]">
-                    {String(idx + 1).padStart(2, '0')} / {String(totalProjects).padStart(2, '0')}
-                  </div>
                 </div>
               </div>
             );
@@ -349,13 +341,10 @@ export default function ProjectGrid() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)]/40 via-transparent to-transparent pointer-events-none" />
 
-                  {/* Mobile Card Bottom Info Overlay */}
-                  <div className="absolute bottom-3 inset-x-3 flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded-md bg-[var(--bg-primary)]/85 backdrop-blur-md border border-[var(--border-subtle)] text-[10px] font-mono text-[var(--text-secondary)]">
-                      {String(idx + 1).padStart(2, '0')} / {String(totalProjects).padStart(2, '0')}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-md bg-[var(--accent-fill)] text-[var(--bg-primary)] text-[10px] font-bold">
-                      Tap to open
+                  {/* Mobile Card Bottom Badge */}
+                  <div className="absolute bottom-3 right-3 flex items-center">
+                    <span className="px-2.5 py-1 rounded-md bg-[var(--accent-fill)] text-[var(--bg-primary)] text-[10px] font-bold shadow-md">
+                      Click to view
                     </span>
                   </div>
                 </div>
