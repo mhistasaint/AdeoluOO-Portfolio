@@ -5,6 +5,7 @@ export default function Footer() {
 
   const navLinks = [
     { label: 'Home', href: '#home' },
+    { label: 'Services', href: '#services' },
     { label: 'Projects', href: '#work' },
     { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
@@ -80,19 +81,6 @@ export default function Footer() {
               </svg>
             </a>
 
-            {/* X (formerly Twitter) */}
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="X Profile"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--accent-text)] hover:border-[var(--accent-fill)]/50 hover:bg-[var(--bg-surface-elevated)] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] shadow-sm"
-            >
-              <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-            </a>
-
             {/* LinkedIn */}
             <a
               href="https://linkedin.com"
@@ -101,21 +89,36 @@ export default function Footer() {
               aria-label="LinkedIn Profile"
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--accent-text)] hover:border-[var(--accent-fill)]/50 hover:bg-[var(--bg-surface-elevated)] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] shadow-sm"
             >
-              <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24">
+              <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
               </svg>
             </a>
 
-            {/* TikTok */}
+            {/* Substack */}
             <a
-              href="https://tiktok.com"
+              href="https://substack.com"
               target="_blank"
               rel="noreferrer"
-              aria-label="TikTok Profile"
+              aria-label="Substack"
+              title="Substack"
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--accent-text)] hover:border-[var(--accent-fill)]/50 hover:bg-[var(--bg-surface-elevated)] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] shadow-sm"
             >
-              <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24">
-                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-1.01-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+              <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z" />
+              </svg>
+            </a>
+
+            {/* Behance */}
+            <a
+              href="https://behance.net"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Behance"
+              title="Behance"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--accent-text)] hover:border-[var(--accent-fill)]/50 hover:bg-[var(--bg-surface-elevated)] transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] shadow-sm"
+            >
+              <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-4.976 3-3.415 0-5.75-2.316-5.75-5.719 0-3.486 2.384-5.781 5.625-5.781 3.518 0 5.275 2.428 5.275 5.781 0 .428-.052.883-.075 1.016h-7.859c.123 1.954 1.488 2.657 2.873 2.657 1.341 0 2.227-.604 2.62-1.281l2.267.327zm-7.697-3.906h5.034c-.092-1.391-1.01-2.29-2.484-2.29-1.579 0-2.386.963-2.55 2.29zm-9.029 4.906c-1.322 0-3-.629-3-2.914 0-1.892 1.233-2.617 2.378-2.735-1.02-.321-1.878-1.217-1.878-2.43 0-2.046 1.624-2.915 3.376-2.915 1.547 0 4.124.57 4.124 3.734 0 1.597-.938 2.379-1.542 2.668 1.002.43 1.844 1.312 1.844 2.82 0 2.646-2.128 3.772-5.302 3.772zm-.897-8.919h1.696c1.135 0 1.944-.396 1.944-1.42 0-.965-.705-1.395-1.782-1.395h-1.858v2.815zm0 4.904h1.794c1.282 0 2.247-.487 2.247-1.737 0-1.127-.852-1.666-2.193-1.666h-1.848v3.403z" />
               </svg>
             </a>
           </div>
