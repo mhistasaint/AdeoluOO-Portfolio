@@ -113,14 +113,14 @@ export default function TestimonialsSection() {
   const current = testimonials[currentIndex];
 
   return (
-    <section id="testimonials" className="py-12 sm:py-16 md:py-24 border-t border-[#262626] relative overflow-hidden bg-[#0B0B0B]">
+    <section id="testimonials" className="py-12 sm:py-16 md:py-24 border-t border-[var(--border-subtle)] relative overflow-hidden bg-[var(--bg-primary)] transition-colors duration-300">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12">
         {/* Section Header (Left-Aligned) */}
         <div className="space-y-2 sm:space-y-3 mb-10 sm:mb-16 md:mb-20">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-white">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)]">
             Client Testimonials
           </h2>
-          <p className="text-xs sm:text-sm text-[#8E8E8E] max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
             Direct feedback from founders, creative directors, and brands that built their visual presence with Adeolu.
           </p>
         </div>
@@ -143,7 +143,7 @@ export default function TestimonialsSection() {
               className="w-full flex flex-col items-center"
             >
               {/* Top Avatar Badge */}
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#132A18] border border-[#22FF00]/20 flex items-center justify-center shadow-[0_0_24px_rgba(34,255,0,0.12)]">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#132A18] border border-[#22FF00]/30 flex items-center justify-center shadow-[0_0_24px_rgba(34,255,0,0.15)]">
                 {current.avatarImage ? (
                   <img
                     src={current.avatarImage}
@@ -159,10 +159,10 @@ export default function TestimonialsSection() {
 
               {/* Client Info */}
               <div className="mt-3.5 sm:mt-4 text-center">
-                <div className="text-base sm:text-lg font-bold text-white tracking-tight">
+                <div className="text-base sm:text-lg font-bold text-[var(--text-primary)] tracking-tight">
                   {current.author}
                 </div>
-                <div className="text-xs font-medium text-[#22FF00] mt-0.5 sm:mt-1 tracking-normal">
+                <div className="text-xs font-medium text-[var(--accent-text)] mt-0.5 sm:mt-1 tracking-normal">
                   {current.brand}
                 </div>
               </div>
@@ -173,13 +173,13 @@ export default function TestimonialsSection() {
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous testimonial"
-                  className="p-1.5 sm:p-2 text-[#8E8E8E] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] rounded-full shrink-0"
+                  className="p-1.5 sm:p-2 text-[var(--text-secondary)] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] rounded-full shrink-0"
                 >
                   <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
 
                 <div className="flex-1 max-w-2xl px-1 sm:px-6">
-                  <p className="text-base sm:text-xl md:text-2xl lg:text-[1.6rem] italic font-normal leading-relaxed text-[#F5F5F5] text-center">
+                  <p className="text-base sm:text-xl md:text-2xl lg:text-[1.6rem] italic font-normal leading-relaxed text-[var(--text-primary)] text-center">
                     &ldquo;{current.quote}&rdquo;
                   </p>
                 </div>
@@ -188,7 +188,7 @@ export default function TestimonialsSection() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next testimonial"
-                  className="p-1.5 sm:p-2 text-[#8E8E8E] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] rounded-full shrink-0"
+                  className="p-1.5 sm:p-2 text-[var(--text-secondary)] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] rounded-full shrink-0"
                 >
                   <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
@@ -215,7 +215,7 @@ export default function TestimonialsSection() {
                   className={`transition-all duration-300 rounded-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] ${
                     isActive
                       ? 'w-6 h-1.5 bg-[#22FF00] shadow-[0_0_12px_rgba(34,255,0,0.5)]'
-                      : 'w-1.5 h-1.5 bg-[#333333] hover:bg-[#666666]'
+                      : 'w-1.5 h-1.5 bg-[var(--border-subtle)] hover:bg-[var(--text-secondary)]'
                   }`}
                 />
               );

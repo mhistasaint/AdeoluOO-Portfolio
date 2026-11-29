@@ -124,7 +124,7 @@ export default function ProjectGrid() {
   return (
     <section
       id="work"
-      className="relative py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[#262626]"
+      className="relative py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[var(--border-subtle)]"
     >
       {/* Floating "View Case Study" Cursor Pill */}
       <motion.div
@@ -151,14 +151,14 @@ export default function ProjectGrid() {
         <div className="space-y-2 sm:space-y-3">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#22FF00] animate-pulse" />
-            <span className="text-xs font-mono uppercase tracking-wider text-[#22FF00]">
+            <span className="text-xs font-mono uppercase tracking-wider text-[var(--accent-text)]">
               Interactive Portfolio Deck
             </span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-white">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)]">
             Featured Works
           </h2>
-          <p className="text-xs sm:text-sm text-[#8E8E8E] max-w-lg leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-lg leading-relaxed">
             Flip through my curated brand systems, tactile monographs, and digital interfaces like a collector's design annual.
           </p>
         </div>
@@ -167,7 +167,7 @@ export default function ProjectGrid() {
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="flex flex-wrap items-center gap-1.5 p-1 sm:p-1.5 rounded-full bg-[#161616] border border-[#262626] backdrop-blur-sm self-start md:self-auto max-w-full overflow-x-auto"
+          className="flex flex-wrap items-center gap-1.5 p-1 sm:p-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] backdrop-blur-sm self-start md:self-auto max-w-full overflow-x-auto shadow-sm"
         >
           {CATEGORIES.map((category) => {
             const isSelected = selectedCategory === category;
@@ -179,7 +179,7 @@ export default function ProjectGrid() {
                 aria-selected={isSelected}
                 onClick={() => handleCategorySelect(category)}
                 className={`relative px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.02em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] ${
-                  isSelected ? 'text-[#0B0B0B]' : 'text-[#8E8E8E] hover:text-white'
+                  isSelected ? 'text-[#0B0B0B]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {/* Active Pill Indicator with layoutId */}
@@ -205,22 +205,22 @@ export default function ProjectGrid() {
             {/* Thick Multi-Page Paper Stack on the Right */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 translate-x-2 translate-y-1.5 rounded-2xl sm:rounded-3xl border border-[#2A2A2A] bg-[#121212] shadow-sm pointer-events-none -z-10"
+              className="absolute inset-0 translate-x-2 translate-y-1.5 rounded-2xl sm:rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] shadow-sm pointer-events-none -z-10"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 translate-x-4 translate-y-3 rounded-2xl sm:rounded-3xl border border-[#2A2A2A] bg-[#121212] shadow-md pointer-events-none -z-20"
+              className="absolute inset-0 translate-x-4 translate-y-3 rounded-2xl sm:rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] shadow-md pointer-events-none -z-20"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 translate-x-6 translate-y-4.5 rounded-2xl sm:rounded-3xl border border-[#2A2A2A] bg-[#121212] shadow-xl pointer-events-none -z-30"
+              className="absolute inset-0 translate-x-6 translate-y-4.5 rounded-2xl sm:rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] shadow-xl pointer-events-none -z-30"
             />
 
             {/* Next Page visible underneath (z-10) as top card hinges open to the left */}
             {nextProject && (
               <div
                 aria-hidden="true"
-                className="absolute inset-0 rounded-2xl sm:rounded-3xl bg-[#161616] border border-[#262626] border-l-2 border-l-[#333333] overflow-hidden shadow-xl flex flex-col pointer-events-none z-10 before:absolute before:inset-y-0 before:left-0 before:w-6 before:bg-gradient-to-r before:from-black/65 before:via-black/20 before:to-transparent before:pointer-events-none before:z-20"
+                className="absolute inset-0 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] border-l-2 border-l-[#333333] overflow-hidden shadow-xl flex flex-col pointer-events-none z-10 before:absolute before:inset-y-0 before:left-0 before:w-6 before:bg-gradient-to-r before:from-black/65 before:via-black/20 before:to-transparent before:pointer-events-none before:z-20"
               >
                 {/* Physical Bound Spine Crease Accent */}
                 <div
@@ -239,13 +239,13 @@ export default function ProjectGrid() {
                 </div>
 
                 {/* Underneath Caption Bar */}
-                <div className="p-4 sm:p-5 md:p-6 bg-[#161616] border-t border-[#262626] flex items-center justify-between gap-4 shrink-0">
+                <div className="p-4 sm:p-5 md:p-6 bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] flex items-center justify-between gap-4 shrink-0">
                   <div className="space-y-1 min-w-0">
-                    <h3 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight text-white truncate">
+                    <h3 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight text-[var(--text-primary)] truncate">
                       {nextProject.title}
                     </h3>
-                    <div className="flex items-center gap-2 text-xs text-[#8E8E8E]">
-                      <span className="font-semibold text-[#22FF00]">
+                    <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+                      <span className="font-semibold text-[var(--accent-text)]">
                         {nextProject.category}
                       </span>
                       <span>•</span>
@@ -263,11 +263,11 @@ export default function ProjectGrid() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#22FF00] shrink-0">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent-text)] shrink-0">
                     <span className="hidden sm:inline tracking-tight">
                       Click to inspect project
                     </span>
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#0B0B0B] border border-[#262626] text-white flex items-center justify-center shadow-md">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center shadow-md">
                       <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </div>
                   </div>
@@ -316,7 +316,7 @@ export default function ProjectGrid() {
                   }}
                   onMouseEnter={() => setIsHoveringCard(true)}
                   onMouseLeave={() => setIsHoveringCard(false)}
-                  className="group relative rounded-2xl sm:rounded-3xl bg-[#161616] border border-[#262626] border-l-2 border-l-[#333333] hover:border-[#22FF00] hover:border-l-[#22FF00] transition-colors duration-300 overflow-hidden cursor-pointer shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col before:absolute before:inset-y-0 before:left-0 before:w-6 before:bg-gradient-to-r before:from-black/65 before:via-black/20 before:to-transparent before:pointer-events-none before:z-20"
+                  className="group relative rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] border-l-2 border-l-[#333333] hover:border-[#22FF00] hover:border-l-[#22FF00] transition-colors duration-300 overflow-hidden cursor-pointer shadow-xl flex flex-col before:absolute before:inset-y-0 before:left-0 before:w-6 before:bg-gradient-to-r before:from-black/65 before:via-black/20 before:to-transparent before:pointer-events-none before:z-20"
                 >
                   {/* Dynamic Darkening Shadow Overlay During Page Turn */}
                   <motion.div
@@ -347,23 +347,23 @@ export default function ProjectGrid() {
                   </div>
 
                   {/* Minimal Caption Bar Beneath the Image Frame */}
-                  <div className="p-4 sm:p-5 md:p-6 bg-[#161616] border-t border-[#262626] flex items-center justify-between gap-4 shrink-0">
+                  <div className="p-4 sm:p-5 md:p-6 bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] flex items-center justify-between gap-4 shrink-0">
                     <div className="space-y-1 min-w-0">
-                      <h3 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight text-white group-hover:text-[#22FF00] transition-colors truncate">
+                      <h3 className="text-base sm:text-xl md:text-2xl font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-text)] transition-colors truncate">
                         {currentProject.title}
                       </h3>
-                      <div className="flex items-center gap-2 text-xs text-[#8E8E8E]">
-                        <span className="font-semibold text-[#22FF00]">
+                      <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+                        <span className="font-semibold text-[var(--accent-text)]">
                           {currentProject.category}
                         </span>
                         <span>•</span>
-                        <span className="font-mono text-[#A3A3A3]">
+                        <span className="font-mono text-[var(--text-secondary)]">
                           {currentProject.year}
                         </span>
                         {currentProject.client && (
                           <>
                             <span className="hidden sm:inline">•</span>
-                            <span className="hidden sm:inline text-[#8E8E8E] truncate">
+                            <span className="hidden sm:inline text-[var(--text-muted)] truncate">
                               {currentProject.client}
                             </span>
                           </>
@@ -371,11 +371,11 @@ export default function ProjectGrid() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#22FF00] shrink-0">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent-text)] shrink-0">
                       <span className="hidden sm:inline tracking-tight">
                         Click to inspect project
                       </span>
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#0B0B0B] border border-[#262626] text-white flex items-center justify-center group-hover:bg-[#22FF00] group-hover:text-[#0B0B0B] group-hover:border-[#22FF00] transition-all duration-300 shadow-md">
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center group-hover:bg-[#22FF00] group-hover:text-[#0B0B0B] group-hover:border-[#22FF00] transition-all duration-300 shadow-sm">
                         <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
                     </div>
@@ -388,7 +388,7 @@ export default function ProjectGrid() {
           {/* ================= CLEAN BOTTOM CONTROLS ================= */}
           <div className="mt-6 flex items-center justify-between px-2">
             {/* Bottom Left: Subtle instructional copy */}
-            <p className="text-xs sm:text-sm text-[#8E8E8E]">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
               Swipe to flip through projects
             </p>
 
@@ -413,7 +413,7 @@ export default function ProjectGrid() {
                     className={`transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] ${
                       isActive
                         ? 'w-6 h-1.5 rounded-full bg-[#22FF00] shadow-[0_0_10px_rgba(34,255,0,0.6)]'
-                        : 'w-1.5 h-1.5 rounded-full bg-[#333333] hover:bg-[#666666]'
+                        : 'w-1.5 h-1.5 rounded-full bg-[var(--border-subtle)] hover:bg-[var(--text-secondary)]'
                     }`}
                   />
                 );

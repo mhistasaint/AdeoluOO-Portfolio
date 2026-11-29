@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
+import { useTheme } from '../context/ThemeContext';
 
 export default function GlobalSpotlight() {
+  const { theme } = useTheme();
   const mouseX = useMotionValue(-1000);
   const mouseY = useMotionValue(-1000);
 
@@ -10,7 +12,8 @@ export default function GlobalSpotlight() {
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
-  const spotlightBg = useMotionTemplate`radial-gradient(550px circle at ${smoothX}px ${smoothY}px, rgba(34, 255, 0, 0.24) 0%, rgba(34, 255, 0, 0.09) 35%, transparent 75%)`;
+  const darkSpotlightBg = useMotionTemplate`radial-gradient(550px circle at ${smoothX}px ${smoothY}px, rgba(34, 255, 0, 0.24) 0%, rgba(34, 255, 0, 0.09) 35%, transparent 75%)`;
+  const lightSpotlightBg = useMotionTemplate`radial-gradient(550px circle at ${smoothX}px ${smoothY}px, rgba(24, 185, 0, 0.14) 0%, rgba(24, 185, 0, 0.05) 35%, transparent 75%)`;
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -25,8 +28,10 @@ export default function GlobalSpotlight() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-[70] overflow-hidden mix-blend-screen"
-      style={{ background: spotlightBg }}
+      className={`fixed inset-0 pointer-events-none z-[70] overflow-hidden transition-all duration-300 ${
+        theme === 'light' ? 'mix-blend-multiply' : 'mix-blend-screen'
+      }`}
+      style={{ background: theme === 'light' ? lightSpotlightBg : darkSpotlightBg }}
     />
   );
 }

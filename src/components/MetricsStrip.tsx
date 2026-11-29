@@ -79,14 +79,14 @@ export default function MetricsStrip() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ y: -4 }}
-              className="p-3.5 sm:p-5 md:p-6 rounded-2xl bg-[#161616] border border-[#262626] hover:border-[#22FF00]/40 transition-all duration-300 flex flex-col justify-between min-h-[140px] sm:min-h-[160px] md:min-h-[175px] group shadow-lg"
+              className="p-3.5 sm:p-5 md:p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#22FF00]/40 transition-all duration-300 flex flex-col justify-between min-h-[140px] sm:min-h-[160px] md:min-h-[175px] group shadow-sm hover:shadow-md"
             >
               {/* Top row: Label + Muted icon badge */}
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider text-[#A3A3A3] uppercase line-clamp-1">
+                <span className="text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider text-[var(--text-secondary)] uppercase line-clamp-1">
                   {item.label}
                 </span>
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#111111] border border-[#262626] flex items-center justify-center text-[#8E8E8E] group-hover:text-[#22FF00] group-hover:border-[#22FF00]/40 transition-colors shrink-0">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-muted)] group-hover:text-[#22FF00] group-hover:border-[#22FF00]/40 transition-colors shrink-0">
                   <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </div>
               </div>
@@ -96,22 +96,22 @@ export default function MetricsStrip() {
                 {item.valueHighlight ? (
                   <>
                     {item.valueHighlight.prefix && (
-                      <span className="text-white">{item.valueHighlight.prefix}</span>
+                      <span className="text-[var(--text-primary)]">{item.valueHighlight.prefix}</span>
                     )}
-                    <span className="text-[#22FF00] drop-shadow-[0_0_18px_rgba(34,255,0,0.45)]">
+                    <span className="text-[var(--accent-text)] drop-shadow-[0_0_18px_rgba(34,255,0,0.35)]">
                       {item.valueHighlight.neon}
                     </span>
                     {item.valueHighlight.suffix && (
-                      <span className="text-white">{item.valueHighlight.suffix}</span>
+                      <span className="text-[var(--text-primary)]">{item.valueHighlight.suffix}</span>
                     )}
                   </>
                 ) : (
-                  <span className="text-[#22FF00]">{item.value}</span>
+                  <span className="text-[var(--accent-text)]">{item.value}</span>
                 )}
               </div>
 
               {/* Description */}
-              <p className="text-[11px] sm:text-xs text-[#8E8E8E] font-medium leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
+              <p className="text-[11px] sm:text-xs text-[var(--text-secondary)] font-medium leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {item.description}
               </p>
             </motion.div>

@@ -131,7 +131,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[#262626]"
+      className="relative py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[var(--border-subtle)]"
     >
       {/* Toast Notification for Copied Email */}
       <AnimatePresence>
@@ -141,14 +141,14 @@ export default function ContactSection() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl bg-[#161616] border border-[#22FF00] shadow-[0_0_30px_rgba(34,255,0,0.35)] text-white select-none backdrop-blur-md max-w-[calc(100vw-2rem)]"
+            className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[#22FF00] shadow-[0_0_30px_rgba(34,255,0,0.35)] text-[var(--text-primary)] select-none backdrop-blur-md max-w-[calc(100vw-2rem)]"
           >
             <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#22FF00] text-[#0B0B0B] flex items-center justify-center shrink-0">
               <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
             </div>
             <div className="text-xs space-y-0.5 min-w-0">
-              <p className="font-semibold text-white truncate">Email Copied to Clipboard!</p>
-              <p className="font-mono text-[#22FF00] text-[10px] sm:text-[11px] truncate">{directEmail}</p>
+              <p className="font-semibold text-[var(--text-primary)] truncate">Email Copied to Clipboard!</p>
+              <p className="font-mono text-[var(--accent-text)] text-[10px] sm:text-[11px] truncate">{directEmail}</p>
             </div>
           </motion.div>
         )}
@@ -164,10 +164,10 @@ export default function ContactSection() {
           className="lg:col-span-5 space-y-6 sm:space-y-8"
         >
           <div className="space-y-3 sm:space-y-4">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-white leading-[1.08]">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.08]">
               Let&apos;s Build Something Unstoppable.
             </h2>
-            <p className="text-xs sm:text-sm text-[#8E8E8E] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
               Have an upcoming brand identity transformation, high-impact publication, or strategic creative endeavor? Transmit your project brief below.
             </p>
           </div>
@@ -175,12 +175,12 @@ export default function ContactSection() {
           {/* Quick-Connect Cards */}
           <div className="space-y-3 sm:space-y-4">
             {/* Quick-Connect: Direct Email with Copy */}
-            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-[#161616] border border-[#262626] hover:border-[#22FF00]/40 transition-colors flex items-center justify-between gap-3 sm:gap-4">
+            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#22FF00]/40 transition-colors flex items-center justify-between gap-3 sm:gap-4 shadow-sm">
               <div className="space-y-0.5 sm:space-y-1 min-w-0">
-                <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#8E8E8E]">
+                <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
                   Direct Electronic Mail
                 </span>
-                <p className="text-sm sm:text-base font-semibold text-white font-mono tracking-tight truncate">
+                <p className="text-sm sm:text-base font-semibold text-[var(--text-primary)] font-mono tracking-tight truncate">
                   {directEmail}
                 </p>
               </div>
@@ -190,7 +190,7 @@ export default function ContactSection() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl bg-[#111111] border border-[#262626] hover:border-[#22FF00]/60 hover:text-[#22FF00] text-white text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] shrink-0"
+                className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] hover:border-[#22FF00]/60 hover:text-[#22FF00] text-[var(--text-primary)] text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] shrink-0"
               >
                 {copiedEmail ? (
                   <>
@@ -207,22 +207,22 @@ export default function ContactSection() {
             </div>
 
             {/* Quick-Connect: Availability Status */}
-            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-[#161616] border border-[#262626] space-y-2.5 sm:space-y-3">
-              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#8E8E8E] block">
+            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2.5 sm:space-y-3 shadow-sm">
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)] block">
                 Availability Status
               </span>
 
-              <p className="text-xs text-[#F5F5F5] font-medium leading-relaxed">
+              <p className="text-xs text-[var(--text-primary)] font-medium leading-relaxed">
                 Currently booking select visual identity systems, editorial monographs, and strategic consulting engagements.
               </p>
 
-              <div className="pt-2 border-t border-[#262626] flex items-center justify-between text-[10px] sm:text-[11px] text-[#8E8E8E] gap-2">
+              <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[10px] sm:text-[11px] text-[var(--text-secondary)] gap-2">
                 <span className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-[#22FF00] shrink-0" />
                   <span>Reply guarantee &lt; 24h</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Globe2 className="w-3.5 h-3.5 text-[#8E8E8E] shrink-0" />
+                  <Globe2 className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
                   <span>GMT+1 / Remote</span>
                 </span>
               </div>
@@ -238,13 +238,13 @@ export default function ContactSection() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="lg:col-span-7"
         >
-          <div className="p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-[#161616] border border-[#262626] shadow-2xl relative">
+          <div className="p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-xl relative">
             <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-6">
               {/* Row 1: Name and Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 {/* Name */}
                 <div className="space-y-1.5 sm:space-y-2">
-                  <label htmlFor="contact-name" className="block text-xs font-semibold text-[#F5F5F5]">
+                  <label htmlFor="contact-name" className="block text-xs font-semibold text-[var(--text-primary)]">
                     Name <span className="text-[#22FF00]">*</span>
                   </label>
                   <input
@@ -255,10 +255,10 @@ export default function ContactSection() {
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     onBlur={() => handleBlur('name')}
                     placeholder="e.g. Alexis Vance"
-                    className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[#111111] border text-sm text-white placeholder-[#8E8E8E]/60 focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors ${
+                    className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors ${
                       touched.name && errors.name
                         ? 'border-red-500/80 focus:border-red-500'
-                        : 'border-[#262626] focus:border-[#22FF00]'
+                        : 'border-[var(--border-subtle)] focus:border-[#22FF00]'
                     }`}
                   />
                   {touched.name && errors.name && (
@@ -271,7 +271,7 @@ export default function ContactSection() {
 
                 {/* Email */}
                 <div className="space-y-1.5 sm:space-y-2">
-                  <label htmlFor="contact-email" className="block text-xs font-semibold text-[#F5F5F5]">
+                  <label htmlFor="contact-email" className="block text-xs font-semibold text-[var(--text-primary)]">
                     Email <span className="text-[#22FF00]">*</span>
                   </label>
                   <input
@@ -282,10 +282,10 @@ export default function ContactSection() {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     onBlur={() => handleBlur('email')}
                     placeholder="alexis@company.com"
-                    className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[#111111] border text-sm text-white placeholder-[#8E8E8E]/60 focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors ${
+                    className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors ${
                       touched.email && errors.email
                         ? 'border-red-500/80 focus:border-red-500'
-                        : 'border-[#262626] focus:border-[#22FF00]'
+                        : 'border-[var(--border-subtle)] focus:border-[#22FF00]'
                     }`}
                   />
                   {touched.email && errors.email && (
@@ -299,7 +299,7 @@ export default function ContactSection() {
 
               {/* Service Needed Dropdown */}
               <div className="space-y-1.5 sm:space-y-2">
-                <label htmlFor="contact-service" className="block text-xs font-semibold text-[#F5F5F5]">
+                <label htmlFor="contact-service" className="block text-xs font-semibold text-[var(--text-primary)]">
                   Service Needed <span className="text-[#22FF00]">*</span>
                 </label>
                 <div className="relative">
@@ -309,22 +309,22 @@ export default function ContactSection() {
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                     onBlur={() => handleBlur('service')}
-                    className={`w-full appearance-none px-3.5 py-2.5 sm:px-4 sm:py-3 pr-10 rounded-xl bg-[#111111] border text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors cursor-pointer ${
+                    className={`w-full appearance-none px-3.5 py-2.5 sm:px-4 sm:py-3 pr-10 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors cursor-pointer ${
                       touched.service && errors.service
                         ? 'border-red-500/80 focus:border-red-500'
-                        : 'border-[#262626] focus:border-[#22FF00]'
+                        : 'border-[var(--border-subtle)] focus:border-[#22FF00]'
                     }`}
                   >
-                    <option value="" disabled className="bg-[#111111] text-[#8E8E8E]">
+                    <option value="" disabled className="bg-[var(--bg-surface-elevated)] text-[var(--text-muted)]">
                       Select service needed...
                     </option>
                     {SERVICES_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt} className="bg-[#111111] text-white py-2">
+                      <option key={opt} value={opt} className="bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] py-2">
                         {opt}
                       </option>
                     ))}
                   </select>
-                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[#8E8E8E]">
+                  <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[var(--text-secondary)]">
                     <ChevronDown className="w-4 h-4" />
                   </div>
                 </div>
@@ -338,7 +338,7 @@ export default function ContactSection() {
 
               {/* Project Brief */}
               <div className="space-y-1.5 sm:space-y-2">
-                <label htmlFor="contact-brief" className="block text-xs font-semibold text-[#F5F5F5]">
+                <label htmlFor="contact-brief" className="block text-xs font-semibold text-[var(--text-primary)]">
                   Project Brief <span className="text-[#22FF00]">*</span>
                 </label>
                 <textarea
@@ -349,10 +349,10 @@ export default function ContactSection() {
                   onChange={(e) => setFormData({ ...formData, brief: e.target.value })}
                   onBlur={() => handleBlur('brief')}
                   placeholder="Tell me about your brand, timeline, key deliverables, and vision..."
-                  className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[#111111] border text-sm text-white placeholder-[#8E8E8E]/60 focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors resize-none ${
+                  className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors resize-none ${
                     touched.brief && errors.brief
                       ? 'border-red-500/80 focus:border-red-500'
-                      : 'border-[#262626] focus:border-[#22FF00]'
+                      : 'border-[var(--border-subtle)] focus:border-[#22FF00]'
                   }`}
                 />
                 {touched.brief && errors.brief && (
@@ -367,9 +367,9 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={submitStatus === 'submitting'}
-                className={`w-full py-3 sm:py-4 px-5 sm:px-6 rounded-full font-bold text-xs sm:text-sm tracking-[-0.02em] flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_25px_rgba(34,255,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                className={`w-full py-3 sm:py-4 px-5 sm:px-6 rounded-full font-bold text-xs sm:text-sm tracking-[-0.02em] flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_25px_rgba(34,255,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black border border-[#18B800] ${
                   submitStatus === 'success'
-                    ? 'bg-[#111111] text-[#22FF00] border border-[#22FF00]'
+                    ? 'bg-[var(--bg-surface-elevated)] text-[#22FF00] border border-[#22FF00]'
                     : 'bg-[#22FF00] text-[#0B0B0B] hover:bg-[#00FF2A] hover:scale-[1.01]'
                 }`}
               >

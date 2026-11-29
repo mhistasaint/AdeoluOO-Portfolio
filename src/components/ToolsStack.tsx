@@ -138,7 +138,7 @@ const webTools: ToolItem[] = [
 
 export default function ToolsStack() {
   return (
-    <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[#262626]">
+    <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[var(--border-subtle)]">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -148,31 +148,31 @@ export default function ToolsStack() {
       >
         {/* Section Header */}
         <div className="space-y-3 sm:space-y-4">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-white">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)]">
             Tools &amp; Stack
           </h2>
-          <p className="text-xs sm:text-sm text-[#8E8E8E] max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
             Proficiency across creative production tools and modern engineering environments, ensuring zero friction between creative conception and production-grade delivery.
           </p>
         </div>
 
         {/* Row 1: Graphic and Visual Designs */}
         <div className="space-y-4 sm:space-y-6">
-          <h3 className="text-lg sm:text-xl md:text-2xl font-bold tracking-[-0.03em] text-white">
+          <h3 className="text-lg sm:text-xl md:text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)]">
             Graphic and Visual Designs
           </h3>
 
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-6 md:gap-x-10 md:gap-y-6 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-[#161616] border border-[#262626]">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-6 md:gap-x-10 md:gap-y-6 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
             {graphicTools.map((tool) => {
               const Icon = tool.icon;
               return (
                 <div key={tool.name} className="flex items-center gap-2.5 sm:gap-3.5 group min-w-0 sm:min-w-[150px]">
                   <Icon />
                   <div className="space-y-0.5 min-w-0">
-                    <span className="block text-xs sm:text-sm font-bold text-white tracking-tight group-hover:text-[#22FF00] transition-colors truncate">
+                    <span className="block text-xs sm:text-sm font-bold text-[var(--text-primary)] tracking-tight group-hover:text-[#22FF00] transition-colors truncate">
                       {tool.name}
                     </span>
-                    <span className="block text-[10px] sm:text-xs font-medium text-[#8E8E8E]">
+                    <span className="block text-[10px] sm:text-xs font-medium text-[var(--text-secondary)]">
                       {tool.level}
                     </span>
                   </div>
@@ -184,21 +184,21 @@ export default function ToolsStack() {
 
         {/* Row 2: Web Design and Development */}
         <div className="space-y-4 sm:space-y-6">
-          <h3 className="text-lg sm:text-xl md:text-2xl font-bold tracking-[-0.03em] text-white">
+          <h3 className="text-lg sm:text-xl md:text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)]">
             Web Design and Development
           </h3>
 
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-6 md:gap-x-12 md:gap-y-6 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-[#161616] border border-[#262626]">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-6 md:gap-x-12 md:gap-y-6 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
             {webTools.map((tool) => {
               const Icon = tool.icon;
               return (
                 <div key={tool.name} className="flex items-center gap-2.5 sm:gap-3.5 group min-w-0 sm:min-w-[170px]">
                   <Icon />
                   <div className="space-y-0.5 min-w-0">
-                    <span className="block text-xs sm:text-sm font-bold text-white tracking-tight group-hover:text-[#22FF00] transition-colors truncate">
+                    <span className="block text-xs sm:text-sm font-bold text-[var(--text-primary)] tracking-tight group-hover:text-[#22FF00] transition-colors truncate">
                       {tool.name}
                     </span>
-                    <span className="block text-[10px] sm:text-xs font-semibold text-[#22FF00] drop-shadow-[0_0_8px_rgba(34,255,0,0.3)]">
+                    <span className="block text-[10px] sm:text-xs font-semibold text-[var(--accent-text)] drop-shadow-[0_0_8px_rgba(34,255,0,0.3)]">
                       {tool.level}
                     </span>
                   </div>

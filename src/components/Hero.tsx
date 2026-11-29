@@ -3,17 +3,12 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { brandData } from '../data/brandData';
 import MagneticButton from './MagneticButton';
+import { useTheme } from '../context/ThemeContext';
 
 const EASE_ENTRANCE = [0.22, 1, 0.36, 1] as const;
 
-// Tagline: God (white), Graphics (neon green), Growth (white)
-const TAGLINE = [
-  { word: 'God.', className: 'text-[#FFFFFF]' },
-  { word: 'Graphics.', className: 'text-[#22FF00] drop-shadow-[0_0_12px_rgba(34,255,0,0.45)]' },
-  { word: 'Growth.', className: 'text-[#FFFFFF]' },
-];
-
 export default function Hero() {
+  const { theme } = useTheme();
   const sectionRef = useRef<HTMLElement>(null);
   const svgTextRef = useRef<SVGTextElement>(null);
   const [svgViewBox, setSvgViewBox] = useState('0 16 850 95');
@@ -54,7 +49,7 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative isolate h-[100svh] min-h-[620px] w-full overflow-hidden bg-[#0B0B0B] md:min-h-[700px]"
+      className="relative isolate h-[100svh] min-h-[620px] w-full overflow-hidden bg-[var(--bg-primary)] transition-colors duration-300 md:min-h-[700px]"
     >
       {/* ── Centerpiece portrait ─────────────────────────────── */}
       <motion.div
@@ -74,14 +69,14 @@ export default function Hero() {
             decoding="async"
             onLoad={(e) => setPortraitMissing(e.currentTarget.naturalWidth < 16)}
             onError={() => setPortraitMissing(true)}
-            className={`relative h-full w-auto max-w-none object-contain object-bottom grayscale contrast-125 opacity-100 mix-blend-lighten ${
-              portraitMissing ? 'invisible aspect-[4/5]' : ''
-            }`}
+            className={`relative h-full w-auto max-w-none object-contain object-bottom grayscale contrast-125 opacity-100 ${
+              theme === 'light' ? 'mix-blend-multiply opacity-90' : 'mix-blend-lighten'
+            } ${portraitMissing ? 'invisible aspect-[4/5]' : ''}`}
           />
 
           {portraitMissing && (
             <div className="absolute inset-x-0 top-1/3 flex justify-center">
-              <span className="rounded-full border border-[#262626] bg-[#161616]/80 px-3 py-1 font-mono text-[11px] text-[#8E8E8E]">
+              <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-3 py-1 font-mono text-[11px] text-[var(--text-muted)]">
                 Drop your cut-out at /public/images/hero-portrait.png
               </span>
             </div>
@@ -90,13 +85,21 @@ export default function Hero() {
           {/* Mobile & Tablet bottom-up fade overlay (lg:hidden) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 lg:hidden bg-[linear-gradient(to_top,#0B0B0B_0%,#0B0B0B_38%,rgba(11,11,11,0.75)_58%,transparent_80%)]"
+            className={`pointer-events-none absolute inset-0 lg:hidden ${
+              theme === 'light'
+                ? 'bg-[linear-gradient(to_top,#F8F9FA_0%,#F8F9FA_38%,rgba(248,249,250,0.8)_58%,transparent_80%)]'
+                : 'bg-[linear-gradient(to_top,#0B0B0B_0%,#0B0B0B_38%,rgba(11,11,11,0.75)_58%,transparent_80%)]'
+            }`}
           />
 
-          {/* Subtle bottom-only black gradient fade at the very bottom hem */}
+          {/* Subtle bottom-only gradient fade at the very bottom hem */}
           <div
             aria-hidden
-            className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/70 to-transparent pointer-events-none"
+            className={`absolute inset-x-0 bottom-0 h-28 pointer-events-none ${
+              theme === 'light'
+                ? 'bg-gradient-to-t from-[#F8F9FA] via-[#F8F9FA]/75 to-transparent'
+                : 'bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/70 to-transparent'
+            }`}
           />
         </motion.div>
       </motion.div>
@@ -104,7 +107,11 @@ export default function Hero() {
       {/* ── Main Hero Content Layout (Headline, Bio, AdeoluOO, Tagline) ── */}
       <div className="relative z-30 mx-auto flex h-full max-w-[1440px] flex-col justify-between px-4 sm:px-6 md:px-12 pt-[76px] sm:pt-[96px] pb-4 sm:pb-5 md:pb-7 w-full">
         {/* Mid-screen copy: Headline (left) & Bio + CTA (right) */}
-        <div className="mt-auto mb-4 sm:mb-6 md:mb-8 pt-10 sm:pt-16 md:pt-[18vh] grid grid-cols-1 md:grid-cols-12 items-start md:items-start gap-4 sm:gap-6 md:gap-8 [text-shadow:0_2px_24px_rgba(0,0,0,0.65)]">
+        <div className={`mt-auto mb-4 sm:mb-6 md:mb-8 pt-10 sm:pt-16 md:pt-[18vh] grid grid-cols-1 md:grid-cols-12 items-start md:items-start gap-4 sm:gap-6 md:gap-8 ${
+          theme === 'light'
+            ? '[text-shadow:0_1px_16px_rgba(255,255,255,0.8)]'
+            : '[text-shadow:0_2px_24px_rgba(0,0,0,0.65)]'
+        }`}>
           {/* Left — strictly two-line headline top-aligned with right bio */}
           <motion.div
             initial={{ opacity: 0, y: -24 }}
@@ -112,7 +119,7 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.15, ease: EASE_ENTRANCE }}
             className="md:col-span-6 lg:col-span-5"
           >
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold leading-[1.12] sm:leading-[1.1] tracking-[-0.04em] text-white">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold leading-[1.12] sm:leading-[1.1] tracking-[-0.04em] text-[var(--text-primary)]">
               <span className="block md:whitespace-nowrap">Visual Designer &</span>
               <span className="block md:whitespace-nowrap mt-0.5 sm:mt-1">Creative Strategist</span>
             </h1>
@@ -125,16 +132,16 @@ export default function Hero() {
             transition={{ duration: 0.75, delay: 0.28, ease: EASE_ENTRANCE }}
             className="max-w-[24rem] md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9 md:max-w-[26rem] md:justify-self-end flex flex-col items-start text-left"
           >
-            <p className="text-xs sm:text-sm md:text-base font-medium leading-[1.5] text-white">
+            <p className="text-xs sm:text-sm md:text-base font-medium leading-[1.5] text-[var(--text-secondary)]">
               {brandData.brand.description}
             </p>
 
             <div className="mt-4 sm:mt-6 md:mt-7">
               <MagneticButton
                 href="#work"
-                className="group inline-flex items-center rounded-full bg-[#22FF00] py-2 px-4 sm:py-2.5 sm:pl-2.5 sm:pr-6 text-xs sm:text-sm md:text-[15px] font-semibold tracking-[-0.01em] text-[#0B0B0B] [text-shadow:none] shadow-[0_0_25px_-6px_rgba(34,255,0,0.75)] transition-[background-color,box-shadow] hover:bg-[#00FF2A] hover:shadow-[0_0_40px_-6px_rgba(34,255,0,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                className="group inline-flex items-center rounded-full bg-[#22FF00] py-2 px-4 sm:py-2.5 sm:pl-2.5 sm:pr-6 text-xs sm:text-sm md:text-[15px] font-semibold tracking-[-0.01em] text-[#0B0B0B] [text-shadow:none] shadow-[0_0_25px_-6px_rgba(34,255,0,0.75)] transition-[background-color,box-shadow] hover:bg-[#00FF2A] hover:shadow-[0_0_40px_-6px_rgba(34,255,0,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0B0B] border border-[#18B800]"
               >
-                <span className="flex h-7 w-7 sm:h-8 sm:w-8 md:h-9 md:w-9 items-center justify-center rounded-full bg-white text-[#0B0B0B] mr-2 sm:mr-3">
+                <span className="flex h-7 w-7 sm:h-8 sm:w-8 md:h-9 md:w-9 items-center justify-center rounded-full bg-white text-[#0B0B0B] mr-2 sm:mr-3 shadow-sm">
                   <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
                 Explore my works
@@ -162,11 +169,20 @@ export default function Hero() {
                 role="img"
               >
                 <defs>
-                  <linearGradient id="adeoluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#FFFFFF" />
-                    <stop offset="60%" stopColor="#B8FFB0" />
-                    <stop offset="100%" stopColor="#22FF00" />
-                  </linearGradient>
+                  {theme === 'light' ? (
+                    <linearGradient id="adeoluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#0B0B0B" />
+                      <stop offset="68%" stopColor="#0B0B0B" />
+                      <stop offset="72%" stopColor="#128A00" />
+                      <stop offset="100%" stopColor="#159E00" />
+                    </linearGradient>
+                  ) : (
+                    <linearGradient id="adeoluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#FFFFFF" />
+                      <stop offset="60%" stopColor="#B8FFB0" />
+                      <stop offset="100%" stopColor="#22FF00" />
+                    </linearGradient>
+                  )}
                 </defs>
                 <text
                   ref={svgTextRef}
@@ -185,11 +201,15 @@ export default function Hero() {
               </svg>
 
               <p className="mt-1 sm:mt-1.5 w-full flex justify-end gap-[0.45em] text-[11px] sm:text-sm md:text-[clamp(1rem,2.1vw,2.1rem)] font-semibold tracking-[-0.03em] text-right">
-                {TAGLINE.map(({ word, className }) => (
-                  <span key={word} className={className}>
-                    {word}
-                  </span>
-                ))}
+                <span className={theme === 'light' ? 'text-[#0B0B0B]' : 'text-[#FFFFFF]'}>
+                  God.
+                </span>
+                <span className={theme === 'light' ? 'text-[#128A00] drop-shadow-[0_0_10px_rgba(18,138,0,0.35)]' : 'text-[#22FF00] drop-shadow-[0_0_12px_rgba(34,255,0,0.45)]'}>
+                  Graphics.
+                </span>
+                <span className={theme === 'light' ? 'text-[#0B0B0B]' : 'text-[#FFFFFF]'}>
+                  Growth.
+                </span>
               </p>
             </motion.div>
           </motion.div>

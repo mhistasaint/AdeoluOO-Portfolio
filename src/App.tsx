@@ -13,6 +13,8 @@ import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 
+import { ThemeProvider } from './context/ThemeContext';
+
 export default function App() {
   // Initialize Lenis Smooth Scrolling (skipped for users who prefer reduced motion)
   useEffect(() => {
@@ -30,20 +32,22 @@ export default function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="never">
-      <div className="relative min-h-screen bg-[#0B0B0B] text-[#FFFFFF] font-sans selection:bg-[#22FF00] selection:text-[#0B0B0B]">
-        <GlobalSpotlight />
-        <Header />
-        <Hero />
-        <MetricsStrip />
-        <ProjectGrid />
-        <AboutExperience />
-        <ToolsStack />
-        <TestimonialsSection />
-        <FaqSection />
-        <ContactSection />
-        <Footer />
-      </div>
-    </MotionConfig>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="never">
+        <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans selection:bg-[#22FF00] selection:text-[#0B0B0B] transition-colors duration-300">
+          <GlobalSpotlight />
+          <Header />
+          <Hero />
+          <MetricsStrip />
+          <ProjectGrid />
+          <AboutExperience />
+          <ToolsStack />
+          <TestimonialsSection />
+          <FaqSection />
+          <ContactSection />
+          <Footer />
+        </div>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }
