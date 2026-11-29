@@ -1,67 +1,4 @@
 import { motion } from 'framer-motion';
-import {
-  Target,
-  Compass,
-  CheckCircle2,
-  Shield,
-  Zap,
-  Eye,
-  Crosshair,
-  Layers,
-  Scale,
-} from 'lucide-react';
-
-interface CoreValue {
-  id: string;
-  name: string;
-  description: string;
-  icon: typeof Target;
-}
-
-const coreValues: CoreValue[] = [
-  {
-    id: 'precision',
-    name: 'Precision',
-    description:
-      'Rigorous typographic hierarchy, millimeter-exact grid alignments, and zero arbitrary pixels.',
-    icon: Crosshair,
-  },
-  {
-    id: 'substance',
-    name: 'Substance',
-    description:
-      'Design that cuts past ephemeral trends; every aesthetic decision is backed by strategic commercial rationale.',
-    icon: Layers,
-  },
-  {
-    id: 'discipline',
-    name: 'Discipline',
-    description:
-      'Uncompromising commitment to craftsmanship, milestone timelines, and production-grade delivery.',
-    icon: Scale,
-  },
-  {
-    id: 'integrity',
-    name: 'Integrity',
-    description:
-      'Radical honesty in creative direction, sovereign client confidentiality, and transparent collaboration.',
-    icon: Shield,
-  },
-  {
-    id: 'boldness',
-    name: 'Boldness',
-    description:
-      'Fearless visual presence engineered to shatter digital fatigue and command global attention.',
-    icon: Zap,
-  },
-  {
-    id: 'clarity',
-    name: 'Clarity',
-    description:
-      'Eliminating visual clutter until only pure, unmistakable communicative impact remains.',
-    icon: Eye,
-  },
-];
 
 export default function AboutExperience() {
   return (
@@ -102,37 +39,31 @@ export default function AboutExperience() {
           </div>
         </motion.div>
 
-        {/* Mission & Vision: 2 High-Impact Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
+        {/* Mission & Vision: 2 High-Impact Cards with Watermark Typography */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Mission Card */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="p-4 sm:p-7 md:p-10 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/50 transition-colors relative overflow-hidden group shadow-sm hover:shadow-md"
+            className="relative overflow-hidden rounded-2xl p-8 sm:p-10 bg-[var(--bg-surface)] border border-[#22FF00]/40 dark:border-[#22FF00]/40 [html.light_&]:border-[#15803D]/40 shadow-sm transition-colors"
           >
-            <div className="absolute top-0 right-0 w-36 h-36 bg-[var(--accent-fill)]/5 rounded-full blur-2xl group-hover:bg-[var(--accent-fill)]/10 transition-colors pointer-events-none" />
+            {/* Subtle top-right ambient glow */}
+            <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#22FF00]/10 dark:bg-[#22FF00]/10 [html.light_&]:bg-[#15803D]/10 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="space-y-3.5 sm:space-y-6 relative z-10">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] sm:text-xs font-mono font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
-                  OUR MISSION
-                </span>
-                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-text)]">
-                  <Target className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
-                </div>
-              </div>
-
-              <blockquote className="text-base sm:text-xl md:text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)] leading-snug">
-                &ldquo;To transform ambitious brands into unforgettable visual forces through bold, intentional design systems built to be seen, felt, and remembered.&rdquo;
-              </blockquote>
-
-              <div className="pt-2.5 sm:pt-4 border-t border-[var(--border-subtle)] flex items-center gap-2 text-[11px] sm:text-xs font-mono text-[var(--accent-text)]">
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                <span>Purpose-built commercial impact</span>
-              </div>
+            {/* Giant Faded Background Watermark Word */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-black uppercase tracking-tight text-[84px] sm:text-[104px] lg:text-[116px] leading-none text-[#22FF00]/[0.09] dark:text-[#22FF00]/[0.09] [html.light_&]:text-[#15803D]/[0.09]"
+            >
+              MISSION
             </div>
+
+            {/* High-contrast foreground quote */}
+            <blockquote className="relative z-10 text-lg sm:text-xl lg:text-2xl font-semibold leading-snug text-white dark:text-white [html.light_&]:text-[#0B0B0B]">
+              &ldquo;To transform ambitious brands into unforgettable visual forces through bold, intentional design systems built to be seen, felt, and remembered.&rdquo;
+            </blockquote>
           </motion.div>
 
           {/* Vision Card */}
@@ -141,81 +72,27 @@ export default function AboutExperience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="p-4 sm:p-7 md:p-10 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/50 transition-colors relative overflow-hidden group shadow-sm hover:shadow-md"
+            className="relative overflow-hidden rounded-2xl p-8 sm:p-10 bg-[var(--bg-surface)] border border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] shadow-sm transition-colors"
           >
-            <div className="absolute top-0 right-0 w-36 h-36 bg-[var(--accent-fill)]/5 rounded-full blur-2xl group-hover:bg-[var(--accent-fill)]/10 transition-colors pointer-events-none" />
+            {/* Subtle ambient glow */}
+            <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#22FF00]/5 dark:bg-[#22FF00]/5 [html.light_&]:bg-[#15803D]/5 rounded-full blur-3xl pointer-events-none" />
 
-            <div className="space-y-3.5 sm:space-y-6 relative z-10">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] sm:text-xs font-mono font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
-                  OUR VISION
-                </span>
-                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-text)]">
-                  <Compass className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
-                </div>
-              </div>
-
-              <blockquote className="text-base sm:text-xl md:text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)] leading-snug">
-                &ldquo;To be globally recognized as the go-to designer for layout-driven, strategic branding that feels elite, fearless, and unmistakable.&rdquo;
-              </blockquote>
-
-              <div className="pt-2.5 sm:pt-4 border-t border-[var(--border-subtle)] flex items-center gap-2 text-[11px] sm:text-xs font-mono text-[var(--accent-text)]">
-                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                <span>Global benchmark standard</span>
-              </div>
+            {/* Giant Faded Background Watermark Word */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-black uppercase tracking-tight text-[84px] sm:text-[104px] lg:text-[116px] leading-none text-[#22FF00]/[0.09] dark:text-[#22FF00]/[0.09] [html.light_&]:text-[#15803D]/[0.09]"
+            >
+              VISION
             </div>
+
+            {/* High-contrast foreground quote */}
+            <blockquote className="relative z-10 text-lg sm:text-xl lg:text-2xl font-semibold leading-snug text-white dark:text-white [html.light_&]:text-[#0B0B0B]">
+              &ldquo;To be globally recognized as the go-to designer for layout-driven, strategic branding that feels elite, fearless, and unmistakable.&rdquo;
+            </blockquote>
           </motion.div>
-        </div>
-
-        {/* Core Values: 6 Sleek Cards with Accents */}
-        <div className="space-y-6 sm:space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4">
-            <div>
-              <h3 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-[-0.04em] text-[var(--text-primary)]">
-                Core Values
-              </h3>
-            </div>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md">
-              Six immutable principles guiding every system, glyph, and layout produced in the studio.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6">
-            {coreValues.map((val, idx) => {
-              const Icon = val.icon;
-              return (
-                <motion.div
-                  key={val.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  whileHover={{ y: -4 }}
-                  className="p-3.5 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/50 transition-all duration-300 group space-y-2.5 sm:space-y-4 shadow-sm hover:shadow-md"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-text)] group-hover:scale-110 group-hover:bg-[var(--accent-fill)] group-hover:text-[var(--bg-primary)] transition-all">
-                      <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
-                    </div>
-                    <span className="font-mono text-[10px] sm:text-[11px] text-[var(--text-muted)]">
-                      0{idx + 1}
-                    </span>
-                  </div>
-
-                  <div className="space-y-1 sm:space-y-1.5">
-                    <h4 className="text-sm sm:text-lg font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-text)] transition-colors">
-                      {val.name}
-                    </h4>
-                    <p className="text-[11px] sm:text-xs text-[var(--text-secondary)] leading-relaxed">
-                      {val.description}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
         </div>
       </div>
     </section>
   );
 }
+
