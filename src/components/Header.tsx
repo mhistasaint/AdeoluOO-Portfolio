@@ -67,7 +67,7 @@ export default function Header() {
         <a
           href="#home"
           onClick={() => setActive('#home')}
-          className="flex items-center gap-2.5 sm:gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+          className="flex items-center gap-2.5 sm:gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)]"
           aria-label={`${brandData.brand.name} - Home`}
         >
           <img
@@ -90,12 +90,14 @@ export default function Header() {
                 href={link.href}
                 onClick={() => setActive(link.href)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`text-sm font-semibold transition-all duration-200 rounded-full px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] ${
+                className={`text-sm font-semibold transition-all duration-200 rounded-full px-5 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] ${
                   isActive
                     ? theme === 'light'
-                      ? 'border border-[#128A00] text-[#128A00] bg-[#128A00]/10 shadow-sm'
-                      : 'border border-[#22FF00] text-[#22FF00] bg-[#22FF00]/5 shadow-[0_0_15px_rgba(34,255,0,0.2)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-black/5 dark:hover:bg-white/[0.04]'
+                      ? 'border border-[#15803D] text-[#15803D] bg-[#15803D]/10 shadow-sm'
+                      : 'border border-[#22C55E] text-[#4ADE80] bg-[#22C55E]/10 shadow-[0_0_15px_rgba(34,197,94,0.2)]'
+                    : theme === 'light'
+                    ? 'text-[#18181B] hover:text-[#0B0B0B] hover:bg-black/5'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/[0.04]'
                 }`}
               >
                 {link.label}
@@ -108,7 +110,7 @@ export default function Header() {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[#22FF00]/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] cursor-pointer shadow-sm"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-fill)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] cursor-pointer shadow-sm"
           >
             <motion.div
               key={theme}
@@ -118,18 +120,22 @@ export default function Header() {
               transition={{ duration: 0.25 }}
             >
               {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-[#22FF00]" />
+                <Sun className="w-4 h-4 text-[#4ADE80]" />
               ) : (
-                <Moon className="w-4 h-4 text-[#128A00]" />
+                <Moon className="w-4 h-4 text-[#15803D]" />
               )}
             </motion.div>
           </button>
 
-          {/* Solid neon green Hire me pill CTA button */}
+          {/* Hire me CTA button */}
           <a
             href="#contact"
             onClick={() => setActive('#contact')}
-            className="ml-1 px-6 py-2 rounded-full bg-[#22FF00] hover:bg-[#00FF2A] text-[#0B0B0B] font-bold text-sm tracking-[-0.01em] transition-all shadow-[0_0_20px_rgba(34,255,0,0.4)] hover:shadow-[0_0_30px_rgba(34,255,0,0.6)] hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0B0B] border border-[#18B800]"
+            className={`ml-1 px-6 py-2 rounded-full font-bold text-sm tracking-[-0.01em] transition-all hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] border ${
+              theme === 'light'
+                ? 'bg-[#15803D] hover:bg-[#166534] text-[#FFFFFF] shadow-[0_4px_18px_rgba(21,128,61,0.35)] border-[#15803D]'
+                : 'bg-[#22C55E] hover:bg-[#16A34A] text-[#0B0B0B] shadow-[0_0_20px_rgba(34,197,94,0.4)] hover:shadow-[0_0_28px_rgba(34,197,94,0.6)] border-[#16A34A]'
+            }`}
           >
             Hire me
           </a>
@@ -141,12 +147,12 @@ export default function Header() {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+            className="w-10 h-10 rounded-full flex items-center justify-center bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-fill)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)]"
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-[#22FF00]" />
+              <Sun className="w-4 h-4 text-[#4ADE80]" />
             ) : (
-              <Moon className="w-4 h-4 text-[#128A00]" />
+              <Moon className="w-4 h-4 text-[#15803D]" />
             )}
           </button>
 
@@ -155,7 +161,7 @@ export default function Header() {
             onClick={() => setMenuOpen((o) => !o)}
             aria-expanded={menuOpen}
             aria-label="Toggle navigation menu"
-            className="w-10 h-10 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+            className="w-10 h-10 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)]"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -185,8 +191,10 @@ export default function Header() {
                   className={`px-5 py-3 rounded-2xl text-sm font-semibold transition-colors ${
                     isActive
                       ? theme === 'light'
-                        ? 'border border-[#128A00] text-[#128A00] bg-[#128A00]/10'
-                        : 'border border-[#22FF00] text-[#22FF00] bg-[#22FF00]/10'
+                        ? 'border border-[#15803D] text-[#15803D] bg-[#15803D]/10'
+                        : 'border border-[#22C55E] text-[#4ADE80] bg-[#22C55E]/10'
+                      : theme === 'light'
+                      ? 'text-[#18181B] hover:bg-[var(--bg-surface-elevated)]'
                       : 'text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
                   }`}
                 >
@@ -200,7 +208,11 @@ export default function Header() {
                 setActive('#contact');
                 setMenuOpen(false);
               }}
-              className="mt-2 py-3 rounded-full bg-[#22FF00] text-[#0B0B0B] text-center font-bold text-sm shadow-[0_0_20px_rgba(34,255,0,0.4)] border border-[#18B800]"
+              className={`mt-2 py-3 rounded-full text-center font-bold text-sm border transition-all ${
+                theme === 'light'
+                  ? 'bg-[#15803D] text-[#FFFFFF] border-[#15803D] shadow-[0_4px_18px_rgba(21,128,61,0.35)]'
+                  : 'bg-[#22C55E] text-[#0B0B0B] border-[#16A34A] shadow-[0_0_20px_rgba(34,197,94,0.4)]'
+              }`}
             >
               Hire me
             </a>

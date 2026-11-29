@@ -86,7 +86,7 @@ export default function FaqSection() {
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className={`rounded-xl sm:rounded-2xl border transition-all duration-300 overflow-hidden ${
                   isOpen
-                    ? 'bg-[var(--bg-surface)] border-[#22FF00]/50 shadow-[0_0_25px_rgba(34,255,0,0.12)]'
+                    ? 'bg-[var(--bg-surface)] border-[var(--accent-fill)]/50 shadow-sm'
                     : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] hover:border-[var(--border-hover)]'
                 }`}
               >
@@ -94,7 +94,7 @@ export default function FaqSection() {
                   type="button"
                   onClick={() => toggle(faq.id)}
                   aria-expanded={isOpen}
-                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00]"
+                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)]"
                 >
                   <div className="space-y-1">
                     <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--accent-text)]">
@@ -108,7 +108,7 @@ export default function FaqSection() {
                   <div
                     className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 ${
                       isOpen
-                        ? 'bg-[#22FF00] text-[#0B0B0B] border-[#22FF00] rotate-180'
+                        ? 'bg-[var(--accent-fill)] text-[var(--bg-primary)] border-[var(--accent-fill)] rotate-180'
                         : 'bg-[var(--bg-surface-elevated)] text-[var(--text-muted)] border-[var(--border-subtle)]'
                     }`}
                   >

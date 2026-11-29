@@ -128,16 +128,16 @@ export const brandTokens: BrandTokens = {
     },
     neon: {
       primary: {
-        hex: '#22FF00',
-        name: 'Accent Neon Green',
+        hex: '#22C55E',
+        name: 'Accent Emerald Green',
         variable: '--color-neon-primary',
-        description: 'High-visibility electric green accent',
+        description: 'Refined modern emerald green accent',
       },
       glow: {
-        hex: '#00FF2A',
-        name: 'Accent Neon Glow',
+        hex: '#16A34A',
+        name: 'Accent Emerald Glow',
         variable: '--color-neon-glow',
-        description: 'High-chroma luminous highlight & glow',
+        description: 'Toned-down luminous highlight & glow',
       },
     },
     smoke: {

@@ -12,8 +12,8 @@ export default function GlobalSpotlight() {
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
-  const darkSpotlightBg = useMotionTemplate`radial-gradient(550px circle at ${smoothX}px ${smoothY}px, rgba(34, 255, 0, 0.24) 0%, rgba(34, 255, 0, 0.09) 35%, transparent 75%)`;
-  const lightSpotlightBg = useMotionTemplate`radial-gradient(550px circle at ${smoothX}px ${smoothY}px, rgba(24, 185, 0, 0.14) 0%, rgba(24, 185, 0, 0.05) 35%, transparent 75%)`;
+  const darkSpotlightBg = useMotionTemplate`radial-gradient(550px circle at ${smoothX}px ${smoothY}px, rgba(34, 197, 94, 0.16) 0%, rgba(34, 197, 94, 0.06) 35%, transparent 75%)`;
+  const lightSpotlightBg = useMotionTemplate`radial-gradient(550px circle at ${smoothX}px ${smoothY}px, rgba(21, 128, 61, 0.08) 0%, rgba(21, 128, 61, 0.03) 35%, transparent 75%)`;
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {

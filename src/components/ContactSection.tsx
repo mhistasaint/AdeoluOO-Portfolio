@@ -141,9 +141,9 @@ export default function ContactSection() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[#22FF00] shadow-[0_0_30px_rgba(34,255,0,0.35)] text-[var(--text-primary)] select-none backdrop-blur-md max-w-[calc(100vw-2rem)]"
+            className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--accent-fill)] shadow-xl text-[var(--text-primary)] select-none backdrop-blur-md max-w-[calc(100vw-2rem)]"
           >
-            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#22FF00] text-[#0B0B0B] flex items-center justify-center shrink-0">
+            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[var(--accent-fill)] text-[var(--bg-primary)] flex items-center justify-center shrink-0">
               <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
             </div>
             <div className="text-xs space-y-0.5 min-w-0">
@@ -175,7 +175,7 @@ export default function ContactSection() {
           {/* Quick-Connect Cards */}
           <div className="space-y-3 sm:space-y-4">
             {/* Quick-Connect: Direct Email with Copy */}
-            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#22FF00]/40 transition-colors flex items-center justify-between gap-3 sm:gap-4 shadow-sm">
+            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/40 transition-colors flex items-center justify-between gap-3 sm:gap-4 shadow-sm">
               <div className="space-y-0.5 sm:space-y-1 min-w-0">
                 <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
                   Direct Electronic Mail
@@ -190,12 +190,12 @@ export default function ContactSection() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] hover:border-[#22FF00]/60 hover:text-[#22FF00] text-[var(--text-primary)] text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] shrink-0"
+                className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/60 hover:text-[var(--accent-text)] text-[var(--text-primary)] text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] shrink-0"
               >
                 {copiedEmail ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-[#22FF00]" />
-                    <span className="text-[#22FF00]">Copied</span>
+                    <Check className="w-3.5 h-3.5 text-[var(--accent-text)]" />
+                    <span className="text-[var(--accent-text)]">Copied</span>
                   </>
                 ) : (
                   <>
@@ -218,7 +218,7 @@ export default function ContactSection() {
 
               <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[10px] sm:text-[11px] text-[var(--text-secondary)] gap-2">
                 <span className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#22FF00] shrink-0" />
+                  <Clock className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
                   <span>Reply guarantee &lt; 24h</span>
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -245,7 +245,7 @@ export default function ContactSection() {
                 {/* Name */}
                 <div className="space-y-1.5 sm:space-y-2">
                   <label htmlFor="contact-name" className="block text-xs font-semibold text-[var(--text-primary)]">
-                    Name <span className="text-[#22FF00]">*</span>
+                    Name <span className="text-[var(--accent-text)]">*</span>
                   </label>
                   <input
                     id="contact-name"
@@ -255,10 +255,10 @@ export default function ContactSection() {
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     onBlur={() => handleBlur('name')}
                     placeholder="e.g. Alexis Vance"
-                    className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors ${
+                    className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--accent-fill)]/50 transition-colors ${
                       touched.name && errors.name
                         ? 'border-red-500/80 focus:border-red-500'
-                        : 'border-[var(--border-subtle)] focus:border-[#22FF00]'
+                        : 'border-[var(--border-subtle)] focus:border-[var(--accent-fill)]'
                     }`}
                   />
                   {touched.name && errors.name && (
@@ -272,7 +272,7 @@ export default function ContactSection() {
                 {/* Email */}
                 <div className="space-y-1.5 sm:space-y-2">
                   <label htmlFor="contact-email" className="block text-xs font-semibold text-[var(--text-primary)]">
-                    Email <span className="text-[#22FF00]">*</span>
+                    Email <span className="text-[var(--accent-text)]">*</span>
                   </label>
                   <input
                     id="contact-email"
@@ -282,16 +282,16 @@ export default function ContactSection() {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     onBlur={() => handleBlur('email')}
                     placeholder="alexis@company.com"
-                    className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors ${
+                    className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--accent-fill)]/50 transition-colors ${
                       touched.email && errors.email
                         ? 'border-red-500/80 focus:border-red-500'
-                        : 'border-[var(--border-subtle)] focus:border-[#22FF00]'
+                        : 'border-[var(--border-subtle)] focus:border-[var(--accent-fill)]'
                     }`}
                   />
                   {touched.email && errors.email && (
                     <div className="flex items-center gap-1.5 text-xs text-red-400">
                       <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{errors.email}</span>
+                      <span>{errors.name}</span>
                     </div>
                   )}
                 </div>
@@ -300,7 +300,7 @@ export default function ContactSection() {
               {/* Service Needed Dropdown */}
               <div className="space-y-1.5 sm:space-y-2">
                 <label htmlFor="contact-service" className="block text-xs font-semibold text-[var(--text-primary)]">
-                  Service Needed <span className="text-[#22FF00]">*</span>
+                  Service Needed <span className="text-[var(--accent-text)]">*</span>
                 </label>
                 <div className="relative">
                   <select
@@ -309,10 +309,10 @@ export default function ContactSection() {
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                     onBlur={() => handleBlur('service')}
-                    className={`w-full appearance-none px-3.5 py-2.5 sm:px-4 sm:py-3 pr-10 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors cursor-pointer ${
+                    className={`w-full appearance-none px-3.5 py-2.5 sm:px-4 sm:py-3 pr-10 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-fill)]/50 transition-colors cursor-pointer ${
                       touched.service && errors.service
                         ? 'border-red-500/80 focus:border-red-500'
-                        : 'border-[var(--border-subtle)] focus:border-[#22FF00]'
+                        : 'border-[var(--border-subtle)] focus:border-[var(--accent-fill)]'
                     }`}
                   >
                     <option value="" disabled className="bg-[var(--bg-surface-elevated)] text-[var(--text-muted)]">
@@ -339,7 +339,7 @@ export default function ContactSection() {
               {/* Project Brief */}
               <div className="space-y-1.5 sm:space-y-2">
                 <label htmlFor="contact-brief" className="block text-xs font-semibold text-[var(--text-primary)]">
-                  Project Brief <span className="text-[#22FF00]">*</span>
+                  Project Brief <span className="text-[var(--accent-text)]">*</span>
                 </label>
                 <textarea
                   id="contact-brief"
@@ -349,10 +349,10 @@ export default function ContactSection() {
                   onChange={(e) => setFormData({ ...formData, brief: e.target.value })}
                   onBlur={() => handleBlur('brief')}
                   placeholder="Tell me about your brand, timeline, key deliverables, and vision..."
-                  className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[#22FF00]/50 transition-colors resize-none ${
+                  className={`w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[var(--bg-surface-elevated)] border text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 focus:outline-none focus:ring-2 focus:ring-[var(--accent-fill)]/50 transition-colors resize-none ${
                     touched.brief && errors.brief
                       ? 'border-red-500/80 focus:border-red-500'
-                      : 'border-[var(--border-subtle)] focus:border-[#22FF00]'
+                      : 'border-[var(--border-subtle)] focus:border-[var(--accent-fill)]'
                   }`}
                 />
                 {touched.brief && errors.brief && (
@@ -363,14 +363,14 @@ export default function ContactSection() {
                 )}
               </div>
 
-              {/* Neon Green "Send Message" Button */}
+              {/* "Send Message" Button */}
               <button
                 type="submit"
                 disabled={submitStatus === 'submitting'}
-                className={`w-full py-3 sm:py-4 px-5 sm:px-6 rounded-full font-bold text-xs sm:text-sm tracking-[-0.02em] flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_25px_rgba(34,255,0,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black border border-[#18B800] ${
+                className={`w-full py-3 sm:py-4 px-5 sm:px-6 rounded-full font-bold text-xs sm:text-sm tracking-[-0.02em] flex items-center justify-center gap-2 transition-all duration-300 shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] border ${
                   submitStatus === 'success'
-                    ? 'bg-[var(--bg-surface-elevated)] text-[#22FF00] border border-[#22FF00]'
-                    : 'bg-[#22FF00] text-[#0B0B0B] hover:bg-[#00FF2A] hover:scale-[1.01]'
+                    ? 'bg-[var(--bg-surface-elevated)] text-[var(--accent-text)] border-[var(--accent-fill)]'
+                    : 'bg-[var(--accent-fill)] text-[var(--bg-primary)] hover:opacity-90 border-[var(--accent-fill)] hover:scale-[1.01]'
                 }`}
               >
                 <AnimatePresence mode="wait">
@@ -393,7 +393,7 @@ export default function ContactSection() {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
-                      className="flex items-center gap-2 text-[#0B0B0B]"
+                      className="flex items-center gap-2"
                     >
                       <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" />
                       <span>Transmitting Message...</span>
@@ -406,7 +406,7 @@ export default function ContactSection() {
                       initial={{ opacity: 0, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.9 }}
-                      className="flex items-center gap-2 text-[#22FF00]"
+                      className="flex items-center gap-2 text-[var(--accent-text)]"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       <span>Message Transmitted! I&apos;ll be in touch within 24h</span>

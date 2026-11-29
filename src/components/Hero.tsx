@@ -70,7 +70,7 @@ export default function Hero() {
             onLoad={(e) => setPortraitMissing(e.currentTarget.naturalWidth < 16)}
             onError={() => setPortraitMissing(true)}
             className={`relative h-full w-auto max-w-none object-contain object-bottom grayscale contrast-125 opacity-100 ${
-              theme === 'light' ? 'mix-blend-multiply opacity-90' : 'mix-blend-lighten'
+              theme === 'light' ? 'mix-blend-multiply opacity-85' : 'mix-blend-lighten'
             } ${portraitMissing ? 'invisible aspect-[4/5]' : ''}`}
           />
 
@@ -82,25 +82,29 @@ export default function Hero() {
             </div>
           )}
 
-          {/* Mobile & Tablet bottom-up fade overlay (lg:hidden) */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 lg:hidden ${
-              theme === 'light'
-                ? 'bg-[linear-gradient(to_top,#F8F9FA_0%,#F8F9FA_38%,rgba(248,249,250,0.8)_58%,transparent_80%)]'
-                : 'bg-[linear-gradient(to_top,#0B0B0B_0%,#0B0B0B_38%,rgba(11,11,11,0.75)_58%,transparent_80%)]'
-            }`}
-          />
+          {/* Light Mode Soft Bottom-to-Top Portrait Fade (All Screen Sizes) */}
+          {theme === 'light' && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,#F8F9FA_0%,#F8F9FA_22%,rgba(248,249,250,0.84)_42%,rgba(248,249,250,0.2)_65%,transparent_85%)]"
+            />
+          )}
 
-          {/* Subtle bottom-only gradient fade at the very bottom hem */}
-          <div
-            aria-hidden
-            className={`absolute inset-x-0 bottom-0 h-28 pointer-events-none ${
-              theme === 'light'
-                ? 'bg-gradient-to-t from-[#F8F9FA] via-[#F8F9FA]/75 to-transparent'
-                : 'bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/70 to-transparent'
-            }`}
-          />
+          {/* Dark Mode Mobile & Tablet bottom-up fade overlay (lg:hidden) */}
+          {theme === 'dark' && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 lg:hidden bg-[linear-gradient(to_top,#0B0B0B_0%,#0B0B0B_38%,rgba(11,11,11,0.75)_58%,transparent_80%)]"
+            />
+          )}
+
+          {/* Dark Mode subtle bottom-only gradient fade at the very bottom hem */}
+          {theme === 'dark' && (
+            <div
+              aria-hidden
+              className="absolute inset-x-0 bottom-0 h-28 pointer-events-none bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/70 to-transparent"
+            />
+          )}
         </motion.div>
       </motion.div>
 
@@ -139,7 +143,11 @@ export default function Hero() {
             <div className="mt-4 sm:mt-6 md:mt-7">
               <MagneticButton
                 href="#work"
-                className="group inline-flex items-center rounded-full bg-[#22FF00] py-2 px-4 sm:py-2.5 sm:pl-2.5 sm:pr-6 text-xs sm:text-sm md:text-[15px] font-semibold tracking-[-0.01em] text-[#0B0B0B] [text-shadow:none] shadow-[0_0_25px_-6px_rgba(34,255,0,0.75)] transition-[background-color,box-shadow] hover:bg-[#00FF2A] hover:shadow-[0_0_40px_-6px_rgba(34,255,0,0.95)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0B0B] border border-[#18B800]"
+                className={`group inline-flex items-center rounded-full py-2 px-4 sm:py-2.5 sm:pl-2.5 sm:pr-6 text-xs sm:text-sm md:text-[15px] font-semibold tracking-[-0.01em] transition-[background-color,box-shadow,transform] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] border ${
+                  theme === 'light'
+                    ? 'bg-[#15803D] hover:bg-[#166534] text-[#FFFFFF] shadow-[0_4px_18px_rgba(21,128,61,0.35)] border-[#15803D]'
+                    : 'bg-[#22C55E] hover:bg-[#16A34A] text-[#0B0B0B] shadow-[0_0_25px_-6px_rgba(34,197,94,0.65)] hover:shadow-[0_0_35px_-6px_rgba(34,197,94,0.85)] border-[#16A34A]'
+                }`}
               >
                 <span className="flex h-7 w-7 sm:h-8 sm:w-8 md:h-9 md:w-9 items-center justify-center rounded-full bg-white text-[#0B0B0B] mr-2 sm:mr-3 shadow-sm">
                   <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -173,14 +181,15 @@ export default function Hero() {
                     <linearGradient id="adeoluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#0B0B0B" />
                       <stop offset="68%" stopColor="#0B0B0B" />
-                      <stop offset="72%" stopColor="#128A00" />
-                      <stop offset="100%" stopColor="#159E00" />
+                      <stop offset="72%" stopColor="#15803D" />
+                      <stop offset="100%" stopColor="#15803D" />
                     </linearGradient>
                   ) : (
                     <linearGradient id="adeoluGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                       <stop offset="0%" stopColor="#FFFFFF" />
-                      <stop offset="60%" stopColor="#B8FFB0" />
-                      <stop offset="100%" stopColor="#22FF00" />
+                      <stop offset="68%" stopColor="#FFFFFF" />
+                      <stop offset="72%" stopColor="#4ADE80" />
+                      <stop offset="100%" stopColor="#4ADE80" />
                     </linearGradient>
                   )}
                 </defs>
@@ -204,7 +213,7 @@ export default function Hero() {
                 <span className={theme === 'light' ? 'text-[#0B0B0B]' : 'text-[#FFFFFF]'}>
                   God.
                 </span>
-                <span className={theme === 'light' ? 'text-[#128A00] drop-shadow-[0_0_10px_rgba(18,138,0,0.35)]' : 'text-[#22FF00] drop-shadow-[0_0_12px_rgba(34,255,0,0.45)]'}>
+                <span className={theme === 'light' ? 'text-[#15803D]' : 'text-[#4ADE80] drop-shadow-[0_0_12px_rgba(74,222,128,0.35)]'}>
                   Graphics.
                 </span>
                 <span className={theme === 'light' ? 'text-[#0B0B0B]' : 'text-[#FFFFFF]'}>

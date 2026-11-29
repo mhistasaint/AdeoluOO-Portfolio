@@ -34,7 +34,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <MotionConfig reducedMotion="never">
-        <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans selection:bg-[#22FF00] selection:text-[#0B0B0B] transition-colors duration-300">
+        <div className="relative min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans selection:bg-[var(--accent-fill)] selection:text-[var(--bg-primary)] transition-colors duration-300">
           <GlobalSpotlight />
           <Header />
           <Hero />

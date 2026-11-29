@@ -106,7 +106,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
             type="button"
             onClick={handleClose}
             aria-label="Close project showcase modal"
-            className="w-8 h-8 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:bg-[#22FF00] hover:text-[#0B0B0B] hover:border-[#22FF00] transition-colors shrink-0 shadow-sm"
+            className="w-8 h-8 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:bg-[var(--accent-fill)] hover:text-[var(--bg-primary)] hover:border-[var(--accent-fill)] transition-colors shrink-0 shadow-sm"
           >
             <X className="w-4 h-4" />
           </button>
@@ -118,16 +118,16 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
             <button
               type="button"
               onClick={() => setViewMode('split')}
-              className="px-4 py-2 rounded-full bg-[var(--bg-surface)]/90 backdrop-blur-md border border-[var(--border-subtle)] hover:border-[#22FF00] text-[var(--text-primary)] hover:text-[#22FF00] text-xs font-mono font-medium flex items-center gap-1.5 shadow-xl transition-all duration-200"
+              className="px-4 py-2 rounded-full bg-[var(--bg-surface)]/90 backdrop-blur-md border border-[var(--border-subtle)] hover:border-[var(--accent-fill)] text-[var(--text-primary)] hover:text-[var(--accent-text)] text-xs font-mono font-medium flex items-center gap-1.5 shadow-xl transition-all duration-200"
             >
-              <ChevronLeft className="w-3.5 h-3.5 text-[#22FF00]" />
+              <ChevronLeft className="w-3.5 h-3.5 text-[var(--accent-text)]" />
               <span>Show Case Study</span>
             </button>
             <button
               type="button"
               onClick={handleClose}
               aria-label="Close project showcase modal"
-              className="w-10 h-10 rounded-full bg-[var(--bg-surface)]/90 backdrop-blur-md border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:bg-[#22FF00] hover:text-[#0B0B0B] hover:border-[#22FF00] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] shadow-xl"
+              className="w-10 h-10 rounded-full bg-[var(--bg-surface)]/90 backdrop-blur-md border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:bg-[var(--accent-fill)] hover:text-[var(--bg-primary)] hover:border-[var(--accent-fill)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] shadow-xl"
             >
               <X className="w-5 h-5" />
             </button>
@@ -138,14 +138,14 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
         {viewMode === 'split' && (
           <div
             aria-label="Panel view controls"
-            className="hidden lg:flex flex-col items-center gap-1.5 p-1 rounded-full bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] shadow-[0_4px_25px_rgba(0,0,0,0.3)] absolute left-[60%] top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 transition-all duration-200 hover:border-[#22FF00]/50"
+            className="hidden lg:flex flex-col items-center gap-1.5 p-1 rounded-full bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] shadow-[0_4px_25px_rgba(0,0,0,0.3)] absolute left-[60%] top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 transition-all duration-200 hover:border-[var(--accent-fill)]/50"
           >
             <button
               type="button"
               onClick={() => setViewMode('details-full')}
               title="Collapse Gallery / Expand Case Study"
               aria-label="Collapse Gallery and expand Case Study full width"
-              className="w-7 h-7 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[#22FF00] hover:bg-black/5 dark:hover:bg-[#222222] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00]"
+              className="w-7 h-7 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-text)] hover:bg-black/5 dark:hover:bg-[#222222] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-fill)]"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -155,7 +155,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
               onClick={() => setViewMode('gallery-full')}
               title="Collapse Case Study / Expand Gallery"
               aria-label="Collapse Case Study and expand Gallery full width"
-              className="w-7 h-7 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[#22FF00] hover:bg-black/5 dark:hover:bg-[#222222] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00]"
+              className="w-7 h-7 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--accent-text)] hover:bg-black/5 dark:hover:bg-[#222222] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-fill)]"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -201,7 +201,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
 
                   {/* Minimal Hover Label: plain text 'Click to zoom' inside a minimal pill */}
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center pointer-events-none">
-                    <span className="px-4 py-1.5 rounded-full bg-[#0B0B0B]/90 backdrop-blur-md text-[#22FF00] border border-[#22FF00]/40 text-xs font-mono font-medium shadow-[0_0_20px_rgba(34,255,0,0.3)] select-none">
+                    <span className="px-4 py-1.5 rounded-full bg-[#0B0B0B]/90 backdrop-blur-md text-[var(--accent-text)] border border-[var(--accent-fill)]/40 text-xs font-mono font-medium shadow-[0_0_20px_rgba(34,197,94,0.3)] select-none">
                       Click to zoom
                     </span>
                   </div>
@@ -245,9 +245,9 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
                     <button
                       type="button"
                       onClick={() => setViewMode('split')}
-                      className="hidden lg:flex px-3.5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#22FF00] text-[var(--text-primary)] hover:text-[#22FF00] text-xs font-mono font-medium items-center gap-1.5 transition-all duration-200 shadow-sm"
+                      className="hidden lg:flex px-3.5 py-2 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)] text-[var(--text-primary)] hover:text-[var(--accent-text)] text-xs font-mono font-medium items-center gap-1.5 transition-all duration-200 shadow-sm"
                     >
-                      <ChevronRight className="w-3.5 h-3.5 text-[#22FF00]" />
+                      <ChevronRight className="w-3.5 h-3.5 text-[var(--accent-text)]" />
                       <span>Show Gallery</span>
                     </button>
                   )}
@@ -255,7 +255,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
                     type="button"
                     onClick={handleClose}
                     aria-label="Close project showcase modal"
-                    className="w-10 h-10 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:bg-[#22FF00] hover:text-[#0B0B0B] hover:border-[#22FF00] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] shrink-0 shadow-sm"
+                    className="w-10 h-10 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:bg-[var(--accent-fill)] hover:text-[var(--bg-primary)] hover:border-[var(--accent-fill)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] shrink-0 shadow-sm"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -338,7 +338,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
                         key={idx}
                         className="flex items-start gap-2 p-2.5 rounded-lg bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#22FF00] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0 mt-0.5" />
                         <span className="text-xs text-[var(--text-primary)] font-medium leading-snug">
                           {item}
                         </span>
@@ -358,7 +358,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
               <a
                 href="#contact"
                 onClick={handleClose}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#22FF00] text-[#0B0B0B] font-bold text-xs tracking-tight uppercase hover:bg-[#00FF2A] transition-colors shadow-[0_0_25px_rgba(34,255,0,0.4)] border border-[#18B800]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[var(--accent-fill)] text-[var(--bg-primary)] font-bold text-xs tracking-tight uppercase hover:opacity-90 transition-opacity shadow-md"
               >
                 <span>Inquire for Similar Project</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -399,7 +399,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
                 type="button"
                 onClick={() => setActiveLightboxIndex(null)}
                 aria-label="Close zoom preview"
-                className="w-10 h-10 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:bg-[#22FF00] hover:text-[#0B0B0B] hover:border-[#22FF00] transition-colors shadow-xl"
+                className="w-10 h-10 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:bg-[var(--accent-fill)] hover:text-[var(--bg-primary)] hover:border-[var(--accent-fill)] transition-colors shadow-xl"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -426,7 +426,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
                   type="button"
                   onClick={handlePrevSlide}
                   aria-label="Previous slide"
-                  className="absolute left-2 sm:left-4 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[var(--bg-surface-elevated)]/90 border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:border-[#22FF00] hover:text-[var(--accent-text)] transition-colors backdrop-blur-md shadow-xl"
+                  className="absolute left-2 sm:left-4 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[var(--bg-surface-elevated)]/90 border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:border-[var(--accent-fill)] hover:text-[var(--accent-text)] transition-colors backdrop-blur-md shadow-xl"
                 >
                   <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
@@ -438,7 +438,7 @@ export default function CaseStudyDrawer({ project, onClose }: CaseStudyDrawerPro
                   type="button"
                   onClick={handleNextSlide}
                   aria-label="Next slide"
-                  className="absolute right-2 sm:right-4 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[var(--bg-surface-elevated)]/90 border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:border-[#22FF00] hover:text-[var(--accent-text)] transition-colors backdrop-blur-md shadow-xl"
+                  className="absolute right-2 sm:right-4 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[var(--bg-surface-elevated)]/90 border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center hover:border-[var(--accent-fill)] hover:text-[var(--accent-text)] transition-colors backdrop-blur-md shadow-xl"
                 >
                   <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>

@@ -54,7 +54,7 @@ export const projectsData: Project[] = [
       '/images/project-1-5.svg',
     ],
     metrics: '$240M+ TVL secured post-rebrand',
-    accentColor: '#22FF00',
+    accentColor: '#22C55E',
   },
   {
     id: 'monolith-monograph',
@@ -116,7 +116,7 @@ export const projectsData: Project[] = [
       '/images/project-3-5.svg',
     ],
     metrics: '4.8x faster user task execution',
-    accentColor: '#22FF00',
+    accentColor: '#22C55E',
   },
   {
     id: 'aether-editorial',
@@ -147,7 +147,7 @@ export const projectsData: Project[] = [
       '/images/project-4-5.svg',
     ],
     metrics: 'Featured in European Design Awards 2024',
-    accentColor: '#22FF00',
+    accentColor: '#22C55E',
   },
   {
     id: 'vortex-spatial',
@@ -178,7 +178,7 @@ export const projectsData: Project[] = [
       '/images/project-5-5.svg',
     ],
     metrics: '60 FPS sustained on mobile devices',
-    accentColor: '#22FF00',
+    accentColor: '#22C55E',
   },
   {
     id: 'nexus-cloud',
@@ -209,6 +209,6 @@ export const projectsData: Project[] = [
       '/images/project-6-5.svg',
     ],
     metrics: '150ms global atomic rollbacks',
-    accentColor: '#22FF00',
+    accentColor: '#22C55E',
   },
 ];

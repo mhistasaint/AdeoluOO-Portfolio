@@ -143,7 +143,7 @@ export default function TestimonialsSection() {
               className="w-full flex flex-col items-center"
             >
               {/* Top Avatar Badge */}
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#132A18] border border-[#22FF00]/30 flex items-center justify-center shadow-[0_0_24px_rgba(34,255,0,0.15)]">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center shadow-sm">
                 {current.avatarImage ? (
                   <img
                     src={current.avatarImage}
@@ -151,7 +151,7 @@ export default function TestimonialsSection() {
                     className="w-full h-full object-cover rounded-full"
                   />
                 ) : (
-                  <span className="font-bold text-base sm:text-lg text-[#22FF00] tracking-tight">
+                  <span className="font-bold text-base sm:text-lg text-[var(--accent-text)] tracking-tight">
                     {current.initials}
                   </span>
                 )}
@@ -173,7 +173,7 @@ export default function TestimonialsSection() {
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous testimonial"
-                  className="p-1.5 sm:p-2 text-[var(--text-secondary)] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] rounded-full shrink-0"
+                  className="p-1.5 sm:p-2 text-[var(--text-secondary)] hover:text-[var(--accent-text)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-fill)] rounded-full shrink-0"
                 >
                   <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
@@ -188,7 +188,7 @@ export default function TestimonialsSection() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next testimonial"
-                  className="p-1.5 sm:p-2 text-[var(--text-secondary)] hover:text-[#22FF00] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] rounded-full shrink-0"
+                  className="p-1.5 sm:p-2 text-[var(--text-secondary)] hover:text-[var(--accent-text)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-fill)] rounded-full shrink-0"
                 >
                   <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
@@ -212,9 +212,9 @@ export default function TestimonialsSection() {
                   aria-selected={isActive}
                   aria-label={`Go to slide ${idx + 1}`}
                   onClick={() => goToSlide(idx)}
-                  className={`transition-all duration-300 rounded-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] ${
+                  className={`transition-all duration-300 rounded-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-fill)] ${
                     isActive
-                      ? 'w-6 h-1.5 bg-[#22FF00] shadow-[0_0_12px_rgba(34,255,0,0.5)]'
+                      ? 'w-6 h-1.5 bg-[var(--accent-fill)] shadow-sm'
                       : 'w-1.5 h-1.5 bg-[var(--border-subtle)] hover:bg-[var(--text-secondary)]'
                   }`}
                 />

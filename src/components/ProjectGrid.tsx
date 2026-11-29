@@ -140,7 +140,7 @@ export default function ProjectGrid() {
           scale: isHoveringCard ? 1 : 0.6,
         }}
         transition={{ duration: 0.2 }}
-        className="fixed pointer-events-none z-40 hidden md:flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#22FF00] text-[#0B0B0B] font-bold text-xs tracking-[-0.02em] shadow-[0_0_30px_rgba(34,255,0,0.6)] select-none"
+        className="fixed pointer-events-none z-40 hidden md:flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent-fill)] text-[var(--bg-primary)] font-bold text-xs tracking-[-0.02em] shadow-lg select-none"
       >
         <span>View Case Study</span>
         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -150,7 +150,7 @@ export default function ProjectGrid() {
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-6 sm:gap-8">
         <div className="space-y-2 sm:space-y-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#22FF00] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[var(--accent-fill)] animate-pulse" />
             <span className="text-xs font-mono uppercase tracking-wider text-[var(--accent-text)]">
               Interactive Portfolio Deck
             </span>
@@ -178,8 +178,8 @@ export default function ProjectGrid() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => handleCategorySelect(category)}
-                className={`relative px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.02em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22FF00] ${
-                  isSelected ? 'text-[#0B0B0B]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                className={`relative px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.02em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] ${
+                  isSelected ? 'text-[var(--bg-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {/* Active Pill Indicator with layoutId */}
@@ -187,7 +187,7 @@ export default function ProjectGrid() {
                   <motion.div
                     layoutId="activeFilterPill"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-[#22FF00] shadow-[0_0_20px_rgba(34,255,0,0.4)]"
+                    className="absolute inset-0 rounded-full bg-[var(--accent-fill)] shadow-md"
                   />
                 )}
                 <span className="relative z-10">{category}</span>
@@ -316,7 +316,7 @@ export default function ProjectGrid() {
                   }}
                   onMouseEnter={() => setIsHoveringCard(true)}
                   onMouseLeave={() => setIsHoveringCard(false)}
-                  className="group relative rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] border-l-2 border-l-[#333333] hover:border-[#22FF00] hover:border-l-[#22FF00] transition-colors duration-300 overflow-hidden cursor-pointer shadow-xl flex flex-col before:absolute before:inset-y-0 before:left-0 before:w-6 before:bg-gradient-to-r before:from-black/65 before:via-black/20 before:to-transparent before:pointer-events-none before:z-20"
+                  className="group relative rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] border-l-2 border-l-[#333333] hover:border-[var(--accent-fill)] hover:border-l-[var(--accent-fill)] transition-colors duration-300 overflow-hidden cursor-pointer shadow-xl flex flex-col before:absolute before:inset-y-0 before:left-0 before:w-6 before:bg-gradient-to-r before:from-black/65 before:via-black/20 before:to-transparent before:pointer-events-none before:z-20"
                 >
                   {/* Dynamic Darkening Shadow Overlay During Page Turn */}
                   <motion.div
@@ -375,7 +375,7 @@ export default function ProjectGrid() {
                       <span className="hidden sm:inline tracking-tight">
                         Click to inspect project
                       </span>
-                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center group-hover:bg-[#22FF00] group-hover:text-[#0B0B0B] group-hover:border-[#22FF00] transition-all duration-300 shadow-sm">
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] flex items-center justify-center group-hover:bg-[var(--accent-fill)] group-hover:text-[var(--bg-primary)] group-hover:border-[var(--accent-fill)] transition-all duration-300 shadow-sm">
                         <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
                     </div>
@@ -410,9 +410,9 @@ export default function ProjectGrid() {
                     }}
                     aria-label={`Go to page ${idx + 1}: ${proj.title}`}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#22FF00] ${
+                    className={`transition-all duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-fill)] ${
                       isActive
-                        ? 'w-6 h-1.5 rounded-full bg-[#22FF00] shadow-[0_0_10px_rgba(34,255,0,0.6)]'
+                        ? 'w-6 h-1.5 rounded-full bg-[var(--accent-fill)] shadow-sm'
                         : 'w-1.5 h-1.5 rounded-full bg-[var(--border-subtle)] hover:bg-[var(--text-secondary)]'
                     }`}
                   />
