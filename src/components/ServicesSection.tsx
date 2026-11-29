@@ -70,10 +70,10 @@ export default function ServicesSection() {
       {/* Main Container: 90°-Rotated Left Label + Cards */}
       <div className="flex flex-col lg:flex-row items-stretch gap-3 sm:gap-5 lg:gap-6 xl:gap-8">
         {/* Desktop 90° Rotated SERVICES Display Heading (Exact 460px Span & Faded Watermark) */}
-        <div className="hidden lg:flex items-center justify-center shrink-0 w-16 xl:w-20 h-[460px] select-none overflow-hidden">
+        <div className="hidden lg:flex items-center justify-center shrink-0 w-20 xl:w-24 h-[460px] select-none">
           <svg
-            viewBox="0 0 100 460"
-            className="h-[460px] w-auto overflow-visible pointer-events-none"
+            viewBox="0 0 90 460"
+            className="h-[460px] w-auto shrink-0 select-none overflow-visible pointer-events-none"
             aria-label="SERVICES"
           >
             <defs>
@@ -92,18 +92,20 @@ export default function ServicesSection() {
               </linearGradient>
             </defs>
 
-            {/* Rotated -90deg stretched text spanning exactly y=0 to y=460 */}
+            {/* Rotated -90deg about exact center (45, 230) so all 8 letters fit without clipping */}
             <text
-              x="-230"
-              y="74"
-              transform="rotate(-90)"
-              textLength="460"
+              x="45"
+              y="230"
+              textAnchor="middle"
+              dominantBaseline="central"
+              transform="rotate(-90 45 230)"
+              textLength="450"
               lengthAdjust="spacingAndGlyphs"
               fontFamily="'Bebas Neue', 'Plus Jakarta Sans', sans-serif"
-              fontSize="96"
+              fontSize="78"
               fontWeight="900"
               letterSpacing="2"
-              className="fill-[url(#services-fade-dark)] dark:fill-[url(#services-fade-dark)] light:fill-[url(#services-fade-light)] [html.light_&]:fill-[url(#services-fade-light)]"
+              className="fill-[url(#services-fade-dark)] [html.light_&]:fill-[url(#services-fade-light)]"
             >
               SERVICES
             </text>
