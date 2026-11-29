@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="browser-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181818"/>
+      <stop offset="100%" stop-color="#0E0E0E"/>
+    </linearGradient>
+    <linearGradient id="web-neon-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22FF00" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#00FF2A" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="web-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="100%" height="100%" fill="#0A0A0A"/>
+  
+  <!-- Subtle Glow Behind Browser Frame -->
+  <circle cx="400" cy="250" r="210" fill="#22FF00" opacity="0.05" filter="url(#web-glow)"/>
+
+  <!-- Desktop Browser Mockup Container -->
+  <g transform="translate(100, 60)">
+    <!-- Browser Window Outer Shell -->
+    <rect x="0" y="0" width="600" height="380" rx="12" fill="url(#browser-bg)" stroke="#282828" stroke-width="1.5"/>
+    
+    <!-- Window Header Chrome -->
+    <rect x="0" y="0" width="600" height="42" rx="12" fill="#141414"/>
+    <line x1="0" y1="42" x2="600" y2="42" stroke="#222222" stroke-width="1"/>
+    
+    <!-- Window Dots -->
+    <circle cx="24" cy="21" r="5" fill="#333333"/>
+    <circle cx="42" cy="21" r="5" fill="#333333"/>
+    <circle cx="60" cy="21" r="5" fill="#333333"/>
+    
+    <!-- URL Address Bar -->
+    <rect x="180" y="10" width="240" height="22" rx="6" fill="#1C1C1C" stroke="#2B2B2B" stroke-width="0.8"/>
+    <circle cx="196" cy="21" r="3" fill="#22FF00"/>
+    <text x="210" y="25" font-family="monospace" font-size="9" fill="#777777">https://brand-authority.design</text>
+
+    <!-- Browser Body Content -->
+    <!-- Nav Mock -->
+    <rect x="36" y="62" width="64" height="12" rx="3" fill="#FFFFFF" opacity="0.85"/>
+    <rect x="420" y="64" width="40" height="8" rx="2" fill="#555555"/>
+    <rect x="472" y="64" width="40" height="8" rx="2" fill="#555555"/>
+    <rect x="524" y="60" width="40" height="16" rx="8" fill="#22FF00" opacity="0.15" stroke="#22FF00" stroke-width="0.8"/>
+    
+    <!-- Hero Row -->
+    <!-- Left Hero Typography & CTA -->
+    <rect x="36" y="115" width="240" height="24" rx="4" fill="#FFFFFF"/>
+    <rect x="36" y="147" width="180" height="18" rx="4" fill="#888888"/>
+    <rect x="36" y="177" width="220" height="8" rx="2" fill="#444444"/>
+    <rect x="36" y="191" width="190" height="8" rx="2" fill="#444444"/>
+    
+    <rect x="36" y="218" width="105" height="28" rx="14" fill="#22FF00"/>
+    <circle cx="123" cy="232" r="3.5" fill="#0B0B0B"/>
+    <rect x="150" y="218" width="90" height="28" rx="14" fill="#181818" stroke="#333333" stroke-width="1"/>
+
+    <!-- Right Hero Graphic / Interactive Card -->
+    <rect x="310" y="105" width="254" height="155" rx="8" fill="#141414" stroke="#2E2E2E" stroke-width="1"/>
+    <!-- Glow line inside card -->
+    <line x1="330" y1="130" x2="540" y2="130" stroke="url(#web-neon-glow)" stroke-width="2"/>
+    <rect x="330" y="145" width="120" height="10" rx="2" fill="#666666"/>
+    <rect x="330" y="165" width="80" height="6" rx="2" fill="#444444"/>
+    
+    <circle cx="490" cy="180" r="30" fill="none" stroke="#22FF00" stroke-width="2" opacity="0.7"/>
+    <polygon points="490,165 505,190 475,190" fill="#22FF00" opacity="0.3"/>
+
+    <!-- Bottom Feature Cards (3 columns) -->
+    <rect x="36" y="280" width="160" height="75" rx="6" fill="#121212" stroke="#222222"/>
+    <circle cx="56" cy="300" r="6" fill="#22FF00" opacity="0.4"/>
+    <rect x="70" y="296" width="70" height="8" rx="2" fill="#AAAAAA"/>
+    <rect x="56" y="320" width="110" height="5" rx="2" fill="#444444"/>
+    <rect x="56" y="332" width="85" height="5" rx="2" fill="#333333"/>
+
+    <rect x="220" y="280" width="160" height="75" rx="6" fill="#121212" stroke="#222222"/>
+    <circle cx="240" cy="300" r="6" fill="#22FF00"/>
+    <rect x="254" y="296" width="70" height="8" rx="2" fill="#AAAAAA"/>
+    <rect x="240" y="320" width="110" height="5" rx="2" fill="#444444"/>
+    <rect x="240" y="332" width="85" height="5" rx="2" fill="#333333"/>
+
+    <rect x="404" y="280" width="160" height="75" rx="6" fill="#121212" stroke="#222222"/>
+    <circle cx="424" cy="300" r="6" fill="#22FF00" opacity="0.4"/>
+    <rect x="438" y="296" width="70" height="8" rx="2" fill="#AAAAAA"/>
+    <rect x="424" y="320" width="110" height="5" rx="2" fill="#444444"/>
+    <rect x="424" y="332" width="85" height="5" rx="2" fill="#333333"/>
+  </g>
+</svg>

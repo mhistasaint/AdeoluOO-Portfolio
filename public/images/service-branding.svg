@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181818"/>
+      <stop offset="100%" stop-color="#0E0E0E"/>
+    </linearGradient>
+    <linearGradient id="neon-glow-brand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22FF00" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#00FF2A" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="b-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="100%" height="100%" fill="#0C0C0C"/>
+  <circle cx="400" cy="250" r="190" fill="#22FF00" opacity="0.05" filter="url(#b-glow)"/>
+
+  <!-- Left: Brand Identity Architecture Manual / Binder Spread -->
+  <g transform="translate(100, 70)">
+    <!-- Book/Guide Cover Card -->
+    <rect x="0" y="0" width="270" height="340" rx="8" fill="url(#brand-grad)" stroke="#2B2B2B" stroke-width="1.5"/>
+    
+    <!-- Spine binding line on left -->
+    <line x1="16" y1="0" x2="16" y2="340" stroke="#222222" stroke-width="2"/>
+    <line x1="18" y1="0" x2="18" y2="340" stroke="#333333" stroke-width="0.8"/>
+
+    <!-- Brand Header -->
+    <text x="36" y="48" font-family="monospace" font-size="9" fill="#22FF00" letter-spacing="1.5">BRAND ARCHITECTURE V.3</text>
+    <rect x="36" y="62" width="160" height="14" rx="3" fill="#FFFFFF"/>
+    <rect x="36" y="84" width="110" height="8" rx="2" fill="#666666"/>
+
+    <!-- Visual Identity Seal / Logo Specimen in Book -->
+    <rect x="36" y="110" width="198" height="110" rx="6" fill="#121212" stroke="#242424"/>
+    <circle cx="135" cy="165" r="32" fill="#1C1C1C" stroke="#22FF00" stroke-width="2"/>
+    <path d="M125 155 L135 175 L145 155" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="135" cy="150" r="3" fill="#22FF00"/>
+    
+    <!-- Design System Typography Scales -->
+    <text x="36" y="246" font-family="sans-serif" font-weight="bold" font-size="12" fill="#FFFFFF">Aa Bb Gg 123</text>
+    <text x="36" y="262" font-family="sans-serif" font-size="9" fill="#777777">Display: Plus Jakarta Sans / Mono: JetBrains</text>
+
+    <!-- Color Palette Chips -->
+    <g transform="translate(36, 280)">
+      <rect x="0" y="0" width="34" height="22" rx="4" fill="#0B0B0B" stroke="#2C2C2C"/>
+      <rect x="42" y="0" width="34" height="22" rx="4" fill="#181818" stroke="#2C2C2C"/>
+      <rect x="84" y="0" width="34" height="22" rx="4" fill="#22FF00"/>
+      <rect x="126" y="0" width="34" height="22" rx="4" fill="#FFFFFF"/>
+      <rect x="168" y="0" width="30" height="22" rx="4" fill="#707070"/>
+    </g>
+    <text x="36" y="322" font-family="monospace" font-size="8" fill="#555555">01 PRIMARY / 02 NEON / 03 NEUTRAL</text>
+  </g>
+
+  <!-- Right: Identity Guidelines & Collateral Swatches -->
+  <g transform="translate(410, 85)">
+    <!-- Business Card Mockup -->
+    <g transform="rotate(-6, 80, 70)">
+      <rect x="0" y="0" width="220" height="130" rx="6" fill="#141414" stroke="#333333" stroke-width="1.2"/>
+      <circle cx="36" cy="40" r="14" fill="#0B0B0B" stroke="#22FF00" stroke-width="2"/>
+      <line x1="36" y1="34" x2="36" y2="46" stroke="#22FF00" stroke-width="2"/>
+      <rect x="62" y="34" width="75" height="7" rx="2" fill="#FFFFFF"/>
+      <rect x="62" y="45" width="45" height="5" rx="1.5" fill="#666666"/>
+      <rect x="24" y="95" width="110" height="4" rx="1" fill="#444444"/>
+      <rect x="24" y="104" width="85" height="4" rx="1" fill="#333333"/>
+      <rect x="180" y="85" width="24" height="24" rx="4" fill="#22FF00" opacity="0.15" stroke="#22FF00" stroke-width="0.8"/>
+      <text x="186" y="100" font-family="monospace" font-size="9" fill="#22FF00" font-weight="bold">ID</text>
+    </g>
+
+    <!-- Second Card / Color Guide -->
+    <g transform="translate(30, 160)">
+      <rect x="0" y="0" width="240" height="145" rx="8" fill="#161616" stroke="#2C2C2C" stroke-width="1.2"/>
+      <rect x="18" y="18" width="85" height="18" rx="4" fill="#22FF00" opacity="0.2"/>
+      <text x="26" y="31" font-family="monospace" font-size="9" fill="#22FF00" font-weight="bold">GUIDELINES</text>
+      
+      <rect x="18" y="50" width="204" height="6" rx="2" fill="#444444"/>
+      <rect x="18" y="62" width="180" height="6" rx="2" fill="#333333"/>
+      <rect x="18" y="74" width="150" height="6" rx="2" fill="#333333"/>
+      
+      <line x1="18" y1="96" x2="222" y2="96" stroke="#242424" stroke-width="1"/>
+      
+      <text x="18" y="118" font-family="sans-serif" font-weight="bold" font-size="11" fill="#FFFFFF">Global Strategy</text>
+      <text x="18" y="132" font-family="monospace" font-size="8" fill="#777777">POSITIONING &amp; VOICE COHESION</text>
+      <circle cx="210" cy="122" r="5" fill="#22FF00"/>
+    </g>
+  </g>
+</svg>

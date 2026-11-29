@@ -1,207 +1,342 @@
-import { motion, type Variants } from 'framer-motion';
-import {
-  Compass,
-  Palette,
-  Sparkles,
-  CheckCircle2,
-  BookOpen,
-  Target,
-} from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 
-interface Service {
+interface ServiceItem {
   id: string;
+  index: string;
   title: string;
-  subtitle: string;
   description: string;
-  icon: typeof Palette;
-  features: string[];
-  metrics: string;
-  accent: string;
+  deliverables: string[];
+  illustration: string;
 }
 
-const services: Service[] = [
+const services: ServiceItem[] = [
   {
-    id: 'brand-identity',
-    title: 'Brand Identity Systems',
-    subtitle: 'Mathematical precision meets emotive soul.',
+    id: 'graphic-design',
+    index: '01',
+    title: 'Graphic Design',
     description:
-      'Complete end-to-end visual ecosystems designed for modern industry leaders. We architect memorable marks, comprehensive token systems, bespoke typography rules, and physical-to-digital design guidelines.',
-    icon: Palette,
-    features: [
-      'Comprehensive Brand Guidelines & Manuals',
-      'Custom Geometric Logomarks & Monograms',
-      'Tokenized Design Systems & Color Matrices',
-      'Physical Stationery & Foil Stamp Specifications',
-      'Digital Collateral & Social Expression Systems',
-    ],
-    metrics: 'Engineered for sovereign brand equity',
-    accent: '#22FF00',
+      'Custom editorial layouts, campaign visuals, print collateral, and high-converting marketing assets crafted with mathematical precision.',
+    deliverables: ['Print & Editorial', 'Campaign Visuals', 'Social Systems'],
+    illustration: '/images/service-graphic.svg',
   },
   {
-    id: 'editorial-layout',
-    title: 'Editorial & Print Layout',
-    subtitle: 'Tactile materiality and rigorous typographic cadence.',
+    id: 'logo-design',
+    index: '02',
+    title: 'Logo Design',
     description:
-      'High-impact publication design, art monographs, editorial spreads, and spatial exhibition collateral. Built with bespoke multi-column grids, tactile stock selections, and meticulous offset print production standards.',
-    icon: BookOpen,
-    features: [
-      'Architectural Monograph & Book Design',
-      'Custom Swiss Grid Layout Architecture',
-      'Pre-Press Production & Color Proofing',
-      'Specialty Finishes (Spot UV, Emboss, Foil)',
-      'Editorial Direction & Typography Curating',
-    ],
-    metrics: 'Museum & collector grade production',
-    accent: '#00FF2A',
+      'Distinct, timeless brand marks, monograms, and geometric identity systems built for instant recognition across digital and physical mediums.',
+    deliverables: ['Brand Marks', 'Monograms', 'Vector Grids'],
+    illustration: '/images/service-logo.svg',
   },
   {
-    id: 'visual-strategy',
-    title: 'Visual Strategy & Art Direction',
-    subtitle: 'Commercial positioning translated into unstoppable visual presence.',
+    id: 'website-design',
+    index: '03',
+    title: 'Website Design',
     description:
-      'Bridging high-level commercial objectives with razor-sharp aesthetic execution. We define conceptual frameworks, campaign art direction, digital product narratives, and launch experiences that command attention.',
-    icon: Target,
-    features: [
-      'Market Positioning & Visual Audit Matrix',
-      'Creative Direction for Launch Campaigns',
-      'Digital Product Narrative & Spatial Storytelling',
-      'Interactive Micro-Interaction Specifications',
-      'Cross-Platform Visual Consistency Audits',
-    ],
-    metrics: 'Zero fluff. Pure visual authority.',
-    accent: '#22FF00',
+      'Intentional, conversion-focused web interfaces and interactive digital experiences engineered to elevate brand authority.',
+    deliverables: ['UI/UX Systems', 'Responsive Web', 'Interactive Prototypes'],
+    illustration: '/images/service-web.svg',
+  },
+  {
+    id: 'branding',
+    index: '04',
+    title: 'Branding',
+    description:
+      'End-to-end visual identity architecture, typography systems, color strategy, and brand guidelines that position ambitious businesses globally.',
+    deliverables: ['Visual Identity', 'Brand Strategy', 'Style Guidelines'],
+    illustration: '/images/service-branding.svg',
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      type: 'spring' as const,
-      damping: 24,
-      stiffness: 120,
-    },
-  },
-};
-
 export default function ServicesSection() {
+  // On desktop, null means all cards sit in balanced resting state (or card 0 default).
+  // Hovering any card activates that card.
+  const [activeHoverId, setActiveHoverId] = useState<string | null>('graphic-design');
+
+  // Mobile / tablet tap-to-expand state (defaults to first card expanded)
+  const [mobileExpandedId, setMobileExpandedId] = useState<string>('graphic-design');
+
   return (
     <section
       id="services"
-      className="relative py-28 px-6 max-w-7xl mx-auto border-t border-[#262626]"
+      className="relative py-14 sm:py-20 px-4 sm:px-6 md:px-12 max-w-[1440px] mx-auto border-t border-[var(--border-subtle)]"
     >
-      {/* Anchor helper for #process navigation */}
-      <div id="process" className="absolute -top-28 left-0 pointer-events-none" />
-
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.6 }}
-        className="space-y-4 mb-16"
-      >
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#161616] border border-[#262626] text-xs font-medium text-[#22FF00]">
-          <Compass className="w-3.5 h-3.5" />
-          <span>Capabilities & Domain Expertise</span>
+      {/* Mobile / Tablet Header (< 1024px) */}
+      <div className="lg:hidden mb-8 sm:mb-10 space-y-2">
+        <div className="flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-[var(--accent-fill)] animate-pulse" />
+          <span className="text-xs font-mono uppercase tracking-wider text-[var(--accent-text)]">
+            Capabilities &amp; Specializations
+          </span>
         </div>
-        <h2 className="text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-white">
-          Services & Core Capabilities
-        </h2>
-        <p className="text-sm text-[#8E8E8E] max-w-2xl leading-relaxed">
-          Targeted design disciplines focused on transforming ambitious brands into category-defining leaders. No generic templates—every solution is architected from first principles.
+        <div className="flex items-center gap-3">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-[-0.04em] text-[var(--text-primary)] uppercase">
+            Services
+          </h2>
+          <div className="h-0.5 flex-1 bg-gradient-to-r from-[var(--accent-fill)] via-[var(--border-subtle)] to-transparent" />
+        </div>
+        <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+          Strategic visual design, brand systems, and web experiences crafted for ambitious brands.
         </p>
-      </motion.div>
+      </div>
 
-      {/* 3-Column Bento Grid with Border-Glow Hover States */}
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-      >
-        {services.map((service, index) => {
-          const Icon = service.icon;
-          return (
-            <motion.div
-              key={service.id}
-              variants={cardVariants}
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.3 }}
-              className="group relative rounded-3xl bg-[#161616] border border-[#262626] p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:border-[#22FF00]/60 hover:shadow-[0_0_35px_rgba(34,255,0,0.18)]"
-            >
-              {/* Subtle ambient background glow on hover */}
+      {/* Main Container: 90°-Rotated Left Label + Cards */}
+      <div className="flex flex-col lg:flex-row items-stretch gap-4 sm:gap-6 lg:gap-5">
+        {/* Desktop 90° Rotated SERVICES Title Bar (lg:flex) */}
+        <div className="hidden lg:flex flex-col items-center justify-between py-6 px-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm shrink-0 w-16 xl:w-18 h-[460px] select-none">
+          {/* Top Indicator */}
+          <div className="flex flex-col items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[var(--accent-fill)] animate-pulse" />
+            <div className="w-[1.5px] h-8 bg-gradient-to-b from-[var(--accent-fill)] to-transparent" />
+          </div>
+
+          {/* 90°-Rotated Bold Uppercase Label */}
+          <div
+            style={{
+              writingMode: 'vertical-rl',
+              transform: 'rotate(180deg)',
+            }}
+            className="flex items-center justify-center tracking-[0.22em] text-sm xl:text-base font-extrabold uppercase text-[var(--text-primary)]"
+          >
+            SERVICES
+          </div>
+
+          {/* Bottom Count Indicator */}
+          <span className="font-mono text-[10px] text-[var(--text-secondary)] tracking-wider">
+            01–04
+          </span>
+        </div>
+
+        {/* Desktop Accordion Row (lg:flex) */}
+        <div
+          onMouseLeave={() => setActiveHoverId('graphic-design')}
+          className="hidden lg:flex flex-1 items-stretch gap-4 h-[460px]"
+        >
+          {services.map((service) => {
+            const isExpanded = activeHoverId === service.id;
+
+            return (
+              <motion.div
+                key={service.id}
+                onMouseEnter={() => setActiveHoverId(service.id)}
+                layout
+                animate={{
+                  flex: isExpanded ? 2.6 : 0.85,
+                }}
+                transition={{
+                  duration: 0.55,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={`relative rounded-2xl overflow-hidden border transition-colors duration-300 cursor-pointer flex flex-col ${
+                  isExpanded
+                    ? 'bg-[var(--bg-surface)] border-[var(--border-hover)] shadow-xl'
+                    : 'bg-[var(--bg-surface-elevated)] border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/40'
+                }`}
+              >
+                {/* Background Artwork Layer for both states */}
+                <div className="absolute inset-0 pointer-events-none opacity-20 dark:opacity-30 overflow-hidden">
+                  <img
+                    src={service.illustration}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-full h-full object-cover filter blur-[2px] scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-surface)] via-transparent to-[var(--bg-surface)] opacity-80" />
+                </div>
+
+                {/* Collapsed Vertical State (Visible when not expanded) */}
+                <AnimatePresence>
+                  {!isExpanded && (
+                    <motion.div
+                      key="collapsed"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="relative z-10 w-full h-full flex flex-col justify-between p-5 select-none"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs font-bold text-[var(--accent-text)]">
+                          {service.index}
+                        </span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-secondary)]/40" />
+                      </div>
+
+                      {/* Rotated Service Title */}
+                      <div
+                        style={{
+                          writingMode: 'vertical-rl',
+                          transform: 'rotate(180deg)',
+                        }}
+                        className="text-lg xl:text-xl font-bold tracking-[-0.02em] text-[var(--text-primary)] my-auto self-start pl-1"
+                      >
+                        {service.title}
+                      </div>
+
+                      <div className="flex items-center justify-center w-7 h-7 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)]">
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Expanded Detailed Layout (Visible when expanded) */}
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.div
+                      key="expanded"
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.98 }}
+                      transition={{ duration: 0.35, delay: 0.1 }}
+                      className="relative z-10 w-full h-full p-6 flex flex-col justify-between"
+                    >
+                      {/* Top Metadata Row */}
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[var(--accent-fill)]/15 text-[var(--accent-text)] border border-[var(--accent-fill)]/30">
+                            {service.index} / 04
+                          </span>
+                          <span className="text-xs font-mono text-[var(--text-secondary)] uppercase tracking-wider">
+                            Specialization
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-[var(--accent-fill)] animate-pulse" />
+                          <span className="text-[11px] font-mono text-[var(--accent-text)] font-semibold">
+                            ACTIVE
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Framed Visual Preview Window */}
+                      <div className="relative my-3 w-full h-44 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-primary)] shadow-inner group">
+                        <img
+                          src={service.illustration}
+                          alt={service.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)]/80 via-transparent to-transparent pointer-events-none" />
+                        <div className="absolute top-2.5 right-2.5 px-2 py-1 rounded-md bg-[var(--bg-primary)]/90 backdrop-blur-md border border-[var(--border-subtle)] flex items-center gap-1 text-[10px] font-mono text-[var(--text-secondary)]">
+                          <span>PREVIEW</span>
+                          <ArrowUpRight className="w-3 h-3 text-[var(--accent-text)]" />
+                        </div>
+                      </div>
+
+                      {/* Content Row: Title, Description & Tags */}
+                      <div className="space-y-3">
+                        <div>
+                          <h3 className="text-xl xl:text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)]">
+                            {service.title}
+                          </h3>
+                          <p className="mt-1 text-xs xl:text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">
+                            {service.description}
+                          </p>
+                        </div>
+
+                        {/* Deliverable Tag Pills */}
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {service.deliverables.map((pill) => (
+                            <span
+                              key={pill}
+                              className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-fill)]/50 transition-colors"
+                            >
+                              {pill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* Mobile & Tablet Interactive Cards (< 1024px) */}
+        <div className="lg:hidden flex flex-col gap-3.5 w-full">
+          {services.map((service) => {
+            const isExpanded = mobileExpandedId === service.id;
+
+            return (
               <div
-                aria-hidden
-                className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-[#22FF00]/5 blur-3xl group-hover:bg-[#22FF00]/15 transition-all duration-500 pointer-events-none"
-              />
+                key={service.id}
+                onClick={() => setMobileExpandedId(isExpanded ? '' : service.id)}
+                className={`rounded-2xl border transition-all duration-300 overflow-hidden cursor-pointer ${
+                  isExpanded
+                    ? 'bg-[var(--bg-surface)] border-[var(--border-hover)] shadow-lg'
+                    : 'bg-[var(--bg-surface-elevated)] border-[var(--border-subtle)]'
+                }`}
+              >
+                {/* Header Row (Always visible) */}
+                <div className="p-4 sm:p-5 flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[var(--accent-fill)]/15 text-[var(--accent-text)] border border-[var(--accent-fill)]/30">
+                      {service.index}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-bold tracking-[-0.02em] text-[var(--text-primary)]">
+                      {service.title}
+                    </h3>
+                  </div>
 
-              <div className="space-y-6 relative z-10">
-                {/* Header: Number & Icon */}
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[#8E8E8E]">
-                    0{index + 1} / DISCIPLINE
-                  </span>
-                  <div className="w-12 h-12 rounded-2xl bg-[#111111] border border-[#262626] flex items-center justify-center text-[#22FF00] group-hover:bg-[#22FF00] group-hover:text-[#0B0B0B] group-hover:border-[#22FF00] transition-all duration-300 shadow-md">
-                    <Icon className="w-5 h-5" />
+                  <div className="flex items-center gap-2">
+                    {isExpanded && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-fill)] animate-pulse" />
+                    )}
+                    <span
+                      className={`text-xs font-mono transition-transform duration-300 text-[var(--text-secondary)] ${
+                        isExpanded ? 'rotate-90 text-[var(--accent-text)]' : ''
+                      }`}
+                    >
+                      →
+                    </span>
                   </div>
                 </div>
 
-                {/* Title & Subtitle */}
-                <div className="space-y-2">
-                  <h3 className="text-2xl font-bold tracking-[-0.04em] text-white group-hover:text-[#22FF00] transition-colors duration-300">
-                    {service.title}
-                  </h3>
-                  <p className="text-xs font-semibold text-[#22FF00] tracking-tight">
-                    {service.subtitle}
-                  </p>
-                </div>
+                {/* Collapsible Content */}
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="px-4 pb-5 sm:px-5 sm:pb-6 space-y-3.5 border-t border-[var(--border-subtle)] pt-3.5"
+                    >
+                      {/* Visual Preview */}
+                      <div className="w-full h-40 sm:h-48 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+                        <img
+                          src={service.illustration}
+                          alt={service.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
 
-                {/* Description */}
-                <p className="text-sm text-[#8E8E8E] leading-relaxed">
-                  {service.description}
-                </p>
+                      <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                        {service.description}
+                      </p>
 
-                {/* Feature List */}
-                <div className="pt-4 border-t border-[#262626] space-y-2.5">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#A3A3A3]">
-                    Key Deliverables:
-                  </div>
-                  {service.features.map((feature, fIdx) => (
-                    <div key={fIdx} className="flex items-start gap-2.5 text-xs text-[#F5F5F5]">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#22FF00] shrink-0 mt-0.5" />
-                      <span>{feature}</span>
-                    </div>
-                  ))}
-                </div>
+                      <div className="flex flex-wrap gap-1.5 pt-1">
+                        {service.deliverables.map((pill) => (
+                          <span
+                            key={pill}
+                            className="text-[10px] sm:text-[11px] font-medium px-2.5 py-1 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)]"
+                          >
+                            {pill}
+                          </span>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-
-              {/* Card Footer Metric */}
-              <div className="mt-8 pt-4 border-t border-[#262626] flex items-center justify-between text-xs font-mono text-[#8E8E8E] relative z-10">
-                <span className="text-[#22FF00] flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{service.metrics}</span>
-                </span>
-                <span className="text-[10px] text-[#A3A3A3]">Bespoke Scope</span>
-              </div>
-            </motion.div>
-          );
-        })}
-      </motion.div>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }

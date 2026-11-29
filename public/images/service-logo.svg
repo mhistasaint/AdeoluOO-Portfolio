@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <pattern id="grid-l" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#222222"/>
+    </pattern>
+    <linearGradient id="neon-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22FF00"/>
+      <stop offset="100%" stop-color="#00FF2A"/>
+    </linearGradient>
+    <filter id="glow-l" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="100%" height="100%" fill="#0E0E0E"/>
+  <rect width="100%" height="100%" fill="url(#grid-l)"/>
+  
+  <!-- Subtle ambient glow -->
+  <circle cx="400" cy="250" r="190" fill="#22FF00" opacity="0.07" filter="url(#glow-l)"/>
+
+  <!-- Geometric Construction Grid Lines -->
+  <g stroke="#1F1F1F" stroke-width="1">
+    <circle cx="400" cy="230" r="160" fill="none" stroke-dasharray="4 4"/>
+    <circle cx="400" cy="230" r="115" fill="none" stroke="#252525"/>
+    <circle cx="400" cy="230" r="60" fill="none" stroke-dasharray="2 4"/>
+    <line x1="160" y1="230" x2="640" y2="230" stroke-dasharray="4 4"/>
+    <line x1="400" y1="50" x2="400" y2="410" stroke-dasharray="4 4"/>
+    <line x1="220" y1="50" x2="580" y2="410" stroke="#1D1D1D" stroke-dasharray="2 4"/>
+    <line x1="580" y1="50" x2="220" y2="410" stroke="#1D1D1D" stroke-dasharray="2 4"/>
+  </g>
+
+  <!-- Tangent & Dimension Guides -->
+  <g stroke="#22FF00" opacity="0.4" stroke-width="0.8">
+    <circle cx="400" cy="170" r="3" fill="#22FF00"/>
+    <circle cx="400" cy="290" r="3" fill="#22FF00"/>
+    <circle cx="340" cy="230" r="3" fill="#22FF00"/>
+    <circle cx="460" cy="230" r="3" fill="#22FF00"/>
+    <line x1="340" y1="120" x2="340" y2="340" stroke-dasharray="2 2"/>
+    <line x1="460" y1="120" x2="460" y2="340" stroke-dasharray="2 2"/>
+  </g>
+
+  <!-- Central Monogram / Geometric Mark -->
+  <g transform="translate(400, 230)">
+    <!-- Outer Octagon / Shield -->
+    <polygon points="0,-90 64,-64 90,0 64,64 0,90 -64,64 -90,0 -64,-64" 
+             fill="#141414" stroke="url(#neon-stroke)" stroke-width="3" filter="url(#glow-l)"/>
+    
+    <!-- Bold Intersecting Geometric Letters (A & O) -->
+    <path d="M-40,45 L0,-45 L40,45" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-20" y1="15" x2="20" y2="15" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="28" fill="none" stroke="#22FF00" stroke-width="4.5"/>
+    <circle cx="0" cy="0" r="6" fill="#22FF00"/>
+  </g>
+
+  <!-- Technical Spec Labels -->
+  <text x="70" y="70" font-family="monospace" font-size="10" fill="#22FF00" letter-spacing="1.5">VECTOR GRID RATIO: 1.618</text>
+  <text x="70" y="86" font-family="monospace" font-size="9" fill="#666666">CONSTRUCTION / GEOMETRIC IDENTITY</text>
+
+  <text x="590" y="70" font-family="monospace" font-size="10" fill="#FFFFFF" letter-spacing="1">MONOGRAM MARK</text>
+  <text x="645" y="86" font-family="monospace" font-size="9" fill="#22FF00">REV. 02</text>
+
+  <!-- Bottom Coordinates -->
+  <text x="70" y="445" font-family="monospace" font-size="9" fill="#555555">R_45° / TANGENT / SYMMETRIC</text>
+  <text x="610" y="445" font-family="monospace" font-size="9" fill="#555555">SCALE 1:1 MASTER</text>
+</svg>

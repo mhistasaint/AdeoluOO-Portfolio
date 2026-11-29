@@ -5,6 +5,7 @@ import GlobalSpotlight from './components/GlobalSpotlight';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import MetricsStrip from './components/MetricsStrip';
+import ServicesSection from './components/ServicesSection';
 import ProjectGrid from './components/ProjectGrid';
 import AboutExperience from './components/AboutExperience';
 import ToolsStack from './components/ToolsStack';
@@ -39,6 +40,7 @@ export default function App() {
           <Header />
           <Hero />
           <MetricsStrip />
+          <ServicesSection />
           <ProjectGrid />
           <AboutExperience />
           <ToolsStack />

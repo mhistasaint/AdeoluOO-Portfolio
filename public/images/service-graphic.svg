@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <pattern id="grid-g" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#222222" stroke-width="0.8" opacity="0.6"/>
+    </pattern>
+    <linearGradient id="g-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22FF00" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#00FF2A" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A1A1A"/>
+      <stop offset="100%" stop-color="#101010"/>
+    </linearGradient>
+    <filter id="glow-g" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="100%" height="100%" fill="#0E0E0E"/>
+  <rect width="100%" height="100%" fill="url(#grid-g)"/>
+  
+  <!-- Subtle Ambient Glow -->
+  <circle cx="400" cy="250" r="180" fill="#22FF00" opacity="0.06" filter="url(#glow-g)"/>
+
+  <!-- Editorial Layout Composition -->
+  <!-- Left Mock Magazine Sheet -->
+  <g transform="translate(140, 70)">
+    <rect x="0" y="0" width="230" height="340" rx="8" fill="url(#card-grad)" stroke="#2C2C2C" stroke-width="1.5"/>
+    <!-- Top accent rule -->
+    <rect x="24" y="24" width="40" height="4" rx="2" fill="#22FF00"/>
+    <!-- Editorial Headline blocks -->
+    <rect x="24" y="44" width="130" height="12" rx="3" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="24" y="64" width="90" height="8" rx="2" fill="#666666"/>
+    <!-- Graphic Image Area -->
+    <rect x="24" y="90" width="182" height="130" rx="4" fill="#161616" stroke="#242424"/>
+    <circle cx="80" cy="155" r="35" fill="none" stroke="#22FF00" stroke-width="2" opacity="0.8"/>
+    <line x1="80" y1="110" x2="80" y2="200" stroke="#22FF00" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="35" y1="155" x2="125" y2="155" stroke="#22FF00" stroke-width="1" stroke-dasharray="3 3"/>
+    <path d="M125 180 L180 120" stroke="#333333" stroke-width="3"/>
+    <circle cx="170" cy="130" r="16" fill="#22FF00" opacity="0.15"/>
+    <!-- Copy lines -->
+    <rect x="24" y="240" width="182" height="6" rx="2" fill="#444444"/>
+    <rect x="24" y="254" width="160" height="6" rx="2" fill="#333333"/>
+    <rect x="24" y="268" width="170" height="6" rx="2" fill="#333333"/>
+    <rect x="24" y="282" width="110" height="6" rx="2" fill="#333333"/>
+    <!-- Technical marks -->
+    <text x="24" y="315" font-family="monospace" font-size="9" fill="#22FF00" letter-spacing="1">VOL.04 / EDITORIAL</text>
+  </g>
+
+  <!-- Right Floating Poster / Marketing Visual Layer -->
+  <g transform="translate(410, 95)">
+    <rect x="0" y="0" width="250" height="315" rx="8" fill="#151515" stroke="#333333" stroke-width="1.5"/>
+    <rect x="18" y="18" width="214" height="200" rx="6" fill="#0B0B0B" stroke="#262626"/>
+    
+    <!-- Abstract Geometric Art -->
+    <polygon points="125,40 195,160 55,160" fill="none" stroke="url(#g-grad)" stroke-width="2.5"/>
+    <circle cx="125" cy="120" r="28" fill="#22FF00" opacity="0.2"/>
+    <circle cx="125" cy="120" r="8" fill="#22FF00"/>
+    
+    <!-- Coordinate markers -->
+    <line x1="30" y1="30" x2="42" y2="30" stroke="#555555" stroke-width="1.5"/>
+    <line x1="30" y1="30" x2="30" y2="42" stroke="#555555" stroke-width="1.5"/>
+    <line x1="220" y1="30" x2="208" y2="30" stroke="#555555" stroke-width="1.5"/>
+    <line x1="220" y1="30" x2="220" y2="42" stroke="#555555" stroke-width="1.5"/>
+    
+    <text x="18" y="245" font-family="sans-serif" font-weight="bold" font-size="13" fill="#FFFFFF" letter-spacing="0.5">POSTER &amp; COLLATERAL</text>
+    <text x="18" y="265" font-family="sans-serif" font-size="10" fill="#888888">Modular Campaign Typography</text>
+    
+    <rect x="18" y="282" width="60" height="16" rx="8" fill="#22FF00" opacity="0.15" stroke="#22FF00" stroke-width="0.8"/>
+    <text x="32" y="293" font-family="monospace" font-size="8" fill="#22FF00" font-weight="bold">PRINT</text>
+
+    <rect x="85" y="282" width="75" height="16" rx="8" fill="#222222" stroke="#333333" stroke-width="0.8"/>
+    <text x="96" y="293" font-family="monospace" font-size="8" fill="#AAAAAA">CAMPAIGN</text>
+  </g>
+</svg>
