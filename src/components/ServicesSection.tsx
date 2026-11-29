@@ -70,13 +70,13 @@ export default function ServicesSection() {
       {/* Main Container: 90°-Rotated Left Label + Cards */}
       <div className="flex flex-col lg:flex-row items-stretch gap-3 sm:gap-5 lg:gap-6 xl:gap-8">
         {/* Desktop 90° Rotated SERVICES Display Heading (No Pill Box Wrapper) */}
-        <div className="hidden lg:flex items-center justify-center shrink-0 w-16 xl:w-20 h-[460px] select-none">
+        <div className="hidden lg:flex items-center justify-center shrink-0 w-16 xl:w-20 h-[460px] select-none overflow-hidden">
           <h2
             style={{
               writingMode: 'vertical-rl',
               transform: 'rotate(180deg)',
             }}
-            className="text-4xl xl:text-5xl font-black tracking-wider uppercase text-[var(--accent-text)]"
+            className="text-[52px] xl:text-[58px] font-black uppercase leading-none tracking-[0.14em] text-[var(--accent-text)]"
           >
             SERVICES
           </h2>
@@ -153,8 +153,8 @@ export default function ServicesSection() {
                       transition={{ duration: 0.35, delay: 0.08 }}
                       className="relative z-10 w-full h-full p-6 flex flex-col justify-between"
                     >
-                      {/* Framed Visual Preview Window (strictly contained thumbnail) */}
-                      <div className="relative mb-3 w-full h-44 rounded-xl overflow-hidden border border-[var(--card-service-border)] bg-[var(--bg-primary)] shadow-inner group">
+                      {/* Framed Visual Preview Window (flex-1 to fill space down to text) */}
+                      <div className="relative flex-1 min-h-0 w-full mb-4 rounded-xl overflow-hidden border border-[var(--card-service-border)] bg-[var(--bg-primary)] shadow-inner group">
                         <img
                           src={service.illustration}
                           alt={service.title}
@@ -167,7 +167,7 @@ export default function ServicesSection() {
                       </div>
 
                       {/* Content Row: Title, Description & Tags */}
-                      <div className="space-y-3">
+                      <div className="space-y-3 shrink-0">
                         <div>
                           <h3 className="text-xl xl:text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)]">
                             {service.title}
