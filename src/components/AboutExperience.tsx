@@ -95,26 +95,26 @@ export default function AboutExperience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/50 transition-colors relative overflow-hidden group shadow-sm hover:shadow-md"
+            className="p-4 sm:p-7 md:p-10 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/50 transition-colors relative overflow-hidden group shadow-sm hover:shadow-md"
           >
             <div className="absolute top-0 right-0 w-36 h-36 bg-[var(--accent-fill)]/5 rounded-full blur-2xl group-hover:bg-[var(--accent-fill)]/10 transition-colors pointer-events-none" />
 
-            <div className="space-y-4 sm:space-y-6 relative z-10">
+            <div className="space-y-3.5 sm:space-y-6 relative z-10">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] sm:text-xs font-mono font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
+                <span className="text-[10px] sm:text-xs font-mono font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
                   OUR MISSION
                 </span>
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-text)]">
-                  <Target className="w-4 h-4 sm:w-5 sm:h-5" />
+                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-text)]">
+                  <Target className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </div>
               </div>
 
-              <blockquote className="text-lg sm:text-xl md:text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)] leading-snug">
+              <blockquote className="text-base sm:text-xl md:text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)] leading-snug">
                 &ldquo;To transform ambitious brands into unforgettable visual forces through bold, intentional design systems built to be seen, felt, and remembered.&rdquo;
               </blockquote>
 
-              <div className="pt-3 sm:pt-4 border-t border-[var(--border-subtle)] flex items-center gap-2 text-xs font-mono text-[var(--accent-text)]">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <div className="pt-2.5 sm:pt-4 border-t border-[var(--border-subtle)] flex items-center gap-2 text-[11px] sm:text-xs font-mono text-[var(--accent-text)]">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 <span>Purpose-built commercial impact</span>
               </div>
             </div>
@@ -126,26 +126,26 @@ export default function AboutExperience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/50 transition-colors relative overflow-hidden group shadow-sm hover:shadow-md"
+            className="p-4 sm:p-7 md:p-10 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/50 transition-colors relative overflow-hidden group shadow-sm hover:shadow-md"
           >
             <div className="absolute top-0 right-0 w-36 h-36 bg-[var(--accent-fill)]/5 rounded-full blur-2xl group-hover:bg-[var(--accent-fill)]/10 transition-colors pointer-events-none" />
 
-            <div className="space-y-4 sm:space-y-6 relative z-10">
+            <div className="space-y-3.5 sm:space-y-6 relative z-10">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] sm:text-xs font-mono font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
+                <span className="text-[10px] sm:text-xs font-mono font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
                   OUR VISION
                 </span>
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-text)]">
-                  <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
+                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-text)]">
+                  <Compass className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </div>
               </div>
 
-              <blockquote className="text-lg sm:text-xl md:text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)] leading-snug">
+              <blockquote className="text-base sm:text-xl md:text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)] leading-snug">
                 &ldquo;To be globally recognized as the go-to designer for layout-driven, strategic branding that feels elite, fearless, and unmistakable.&rdquo;
               </blockquote>
 
-              <div className="pt-3 sm:pt-4 border-t border-[var(--border-subtle)] flex items-center gap-2 text-xs font-mono text-[var(--accent-text)]">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <div className="pt-2.5 sm:pt-4 border-t border-[var(--border-subtle)] flex items-center gap-2 text-[11px] sm:text-xs font-mono text-[var(--accent-text)]">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                 <span>Global benchmark standard</span>
               </div>
             </div>
@@ -165,7 +165,7 @@ export default function AboutExperience() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6">
             {coreValues.map((val, idx) => {
               const Icon = val.icon;
               return (
@@ -176,22 +176,22 @@ export default function AboutExperience() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
                   whileHover={{ y: -4 }}
-                  className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/50 transition-all duration-300 group space-y-3 sm:space-y-4 shadow-sm hover:shadow-md"
+                  className="p-3.5 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/50 transition-all duration-300 group space-y-2.5 sm:space-y-4 shadow-sm hover:shadow-md"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-text)] group-hover:scale-110 group-hover:bg-[var(--accent-fill)] group-hover:text-[var(--bg-primary)] transition-all">
-                      <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                    <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--accent-text)] group-hover:scale-110 group-hover:bg-[var(--accent-fill)] group-hover:text-[var(--bg-primary)] transition-all">
+                      <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                     </div>
-                    <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    <span className="font-mono text-[10px] sm:text-[11px] text-[var(--text-muted)]">
                       0{idx + 1}
                     </span>
                   </div>
 
                   <div className="space-y-1 sm:space-y-1.5">
-                    <h4 className="text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-text)] transition-colors">
+                    <h4 className="text-sm sm:text-lg font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-text)] transition-colors">
                       {val.name}
                     </h4>
-                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-[var(--text-secondary)] leading-relaxed">
                       {val.description}
                     </p>
                   </div>

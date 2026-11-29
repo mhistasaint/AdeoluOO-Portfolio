@@ -173,14 +173,14 @@ export default function ContactSection() {
           </div>
 
           {/* Quick-Connect Cards */}
-          <div className="space-y-3 sm:space-y-4">
+          <div className="space-y-2.5 sm:space-y-4">
             {/* Quick-Connect: Direct Email with Copy */}
-            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/40 transition-colors flex items-center justify-between gap-3 sm:gap-4 shadow-sm">
+            <div className="p-3.5 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/40 transition-colors flex items-center justify-between gap-2.5 sm:gap-4 shadow-sm">
               <div className="space-y-0.5 sm:space-y-1 min-w-0">
-                <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
+                <span className="text-[9px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
                   Direct Electronic Mail
                 </span>
-                <p className="text-sm sm:text-base font-semibold text-[var(--text-primary)] font-mono tracking-tight truncate">
+                <p className="text-xs sm:text-base font-semibold text-[var(--text-primary)] font-mono tracking-tight truncate">
                   {directEmail}
                 </p>
               </div>
@@ -190,7 +190,7 @@ export default function ContactSection() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-label="Copy email address"
-                className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/60 hover:text-[var(--accent-text)] text-[var(--text-primary)] text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] shrink-0"
+                className="px-2.5 py-1 sm:px-4 sm:py-2 rounded-lg sm:rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/60 hover:text-[var(--accent-text)] text-[var(--text-primary)] text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] shrink-0"
               >
                 {copiedEmail ? (
                   <>
@@ -207,16 +207,16 @@ export default function ContactSection() {
             </div>
 
             {/* Quick-Connect: Availability Status */}
-            <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2.5 sm:space-y-3 shadow-sm">
-              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)] block">
+            <div className="p-3.5 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2 sm:space-y-3 shadow-sm">
+              <span className="text-[9px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)] block">
                 Availability Status
               </span>
 
-              <p className="text-xs text-[var(--text-primary)] font-medium leading-relaxed">
+              <p className="text-[11px] sm:text-xs text-[var(--text-primary)] font-medium leading-relaxed">
                 Currently booking select visual identity systems, editorial monographs, and strategic consulting engagements.
               </p>
 
-              <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[10px] sm:text-[11px] text-[var(--text-secondary)] gap-2">
+              <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[9px] sm:text-[11px] text-[var(--text-secondary)] gap-2">
                 <span className="flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-[var(--accent-text)] shrink-0" />
                   <span>Reply guarantee &lt; 24h</span>
@@ -238,8 +238,8 @@ export default function ContactSection() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="lg:col-span-7"
         >
-          <div className="p-5 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-xl relative">
-            <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-6">
+          <div className="p-4 sm:p-7 md:p-10 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-xl relative">
+            <form onSubmit={handleSubmit} noValidate className="space-y-3.5 sm:space-y-6">
               {/* Row 1: Name and Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 {/* Name */}

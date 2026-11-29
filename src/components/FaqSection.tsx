@@ -94,10 +94,10 @@ export default function FaqSection() {
                   type="button"
                   onClick={() => toggle(faq.id)}
                   aria-expanded={isOpen}
-                  className="w-full p-4 sm:p-6 text-left flex items-center justify-between gap-3 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)]"
+                  className="w-full p-3.5 sm:p-5 md:p-6 text-left flex items-center justify-between gap-2.5 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)]"
                 >
-                  <div className="space-y-1">
-                    <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--accent-text)]">
+                  <div className="space-y-0.5 sm:space-y-1">
+                    <span className="text-[9px] sm:text-[11px] font-mono uppercase tracking-wider text-[var(--accent-text)]">
                       0{idx + 1} / {faq.category}
                     </span>
                     <h3 className="text-sm sm:text-base md:text-lg font-bold text-[var(--text-primary)] tracking-tight">
@@ -106,13 +106,13 @@ export default function FaqSection() {
                   </div>
 
                   <div
-                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                    className={`w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 ${
                       isOpen
                         ? 'bg-[var(--accent-fill)] text-[var(--bg-primary)] border-[var(--accent-fill)] rotate-180'
                         : 'bg-[var(--bg-surface-elevated)] text-[var(--text-muted)] border-[var(--border-subtle)]'
                     }`}
                   >
-                    <ChevronDown className="w-4 h-4" />
+                    <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </div>
                 </button>
 
@@ -124,7 +124,7 @@ export default function FaqSection() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3, ease: 'easeInOut' }}
                     >
-                      <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-1 sm:pt-2 border-t border-[var(--border-subtle)]">
+                      <div className="px-3.5 sm:px-6 pb-3.5 sm:pb-6 pt-1 sm:pt-2 border-t border-[var(--border-subtle)]">
                         <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                           {faq.answer}
                         </p>
@@ -138,13 +138,13 @@ export default function FaqSection() {
         </div>
 
         {/* Quick Help Footer Card */}
-        <div className="p-4 sm:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left shadow-sm">
-          <p className="text-xs text-[var(--text-secondary)]">
+        <div className="p-3.5 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4 text-center sm:text-left shadow-sm">
+          <p className="text-[11px] sm:text-xs text-[var(--text-secondary)]">
             Have a distinct project requirement not covered here?
           </p>
           <a
             href="#contact"
-            className="text-xs font-bold text-[var(--accent-text)] hover:underline whitespace-nowrap"
+            className="text-[11px] sm:text-xs font-bold text-[var(--accent-text)] hover:underline whitespace-nowrap"
           >
             Direct Inquiry &rarr;
           </a>

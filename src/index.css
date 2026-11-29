@@ -17,6 +17,13 @@
   --accent-text: #22FF00;
   --accent-glow: rgba(34, 255, 0, 0.4);
 
+  /* Service Card Emerald-Tinted Surface Tokens (Dark Mode) */
+  --card-service-bg: linear-gradient(180deg, #0F2615 0%, #0B1A0F 50%, #0A0F0B 100%);
+  --card-service-border: rgba(34, 255, 0, 0.25);
+  --card-service-border-hover: rgba(34, 255, 0, 0.45);
+  --card-service-border-active: rgba(34, 255, 0, 0.70);
+  --card-service-shadow-active: 0 0 30px rgba(34, 255, 0, 0.12);
+
   /* Primary Abyss Black (deep obsidian background) */
   --color-abyss-primary: #0B0B0B;
   --color-abyss-secondary: #111111;
@@ -67,6 +74,13 @@ html.light {
   --accent-hover: #166534;
   --accent-text: #15803D;
   --accent-glow: rgba(21, 128, 61, 0.2);
+
+  /* Service Card Soft Sage-Emerald Surface Tokens (Light Mode) */
+  --card-service-bg: linear-gradient(180deg, #E6F7EC 0%, #F2FBF5 50%, #FFFFFF 100%);
+  --card-service-border: rgba(21, 128, 61, 0.25);
+  --card-service-border-hover: rgba(21, 128, 61, 0.45);
+  --card-service-border-active: rgba(21, 128, 61, 0.70);
+  --card-service-shadow-active: 0 10px 25px -5px rgba(21, 128, 61, 0.15), 0 8px 10px -6px rgba(21, 128, 61, 0.1);
 
   --color-abyss-primary: #F8F9FA;
   --color-abyss-secondary: #FFFFFF;
