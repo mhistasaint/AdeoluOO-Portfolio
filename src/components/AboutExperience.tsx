@@ -47,15 +47,15 @@ export default function AboutExperience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="relative overflow-hidden rounded-2xl p-8 sm:p-10 bg-[var(--bg-surface)] border border-[#22FF00]/40 dark:border-[#22FF00]/40 [html.light_&]:border-[#15803D]/40 shadow-sm transition-colors"
+            className="group relative overflow-hidden rounded-2xl p-8 sm:p-10 bg-[#141414] dark:bg-[#141414] [html.light_&]:bg-white border border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] shadow-sm transition-all duration-300 hover:border-[#22FF00] dark:hover:border-[#22FF00] [html.light_&]:hover:border-[#15803D] hover:shadow-[0_0_28px_rgba(34,255,0,0.14)] dark:hover:shadow-[0_0_28px_rgba(34,255,0,0.14)] [html.light_&]:hover:shadow-[0_10px_28px_rgba(21,128,61,0.12)] cursor-default"
           >
-            {/* Subtle top-right ambient glow */}
-            <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#22FF00]/10 dark:bg-[#22FF00]/10 [html.light_&]:bg-[#15803D]/10 rounded-full blur-3xl pointer-events-none" />
+            {/* Hover-only ambient glow */}
+            <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#22FF00]/15 dark:bg-[#22FF00]/15 [html.light_&]:bg-[#15803D]/15 rounded-full blur-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-            {/* Giant Faded Background Watermark Word */}
+            {/* Giant Faded Background Watermark Word (0.16 opacity) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-black uppercase tracking-tight text-[84px] sm:text-[104px] lg:text-[116px] leading-none text-[#22FF00]/[0.09] dark:text-[#22FF00]/[0.09] [html.light_&]:text-[#15803D]/[0.09]"
+              className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-black uppercase tracking-tight text-[84px] sm:text-[104px] lg:text-[116px] leading-none text-[#22FF00]/[0.16] dark:text-[#22FF00]/[0.16] [html.light_&]:text-[#15803D]/[0.16]"
             >
               MISSION
             </div>
@@ -72,15 +72,15 @@ export default function AboutExperience() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="relative overflow-hidden rounded-2xl p-8 sm:p-10 bg-[var(--bg-surface)] border border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] shadow-sm transition-colors"
+            className="group relative overflow-hidden rounded-2xl p-8 sm:p-10 bg-[#141414] dark:bg-[#141414] [html.light_&]:bg-white border border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] shadow-sm transition-all duration-300 hover:border-[#22FF00] dark:hover:border-[#22FF00] [html.light_&]:hover:border-[#15803D] hover:shadow-[0_0_28px_rgba(34,255,0,0.14)] dark:hover:shadow-[0_0_28px_rgba(34,255,0,0.14)] [html.light_&]:hover:shadow-[0_10px_28px_rgba(21,128,61,0.12)] cursor-default"
           >
-            {/* Subtle ambient glow */}
-            <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#22FF00]/5 dark:bg-[#22FF00]/5 [html.light_&]:bg-[#15803D]/5 rounded-full blur-3xl pointer-events-none" />
+            {/* Hover-only ambient glow */}
+            <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#22FF00]/15 dark:bg-[#22FF00]/15 [html.light_&]:bg-[#15803D]/15 rounded-full blur-3xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-            {/* Giant Faded Background Watermark Word */}
+            {/* Giant Faded Background Watermark Word (0.16 opacity) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-black uppercase tracking-tight text-[84px] sm:text-[104px] lg:text-[116px] leading-none text-[#22FF00]/[0.09] dark:text-[#22FF00]/[0.09] [html.light_&]:text-[#15803D]/[0.09]"
+              className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-black uppercase tracking-tight text-[84px] sm:text-[104px] lg:text-[116px] leading-none text-[#22FF00]/[0.16] dark:text-[#22FF00]/[0.16] [html.light_&]:text-[#15803D]/[0.16]"
             >
               VISION
             </div>
