@@ -76,15 +76,30 @@ export default function AboutExperience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
-          className="space-y-3 sm:space-y-4 max-w-3xl"
+          className="space-y-6 sm:space-y-8 max-w-4xl"
         >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.08]">
-            Adeolu Olumide Oluwole{' '}
-            <span className="text-[var(--accent-text)] font-normal">(Saint)</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.08]">
+            Adeolu<span className="text-[var(--accent-text)]">OO</span>
           </h2>
-          <p className="text-xs sm:text-sm md:text-base text-[var(--text-secondary)] leading-relaxed">
-            Visual Designer and Creative Strategist architecting layout-driven visual systems, editorial monographs, and digital interfaces. Focused on crafting brand presences that cannot be ignored.
-          </p>
+
+          {/* Full 5-Paragraph Biography */}
+          <div className="space-y-4 sm:space-y-5 text-sm sm:text-base lg:text-[17px] leading-relaxed text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#374151] mb-10 sm:mb-12">
+            <p>
+              Adeolu Olumide Oluwole is a graphic designer, brand strategist, and creative entrepreneur with a passion for turning ideas into meaningful visual and digital experiences.
+            </p>
+            <p>
+              His work spans graphic design, brand identity, visual communication, creative direction, and website design and development. He enjoys translating ideas into compelling visuals, building distinctive brand identities, and creating designs that communicate effectively. Beyond aesthetics, he approaches design with an understanding of purpose, audience, positioning, and the objectives a creative solution is meant to achieve. He is equally interested in the technical side of bringing ideas to life, combining design thinking with web technologies to create functional, engaging and responsive digital experiences.
+            </p>
+            <p>
+              He is also the founder of Chazon Creative Agency, a creative venture focused on helping ambitious businesses build purposeful, distinctive and enduring brands. Through Chazon, he explores the intersection of creativity, strategy, business and technology, with a vision to build solutions that create lasting value.
+            </p>
+            <p>
+              Beyond his professional pursuits, Adeolu is a believer, writer, music enthusiast, singer and songwriter. He is curious about ideas and enjoys reading, learning, and exploring subjects such as leadership, business, history, culture, technology, and personal development. He has a growing interest in human development and nation-building, particularly in contributing to a better society and creating opportunities for others. Above all, his faith in God shapes his values, perspective, and understanding of purpose.
+            </p>
+            <p>
+              He is a continuous learner, constantly developing his abilities, expanding his perspective, and exploring new possibilities. He believes in growth, purposeful work, and using whatever gifts and opportunities he has to make a meaningful contribution.
+            </p>
+          </div>
         </motion.div>
 
         {/* Mission & Vision: 2 High-Impact Cards */}
