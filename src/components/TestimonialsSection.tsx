@@ -1,93 +1,49 @@
-import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-
-interface Testimonial {
-  id: string;
-  quote: string;
-  author: string;
-  brand: string;
-  initials: string;
-  avatarImage?: string;
-}
-
-const testimonials: Testimonial[] = [
-  {
-    id: 'testimonial-1',
-    author: 'Marcus Vance',
-    brand: 'Nexus Labs',
-    initials: 'MV',
-    quote:
-      'Adeolu delivered a visual identity that immediately positioned our platform alongside top-tier global technology leaders. The mathematical layout and vector precision were flawless.',
-  },
-  {
-    id: 'testimonial-2',
-    author: 'Viktor Lindqvist',
-    brand: 'Krypton Labs GmbH',
-    initials: 'VL',
-    quote:
-      'Adeolu transformed our fragmented product identity into an institutional powerhouse. The typography and layout precision gave our platform an immediate aura of trust that directly accelerated our $240M TVL milestone.',
-  },
-  {
-    id: 'testimonial-3',
-    author: 'Elena Rostova',
-    brand: 'Atelier Brutaliste',
-    initials: 'ER',
-    quote:
-      'Working with Adeolu is an exercise in absolute clarity. His understanding of editorial grids and brutalist materiality created a monograph that sold out within days. An unmatched eye for tactile layout design.',
-  },
-  {
-    id: 'testimonial-4',
-    author: 'Marcus Chen',
-    brand: 'Synthetix AI Systems',
-    initials: 'MC',
-    quote:
-      'No fluff, zero generic templates. Adeolu distilled our complex autonomous AI workflows into a razor-sharp, zero-latency visual design system. The execution was on time, fearless, and globally premium.',
-  },
-  {
-    id: 'testimonial-5',
-    author: 'Sophia Mercer',
-    brand: 'Vanguard Horizon',
-    initials: 'SM',
-    quote:
-      'From initial concept to complete visual architecture, Adeolu brought an extraordinary level of discipline and creative strategy to our brand. A world-class partner for high-growth visionaries.',
-  },
-];
-
-const slideVariants = {
-  enter: (direction: number) => ({
-    x: direction > 0 ? 32 : -32,
-    opacity: 0,
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
-  },
-  exit: (direction: number) => ({
-    x: direction < 0 ? 32 : -32,
-    opacity: 0,
-  }),
-};
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { testimonialsData, type TestimonialItem } from '../data/testimonials';
 
 export default function TestimonialsSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [startIndex, setStartIndex] = useState(0);
+  const [activeRevealedId, setActiveRevealedId] = useState<string | null>(null);
+  const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState(4);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const handleNext = useCallback(() => {
-    setDirection(1);
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+  // Responsive visible count tracking
+  useEffect(() => {
+    const updateVisibleCount = () => {
+      if (window.innerWidth >= 1024) {
+        setVisibleCount(4);
+      } else if (window.innerWidth >= 640) {
+        setVisibleCount(2);
+      } else {
+        setVisibleCount(1);
+      }
+    };
+
+    updateVisibleCount();
+    window.addEventListener('resize', updateVisibleCount);
+    return () => window.removeEventListener('resize', updateVisibleCount);
   }, []);
+
+  const total = testimonialsData.length;
+  const maxIndex = Math.max(0, total - visibleCount);
+
+  // Keep startIndex in valid range upon resize
+  useEffect(() => {
+    if (startIndex > maxIndex) {
+      setStartIndex(maxIndex);
+    }
+  }, [maxIndex, startIndex]);
 
   const handlePrev = useCallback(() => {
-    setDirection(-1);
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  }, []);
+    setStartIndex((prev) => (prev > 0 ? prev - 1 : maxIndex));
+  }, [maxIndex]);
 
-  const goToSlide = (index: number) => {
-    setDirection(index > currentIndex ? 1 : -1);
-    setCurrentIndex(index);
-  };
+  const handleNext = useCallback(() => {
+    setStartIndex((prev) => (prev < maxIndex ? prev + 1 : 0));
+  }, [maxIndex]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -100,126 +56,227 @@ export default function TestimonialsSection() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleNext, handlePrev]);
 
-  // Gentle auto-advance timer (pausing on hover)
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = setInterval(() => {
-      handleNext();
-    }, 6500);
+  // Touch tap toggle handler for mobile/tablet
+  const handleCardClick = (id: string) => {
+    setActiveRevealedId((prev) => (prev === id ? null : id));
+  };
 
-    return () => clearInterval(timer);
-  }, [handleNext, isPaused]);
-
-  const current = testimonials[currentIndex];
+  // Progress percentage (fraction of scrolled positions)
+  const progressPercent =
+    maxIndex === 0
+      ? 100
+      : Math.min(100, Math.max(16, ((startIndex + 1) / (maxIndex + 1)) * 100));
 
   return (
-    <section id="testimonials" className="py-12 sm:py-16 md:py-24 border-t border-[var(--border-subtle)] relative overflow-hidden bg-[var(--bg-primary)] transition-colors duration-300">
+    <section
+      id="testimonials"
+      className="py-12 sm:py-16 md:py-24 border-t border-[var(--border-subtle)] relative overflow-hidden bg-[var(--bg-primary)] transition-colors duration-300"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-        {/* Section Header */}
-        <div className="space-y-2 sm:space-y-3 mb-10 sm:mb-16 md:mb-20 text-center flex flex-col items-center mx-auto max-w-5xl w-full">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] lg:whitespace-nowrap">
-            Client Testimonials
+        {/* Centered Section Header */}
+        <div className="space-y-3 sm:space-y-4 mb-10 sm:mb-14 md:mb-16 text-center flex flex-col items-center mx-auto max-w-5xl w-full">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white dark:text-white [html.light_&]:text-[#0B0B0B] text-center">
+            What people say
           </h2>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed lg:whitespace-nowrap">
-            Direct feedback from founders, creative directors, and brands that built their visual presence with Adeolu.
+          <p className="text-sm sm:text-base text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#4B5563] leading-relaxed text-center lg:whitespace-nowrap">
+            Discover what satisfied clients have to say about their experiences working with Adeolu.
           </p>
         </div>
 
-        {/* Centered Single-Slide Carousel Layout */}
-        <div
-          className="relative max-w-4xl mx-auto flex flex-col items-center select-none"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          <AnimatePresence mode="wait" custom={direction}>
+        {/* Carousel Viewport Container */}
+        <div className="relative select-none" ref={containerRef}>
+          {/* Slider Row */}
+          <div className="overflow-hidden py-2 -my-2 px-1 -mx-1">
             <motion.div
-              key={current.id}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full flex flex-col items-center"
+              className="flex gap-4 sm:gap-5 lg:gap-6"
+              animate={{
+                x: `-${startIndex * (100 / visibleCount)}%`,
+              }}
+              transition={{
+                duration: 0.55,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              style={{
+                width: `${(total / visibleCount) * 100}%`,
+              }}
             >
-              {/* Top Avatar Badge */}
-              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center shadow-sm">
-                {current.avatarImage ? (
-                  <img
-                    src={current.avatarImage}
-                    alt={current.author}
-                    className="w-full h-full object-cover rounded-full"
-                  />
-                ) : (
-                  <span className="font-bold text-sm sm:text-lg text-[var(--accent-text)] tracking-tight">
-                    {current.initials}
-                  </span>
-                )}
-              </div>
+              {testimonialsData.map((item: TestimonialItem) => {
+                const isHovered = hoveredCardId === item.id;
+                const isTapped = activeRevealedId === item.id;
+                const isRevealed = isHovered || isTapped;
 
-              {/* Client Info */}
-              <div className="mt-2.5 sm:mt-4 text-center">
-                <div className="text-sm sm:text-lg font-bold text-[var(--text-primary)] tracking-tight">
-                  {current.author}
-                </div>
-                <div className="text-[11px] sm:text-xs font-medium text-[var(--accent-text)] mt-0.5 sm:mt-1 tracking-normal">
-                  {current.brand}
-                </div>
-              </div>
+                return (
+                  <div
+                    key={item.id}
+                    style={{ width: `${100 / total}%` }}
+                    className="shrink-0"
+                  >
+                    <div
+                      onMouseEnter={() => setHoveredCardId(item.id)}
+                      onMouseLeave={() => setHoveredCardId(null)}
+                      onClick={() => handleCardClick(item.id)}
+                      className={`group relative aspect-[3/4] w-full rounded-2xl overflow-hidden cursor-pointer border transition-all duration-500 select-none shadow-md ${
+                        isRevealed
+                          ? 'border-[#22FF00] dark:border-[#22FF00] [html.light_&]:border-[#15803D] shadow-[0_0_28px_rgba(34,255,0,0.22)] [html.light_&]:shadow-[0_10px_25px_-5px_rgba(21,128,61,0.25)]'
+                          : 'border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] hover:border-[#22FF00]/60 dark:hover:border-[#22FF00]/60 [html.light_&]:hover:border-[#15803D]/60'
+                      }`}
+                    >
+                      {/* Base State: Portrait with emerald backlight & vignette */}
+                      <div className="absolute inset-0 z-0 overflow-hidden bg-[#0A0D0B] [html.light_&]:bg-[#F1F5F9]">
+                        {/* Subtle radial emerald studio backlight behind subject */}
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(34,255,0,0.18),transparent_68%)] [html.light_&]:bg-[radial-gradient(circle_at_50%_35%,rgba(21,128,61,0.15),transparent_65%)]" />
 
-              {/* Flanked Quote Row with Low-Profile Chevron Arrows */}
-              <div className="mt-4 sm:mt-8 md:mt-12 w-full flex items-center justify-between gap-1 sm:gap-4 md:gap-8">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous testimonial"
-                  className="p-1 sm:p-2 text-[var(--text-secondary)] hover:text-[var(--accent-text)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-fill)] rounded-full shrink-0"
-                >
-                  <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6" />
-                </button>
+                        {/* Client Portrait Photo */}
+                        <img
+                          src={item.avatarUrl}
+                          alt={item.name}
+                          className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 opacity-90"
+                          loading="lazy"
+                        />
 
-                <div className="flex-1 max-w-2xl px-1 sm:px-6">
-                  <p className="text-sm sm:text-xl md:text-2xl lg:text-[1.6rem] italic font-normal leading-relaxed text-[var(--text-primary)] text-center">
-                    &ldquo;{current.quote}&rdquo;
-                  </p>
-                </div>
+                        {/* Bottom Dark Gradient Vignette for text legibility */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                      </div>
 
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next testimonial"
-                  className="p-1 sm:p-2 text-[var(--text-secondary)] hover:text-[var(--accent-text)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-fill)] rounded-full shrink-0"
-                >
-                  <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6" />
-                </button>
-              </div>
+                      {/* Active / Revealed State: Signature Rich Emerald Gradient + Grid Surface */}
+                      <motion.div
+                        initial={false}
+                        animate={{ opacity: isRevealed ? 1 : 0 }}
+                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-[#1A6B27] via-[#124D1C] to-[#0B3312] dark:from-[#1A6B27] dark:via-[#124D1C] dark:to-[#0B3312] [html.light_&]:from-[#16A34A] [html.light_&]:via-[#15803D] [html.light_&]:to-[#116631]"
+                      >
+                        {/* Architectural grid overlay */}
+                        <div
+                          className="absolute inset-0 opacity-15 pointer-events-none"
+                          style={{
+                            backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px),
+                                              linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)`,
+                            backgroundSize: '24px 24px',
+                          }}
+                        />
+
+                        {/* Radial green bloom */}
+                        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,255,0,0.2),transparent_70%)]" />
+                      </motion.div>
+
+                      {/* Card Content Layer */}
+                      <div className="relative z-20 w-full h-full p-5 sm:p-6 flex flex-col justify-between">
+                        {/* Top Area: Status indicator & Name/Role when revealed */}
+                        <div className="flex items-start justify-between gap-2">
+                          <motion.div
+                            animate={{
+                              y: isRevealed ? 0 : 4,
+                              opacity: isRevealed ? 1 : 0,
+                            }}
+                            transition={{ duration: 0.3 }}
+                            className="space-y-0.5"
+                          >
+                            <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight">
+                              {item.name}
+                            </h3>
+                            <p className="text-xs font-medium text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#86EFAC] tracking-tight">
+                              {item.role} &bull; {item.company}
+                            </p>
+                          </motion.div>
+
+                          {/* Decorative Quote Icon in Revealed State */}
+                          <motion.div
+                            animate={{
+                              opacity: isRevealed ? 0.35 : 0,
+                              scale: isRevealed ? 1 : 0.8,
+                            }}
+                            transition={{ duration: 0.25 }}
+                            className="text-white shrink-0"
+                          >
+                            <Quote className="w-6 h-6 rotate-180" />
+                          </motion.div>
+                        </div>
+
+                        {/* Bottom Area: Resting Name/Role OR Revealed Full Testimonial */}
+                        <div className="relative">
+                          {/* Resting Name & Role at Bottom-Left */}
+                          <motion.div
+                            animate={{
+                              opacity: isRevealed ? 0 : 1,
+                              y: isRevealed ? 12 : 0,
+                            }}
+                            transition={{ duration: 0.25 }}
+                            className="space-y-0.5 pointer-events-none"
+                          >
+                            <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight drop-shadow-sm">
+                              {item.name}
+                            </h3>
+                            <p className="text-xs font-semibold text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#86EFAC] tracking-tight drop-shadow-sm">
+                              {item.role} &bull; {item.company}
+                            </p>
+                          </motion.div>
+
+                          {/* Revealed Full Testimonial Quote in Bottom Half */}
+                          <motion.div
+                            animate={{
+                              opacity: isRevealed ? 1 : 0,
+                              y: isRevealed ? 0 : 16,
+                            }}
+                            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                            className={`absolute bottom-0 left-0 right-0 space-y-2 pointer-events-none ${
+                              isRevealed ? 'block' : 'hidden'
+                            }`}
+                          >
+                            <div className="w-8 h-0.5 bg-[#22FF00]/70 dark:bg-[#22FF00]/70 [html.light_&]:bg-white/80 rounded-full mb-2" />
+                            <p className="text-xs sm:text-[13px] leading-relaxed text-white/95 font-normal tracking-normal line-clamp-6">
+                              &ldquo;{item.quote}&rdquo;
+                            </p>
+                          </motion.div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </motion.div>
-          </AnimatePresence>
+          </div>
+        </div>
 
-          {/* Pagination Indicators (Active Elongated Pill, Inactive Dots) */}
-          <div
-            className="mt-8 sm:mt-12 flex items-center justify-center gap-2"
-            role="tablist"
-            aria-label="Testimonial pagination"
-          >
-            {testimonials.map((item, idx) => {
-              const isActive = idx === currentIndex;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Go to slide ${idx + 1}`}
-                  onClick={() => goToSlide(idx)}
-                  className={`transition-all duration-300 rounded-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-fill)] ${
-                    isActive
-                      ? 'w-6 h-1.5 bg-[var(--accent-fill)] shadow-sm'
-                      : 'w-1.5 h-1.5 bg-[var(--border-subtle)] hover:bg-[var(--text-secondary)]'
-                  }`}
-                />
-              );
-            })}
+        {/* Carousel Controls: Circular Left/Right Arrows + Centered Horizontal Progress Track */}
+        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 select-none">
+          {/* Centered Horizontal Progress Bar Indicator */}
+          <div className="order-2 sm:order-1 flex items-center gap-3">
+            <span className="text-xs font-mono text-[var(--text-secondary)]">
+              0{startIndex + 1}
+            </span>
+            <div className="w-32 sm:w-44 h-1.5 bg-[#262626] dark:bg-[#262626] [html.light_&]:bg-[#E2E8F0] rounded-full overflow-hidden relative">
+              <motion.div
+                className="h-full bg-[#22FF00] dark:bg-[#22FF00] [html.light_&]:bg-[#15803D] rounded-full"
+                animate={{
+                  width: `${progressPercent}%`,
+                }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </div>
+            <span className="text-xs font-mono text-[var(--text-secondary)]">
+              0{total}
+            </span>
+          </div>
+
+          {/* Left & Right Circular Navigation Buttons */}
+          <div className="order-1 sm:order-2 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous testimonial slide"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[#22FF00] dark:hover:border-[#22FF00] [html.light_&]:hover:border-[#15803D] hover:text-[var(--accent-text)] transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-fill)] shadow-sm"
+            >
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next testimonial slide"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[#22FF00] dark:hover:border-[#22FF00] [html.light_&]:hover:border-[#15803D] hover:text-[var(--accent-text)] transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent-fill)] shadow-sm"
+            >
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+            </button>
           </div>
         </div>
       </div>
