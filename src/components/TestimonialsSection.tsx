@@ -4,46 +4,102 @@ import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { testimonialsData, type TestimonialItem } from '../data/testimonials';
 
 export default function TestimonialsSection() {
-  const [startIndex, setStartIndex] = useState(0);
   const [activeRevealedId, setActiveRevealedId] = useState<string | null>(null);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
-  const [visibleCount, setVisibleCount] = useState(4);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const isDraggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const scrollStartRef = useRef(0);
+  const isResettingRef = useRef(false);
 
-  // Responsive visible count tracking
-  useEffect(() => {
-    const updateVisibleCount = () => {
-      if (window.innerWidth >= 1024) {
-        setVisibleCount(4);
-      } else if (window.innerWidth >= 640) {
-        setVisibleCount(2);
-      } else {
-        setVisibleCount(1);
-      }
-    };
+  // Triple set (18 cards) for infinite wrapping
+  const tripleItems: (TestimonialItem & { cloneKey: string; originalIndex: number })[] = [
+    ...testimonialsData.map((item, idx) => ({ ...item, cloneKey: `pre-${item.id}`, originalIndex: idx })),
+    ...testimonialsData.map((item, idx) => ({ ...item, cloneKey: `mid-${item.id}`, originalIndex: idx })),
+    ...testimonialsData.map((item, idx) => ({ ...item, cloneKey: `post-${item.id}`, originalIndex: idx })),
+  ];
 
-    updateVisibleCount();
-    window.addEventListener('resize', updateVisibleCount);
-    return () => window.removeEventListener('resize', updateVisibleCount);
+  const count = testimonialsData.length; // 6
+
+  // Helper to get step size (card width + gap)
+  const getStep = useCallback(() => {
+    if (!scrollRef.current) return 300;
+    const firstCard = scrollRef.current.firstElementChild as HTMLElement;
+    if (!firstCard) return 300;
+    const style = window.getComputedStyle(scrollRef.current);
+    const gap = parseFloat(style.columnGap || style.gap || '24') || 24;
+    return firstCard.offsetWidth + gap;
   }, []);
 
-  const total = testimonialsData.length;
-  const maxIndex = Math.max(0, total - visibleCount);
-
-  // Keep startIndex in valid range upon resize
+  // Initialize scroll position to the start of the middle set (index 6)
   useEffect(() => {
-    if (startIndex > maxIndex) {
-      setStartIndex(maxIndex);
-    }
-  }, [maxIndex, startIndex]);
+    const el = scrollRef.current;
+    if (!el) return;
 
+    const initPosition = () => {
+      const step = getStep();
+      const middleSetOffset = step * count;
+      el.scrollLeft = middleSetOffset;
+    };
+
+    // Small delay to ensure flex layout measurement is ready
+    const timer = setTimeout(initPosition, 100);
+    window.addEventListener('resize', initPosition);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', initPosition);
+    };
+  }, [count, getStep]);
+
+  // Infinite wrap listener on native scroll
+  const handleScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el || isResettingRef.current) return;
+
+    const step = getStep();
+    if (step <= 0) return;
+
+    const oneSetWidth = step * count;
+    const currentScroll = el.scrollLeft;
+
+    // Wrap backwards if user scrolled into the first set
+    if (currentScroll < oneSetWidth * 0.5) {
+      isResettingRef.current = true;
+      el.scrollLeft = currentScroll + oneSetWidth;
+      requestAnimationFrame(() => {
+        isResettingRef.current = false;
+      });
+    }
+    // Wrap forward if user scrolled into the third set
+    else if (currentScroll >= oneSetWidth * 2) {
+      isResettingRef.current = true;
+      el.scrollLeft = currentScroll - oneSetWidth;
+      requestAnimationFrame(() => {
+        isResettingRef.current = false;
+      });
+    }
+
+    // Calculate active index relative to 6 cards for progress indicator
+    const rawIndex = Math.round(currentScroll / step);
+    const normalizedIndex = ((rawIndex % count) + count) % count;
+    setActiveIndex(normalizedIndex);
+  }, [count, getStep]);
+
+  // Arrow navigation
   const handlePrev = useCallback(() => {
-    setStartIndex((prev) => (prev > 0 ? prev - 1 : maxIndex));
-  }, [maxIndex]);
+    const el = scrollRef.current;
+    if (!el) return;
+    const step = getStep();
+    el.scrollBy({ left: -step, behavior: 'smooth' });
+  }, [getStep]);
 
   const handleNext = useCallback(() => {
-    setStartIndex((prev) => (prev < maxIndex ? prev + 1 : 0));
-  }, [maxIndex]);
+    const el = scrollRef.current;
+    if (!el) return;
+    const step = getStep();
+    el.scrollBy({ left: step, behavior: 'smooth' });
+  }, [getStep]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -56,16 +112,34 @@ export default function TestimonialsSection() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleNext, handlePrev]);
 
-  // Touch tap toggle handler for mobile/tablet
+  // Desktop Mouse Drag to Swipe
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    isDraggingRef.current = true;
+    startXRef.current = e.pageX - el.offsetLeft;
+    scrollStartRef.current = el.scrollLeft;
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current || !scrollRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollRef.current.offsetLeft;
+    const walk = (x - startXRef.current) * 1.2;
+    scrollRef.current.scrollLeft = scrollStartRef.current - walk;
+  };
+
+  const handleMouseUpOrLeave = () => {
+    isDraggingRef.current = false;
+  };
+
+  // Card click / touch toggle
   const handleCardClick = (id: string) => {
     setActiveRevealedId((prev) => (prev === id ? null : id));
   };
 
-  // Progress percentage (fraction of scrolled positions)
-  const progressPercent =
-    maxIndex === 0
-      ? 100
-      : Math.min(100, Math.max(16, ((startIndex + 1) / (maxIndex + 1)) * 100));
+  // Progress percentage (fraction of active card out of 6)
+  const progressPercent = ((activeIndex + 1) / count) * 100;
 
   return (
     <section
@@ -83,183 +157,171 @@ export default function TestimonialsSection() {
           </p>
         </div>
 
-        {/* Carousel Viewport Container */}
-        <div className="relative select-none" ref={containerRef}>
-          {/* Slider Row */}
-          <div className="overflow-hidden py-2 -my-2 px-1 -mx-1">
-            <motion.div
-              className="flex gap-4 sm:gap-5 lg:gap-6"
-              animate={{
-                x: `-${startIndex * (100 / visibleCount)}%`,
-              }}
-              transition={{
-                duration: 0.55,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              style={{
-                width: `${(total / visibleCount) * 100}%`,
-              }}
-            >
-              {testimonialsData.map((item: TestimonialItem) => {
-                const isHovered = hoveredCardId === item.id;
-                const isTapped = activeRevealedId === item.id;
-                const isRevealed = isHovered || isTapped;
+        {/* Carousel Native Scroll & Drag Viewport */}
+        <div className="relative select-none">
+          <div
+            ref={scrollRef}
+            onScroll={handleScroll}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUpOrLeave}
+            onMouseLeave={handleMouseUpOrLeave}
+            className="flex gap-4 sm:gap-5 lg:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-3 -my-3 px-1 -mx-1 touch-pan-x cursor-grab active:cursor-grabbing no-scrollbar"
+            style={{
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+            }}
+          >
+            {tripleItems.map((item) => {
+              const isHovered = hoveredCardId === item.cloneKey;
+              const isTapped = activeRevealedId === item.cloneKey;
+              const isRevealed = isHovered || isTapped;
 
-                return (
+              return (
+                <div
+                  key={item.cloneKey}
+                  className="shrink-0 w-[84%] sm:w-[calc(50%-10px)] lg:w-[calc(25%-18px)] snap-start"
+                >
                   <div
-                    key={item.id}
-                    style={{ width: `${100 / total}%` }}
-                    className="shrink-0"
+                    onMouseEnter={() => setHoveredCardId(item.cloneKey)}
+                    onMouseLeave={() => setHoveredCardId(null)}
+                    onClick={() => handleCardClick(item.cloneKey)}
+                    className={`group relative aspect-[3/4] w-full rounded-2xl overflow-hidden cursor-pointer border transition-all duration-500 select-none shadow-md ${
+                      isRevealed
+                        ? 'border-[#22FF00] dark:border-[#22FF00] [html.light_&]:border-[#15803D] shadow-[0_0_28px_rgba(34,255,0,0.22)] [html.light_&]:shadow-[0_10px_25px_-5px_rgba(21,128,61,0.25)]'
+                        : 'border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] hover:border-[#22FF00]/60 dark:hover:border-[#22FF00]/60 [html.light_&]:hover:border-[#15803D]/60'
+                    }`}
                   >
-                    <div
-                      onMouseEnter={() => setHoveredCardId(item.id)}
-                      onMouseLeave={() => setHoveredCardId(null)}
-                      onClick={() => handleCardClick(item.id)}
-                      className={`group relative aspect-[3/4] w-full rounded-2xl overflow-hidden cursor-pointer border transition-all duration-500 select-none shadow-md ${
-                        isRevealed
-                          ? 'border-[#22FF00] dark:border-[#22FF00] [html.light_&]:border-[#15803D] shadow-[0_0_28px_rgba(34,255,0,0.22)] [html.light_&]:shadow-[0_10px_25px_-5px_rgba(21,128,61,0.25)]'
-                          : 'border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] hover:border-[#22FF00]/60 dark:hover:border-[#22FF00]/60 [html.light_&]:hover:border-[#15803D]/60'
-                      }`}
+                    {/* Base State: Portrait with emerald backlight & vignette */}
+                    <div className="absolute inset-0 z-0 overflow-hidden bg-[#0A0D0B] [html.light_&]:bg-[#F1F5F9]">
+                      {/* Subtle radial emerald studio backlight behind subject */}
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(34,255,0,0.18),transparent_68%)] [html.light_&]:bg-[radial-gradient(circle_at_50%_35%,rgba(21,128,61,0.15),transparent_65%)]" />
+
+                      {/* Client Portrait Photo */}
+                      <img
+                        src={item.avatarUrl}
+                        alt={item.name}
+                        className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 opacity-90 pointer-events-none"
+                        loading="lazy"
+                      />
+
+                      {/* Bottom Dark Gradient Vignette for text legibility */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
+                    </div>
+
+                    {/* Active / Revealed State: Signature Rich Emerald Gradient + Grid Surface */}
+                    <motion.div
+                      initial={false}
+                      animate={{ opacity: isRevealed ? 1 : 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-[#1A6B27] via-[#124D1C] to-[#0B3312] dark:from-[#1A6B27] dark:via-[#124D1C] dark:to-[#0B3312] [html.light_&]:from-[#16A34A] [html.light_&]:via-[#15803D] [html.light_&]:to-[#116631]"
                     >
-                      {/* Base State: Portrait with emerald backlight & vignette */}
-                      <div className="absolute inset-0 z-0 overflow-hidden bg-[#0A0D0B] [html.light_&]:bg-[#F1F5F9]">
-                        {/* Subtle radial emerald studio backlight behind subject */}
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(34,255,0,0.18),transparent_68%)] [html.light_&]:bg-[radial-gradient(circle_at_50%_35%,rgba(21,128,61,0.15),transparent_65%)]" />
+                      {/* Architectural grid overlay */}
+                      <div
+                        className="absolute inset-0 opacity-15 pointer-events-none"
+                        style={{
+                          backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px),
+                                            linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)`,
+                          backgroundSize: '24px 24px',
+                        }}
+                      />
 
-                        {/* Client Portrait Photo */}
-                        <img
-                          src={item.avatarUrl}
-                          alt={item.name}
-                          className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 opacity-90"
-                          loading="lazy"
-                        />
+                      {/* Radial green bloom */}
+                      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,255,0,0.2),transparent_70%)]" />
+                    </motion.div>
 
-                        {/* Bottom Dark Gradient Vignette for text legibility */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                    {/* Card Content Layer */}
+                    <div className="relative z-20 w-full h-full p-5 sm:p-6 flex flex-col justify-between pointer-events-none">
+                      {/* Top Area: Status indicator & Name/Role when revealed */}
+                      <div className="flex items-start justify-between gap-2">
+                        <motion.div
+                          animate={{
+                            y: isRevealed ? 0 : 4,
+                            opacity: isRevealed ? 1 : 0,
+                          }}
+                          transition={{ duration: 0.3 }}
+                          className="space-y-0.5"
+                        >
+                          <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight">
+                            {item.name}
+                          </h3>
+                          <p className="text-xs font-medium text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#86EFAC] tracking-tight">
+                            {item.role} &bull; {item.company}
+                          </p>
+                        </motion.div>
+
+                        {/* Decorative Quote Icon in Revealed State */}
+                        <motion.div
+                          animate={{
+                            opacity: isRevealed ? 0.35 : 0,
+                            scale: isRevealed ? 1 : 0.8,
+                          }}
+                          transition={{ duration: 0.25 }}
+                          className="text-white shrink-0"
+                        >
+                          <Quote className="w-6 h-6 rotate-180" />
+                        </motion.div>
                       </div>
 
-                      {/* Active / Revealed State: Signature Rich Emerald Gradient + Grid Surface */}
-                      <motion.div
-                        initial={false}
-                        animate={{ opacity: isRevealed ? 1 : 0 }}
-                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-[#1A6B27] via-[#124D1C] to-[#0B3312] dark:from-[#1A6B27] dark:via-[#124D1C] dark:to-[#0B3312] [html.light_&]:from-[#16A34A] [html.light_&]:via-[#15803D] [html.light_&]:to-[#116631]"
-                      >
-                        {/* Architectural grid overlay */}
-                        <div
-                          className="absolute inset-0 opacity-15 pointer-events-none"
-                          style={{
-                            backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px),
-                                              linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)`,
-                            backgroundSize: '24px 24px',
+                      {/* Bottom Area: Resting Name/Role OR Revealed Full Testimonial */}
+                      <div className="relative">
+                        {/* Resting Name & Role at Bottom-Left */}
+                        <motion.div
+                          animate={{
+                            opacity: isRevealed ? 0 : 1,
+                            y: isRevealed ? 12 : 0,
                           }}
-                        />
+                          transition={{ duration: 0.25 }}
+                          className="space-y-0.5"
+                        >
+                          <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight drop-shadow-sm">
+                            {item.name}
+                          </h3>
+                          <p className="text-xs font-semibold text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#86EFAC] tracking-tight drop-shadow-sm">
+                            {item.role} &bull; {item.company}
+                          </p>
+                        </motion.div>
 
-                        {/* Radial green bloom */}
-                        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,255,0,0.2),transparent_70%)]" />
-                      </motion.div>
-
-                      {/* Card Content Layer */}
-                      <div className="relative z-20 w-full h-full p-5 sm:p-6 flex flex-col justify-between">
-                        {/* Top Area: Status indicator & Name/Role when revealed */}
-                        <div className="flex items-start justify-between gap-2">
-                          <motion.div
-                            animate={{
-                              y: isRevealed ? 0 : 4,
-                              opacity: isRevealed ? 1 : 0,
-                            }}
-                            transition={{ duration: 0.3 }}
-                            className="space-y-0.5"
-                          >
-                            <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight">
-                              {item.name}
-                            </h3>
-                            <p className="text-xs font-medium text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#86EFAC] tracking-tight">
-                              {item.role} &bull; {item.company}
-                            </p>
-                          </motion.div>
-
-                          {/* Decorative Quote Icon in Revealed State */}
-                          <motion.div
-                            animate={{
-                              opacity: isRevealed ? 0.35 : 0,
-                              scale: isRevealed ? 1 : 0.8,
-                            }}
-                            transition={{ duration: 0.25 }}
-                            className="text-white shrink-0"
-                          >
-                            <Quote className="w-6 h-6 rotate-180" />
-                          </motion.div>
-                        </div>
-
-                        {/* Bottom Area: Resting Name/Role OR Revealed Full Testimonial */}
-                        <div className="relative">
-                          {/* Resting Name & Role at Bottom-Left */}
-                          <motion.div
-                            animate={{
-                              opacity: isRevealed ? 0 : 1,
-                              y: isRevealed ? 12 : 0,
-                            }}
-                            transition={{ duration: 0.25 }}
-                            className="space-y-0.5 pointer-events-none"
-                          >
-                            <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight drop-shadow-sm">
-                              {item.name}
-                            </h3>
-                            <p className="text-xs font-semibold text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#86EFAC] tracking-tight drop-shadow-sm">
-                              {item.role} &bull; {item.company}
-                            </p>
-                          </motion.div>
-
-                          {/* Revealed Full Testimonial Quote in Bottom Half */}
-                          <motion.div
-                            animate={{
-                              opacity: isRevealed ? 1 : 0,
-                              y: isRevealed ? 0 : 16,
-                            }}
-                            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                            className={`absolute bottom-0 left-0 right-0 space-y-2 pointer-events-none ${
-                              isRevealed ? 'block' : 'hidden'
-                            }`}
-                          >
-                            <div className="w-8 h-0.5 bg-[#22FF00]/70 dark:bg-[#22FF00]/70 [html.light_&]:bg-white/80 rounded-full mb-2" />
-                            <p className="text-xs sm:text-[13px] leading-relaxed text-white/95 font-normal tracking-normal line-clamp-6">
-                              &ldquo;{item.quote}&rdquo;
-                            </p>
-                          </motion.div>
-                        </div>
+                        {/* Revealed Full Testimonial Quote in Bottom Half */}
+                        <motion.div
+                          animate={{
+                            opacity: isRevealed ? 1 : 0,
+                            y: isRevealed ? 0 : 16,
+                          }}
+                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                          className={`absolute bottom-0 left-0 right-0 space-y-2 ${
+                            isRevealed ? 'block' : 'hidden'
+                          }`}
+                        >
+                          <div className="w-8 h-0.5 bg-[#22FF00]/70 dark:bg-[#22FF00]/70 [html.light_&]:bg-white/80 rounded-full mb-2" />
+                          <p className="text-xs sm:text-[13px] leading-relaxed text-white/95 font-normal tracking-normal line-clamp-6">
+                            &ldquo;{item.quote}&rdquo;
+                          </p>
+                        </motion.div>
                       </div>
                     </div>
                   </div>
-                );
-              })}
-            </motion.div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Carousel Controls: Circular Left/Right Arrows + Centered Horizontal Progress Track */}
-        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 select-none">
-          {/* Centered Horizontal Progress Bar Indicator */}
-          <div className="order-2 sm:order-1 flex items-center gap-3">
-            <span className="text-xs font-mono text-[var(--text-secondary)]">
-              0{startIndex + 1}
-            </span>
-            <div className="w-32 sm:w-44 h-1.5 bg-[#262626] dark:bg-[#262626] [html.light_&]:bg-[#E2E8F0] rounded-full overflow-hidden relative">
-              <motion.div
-                className="h-full bg-[#22FF00] dark:bg-[#22FF00] [html.light_&]:bg-[#15803D] rounded-full"
-                animate={{
-                  width: `${progressPercent}%`,
-                }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </div>
-            <span className="text-xs font-mono text-[var(--text-secondary)]">
-              0{total}
-            </span>
+        {/* Carousel Controls: Horizontal Progress Track (No 01/06 Numbers) + Circular Left/Right Arrows */}
+        <div className="mt-8 sm:mt-10 flex items-center justify-between gap-4 select-none">
+          {/* Centered Horizontal Progress Bar Indicator (Without Numbering) */}
+          <div className="w-32 sm:w-44 h-1.5 bg-[#262626] dark:bg-[#262626] [html.light_&]:bg-[#E2E8F0] rounded-full overflow-hidden relative">
+            <motion.div
+              className="h-full bg-[#22FF00] dark:bg-[#22FF00] [html.light_&]:bg-[#15803D] rounded-full"
+              animate={{
+                width: `${progressPercent}%`,
+              }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            />
           </div>
 
           {/* Left & Right Circular Navigation Buttons */}
-          <div className="order-1 sm:order-2 flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={handlePrev}
