@@ -2,8 +2,12 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { testimonialsData, type TestimonialItem } from '../data/testimonials';
+import { useTheme } from '../context/ThemeContext';
 
 export default function TestimonialsSection() {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+
   const [activeRevealedId, setActiveRevealedId] = useState<string | null>(null);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -188,70 +192,80 @@ export default function TestimonialsSection() {
                     onClick={() => handleCardClick(item.cloneKey)}
                     className={`group relative aspect-[3/4] w-full rounded-2xl overflow-hidden cursor-pointer border transition-all duration-500 select-none shadow-md ${
                       isRevealed
-                        ? 'border-[#22FF00] dark:border-[#22FF00] [html.light_&]:border-[#15803D] shadow-[0_0_28px_rgba(34,255,0,0.22)] [html.light_&]:shadow-[0_12px_30px_-5px_rgba(21,128,61,0.3)]'
-                        : 'border-[#22FF00]/20 dark:border-[#22FF00]/20 [html.light_&]:border-[#15803D]/20 hover:border-[#22FF00]/60 dark:hover:border-[#22FF00]/60 [html.light_&]:hover:border-[#15803D]/60'
+                        ? isDark
+                          ? 'border-[#22FF00] shadow-[0_0_28px_rgba(34,255,0,0.22)]'
+                          : 'border-[#15803D] shadow-[0_12px_30px_-5px_rgba(21,128,61,0.3)]'
+                        : isDark
+                          ? 'border-[#22FF00]/20 hover:border-[#22FF00]/60 bg-[#0D140F]'
+                          : 'border-[#15803D]/20 hover:border-[#15803D]/60 bg-[#DCE7E0]'
                     }`}
                   >
                     {/* Dark Mode Resting State: Seamless Full-Bleed Portrait + Deep Emerald Backlight + Dark Vignette */}
-                    <div className="absolute inset-0 z-0 overflow-hidden bg-[#0D140F] hidden dark:block">
-                      {/* Deep emerald radial studio backlight behind portrait */}
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(34,255,0,0.16)_0%,rgba(11,11,11,0.95)_75%)]" />
+                    {isDark ? (
+                      <div className="absolute inset-0 z-0 overflow-hidden bg-[#0D140F]">
+                        {/* Deep emerald radial studio backlight behind portrait */}
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(34,255,0,0.16)_0%,rgba(11,11,11,0.95)_75%)]" />
 
-                      {/* Client Portrait Photo (Full Bleed, 100% Height) */}
-                      <img
-                        src={item.avatarUrl}
-                        alt={item.name}
-                        className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 opacity-90 pointer-events-none"
-                        loading="lazy"
-                      />
+                        {/* Client Portrait Photo (Full Bleed, 100% Height) */}
+                        <img
+                          src={item.avatarUrl}
+                          alt={item.name}
+                          className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 opacity-90 pointer-events-none"
+                          loading="lazy"
+                        />
 
-                      {/* Smooth dark bottom vignette */}
-                      <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#090D0A] via-[#090D0A]/75 to-transparent pointer-events-none" />
+                        {/* Smooth dark bottom vignette */}
+                        <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#090D0A] via-[#090D0A]/80 to-transparent pointer-events-none" />
 
-                      {/* Dark Mode Resting Typography */}
-                      <div className="absolute bottom-5 left-5 right-5 z-10 pointer-events-none space-y-0.5">
-                        <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight drop-shadow-sm">
-                          {item.name}
-                        </h3>
-                        <p className="text-xs font-medium text-[#22FF00] tracking-tight drop-shadow-sm">
-                          {item.role} &bull; {item.company}
-                        </p>
+                        {/* Dark Mode Resting Typography */}
+                        <div className="absolute bottom-5 left-5 right-5 z-10 pointer-events-none space-y-0.5">
+                          <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight drop-shadow-sm">
+                            {item.name}
+                          </h3>
+                          <p className="text-xs font-medium text-[#22FF00] tracking-tight drop-shadow-sm">
+                            {item.role} &bull; {item.company}
+                          </p>
+                        </div>
                       </div>
-                    </div>
+                    ) : (
+                      /* Light Mode Resting State: Seamless Full-Bleed Portrait + Studio-Sage Radial Backlight + Localized Fade */
+                      <div className="absolute inset-0 z-0 overflow-hidden bg-[#DCE7E0]">
+                        {/* Soft, subtle studio-sage radial backdrop behind portrait */}
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(21,128,61,0.10)_0%,rgba(220,231,224,0.95)_80%)]" />
 
-                    {/* Light Mode Resting State: Seamless Full-Bleed Portrait + Studio-Sage Radial Backlight + Localized Fade (No White Box, No Hard Split) */}
-                    <div className="absolute inset-0 z-0 overflow-hidden bg-[#DCE7E0] dark:hidden">
-                      {/* Soft, subtle studio-sage radial backdrop behind portrait */}
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(21,128,61,0.10)_0%,rgba(220,231,224,0.95)_80%)]" />
+                        {/* Client Portrait Photo (Full Bleed, 100% Height, Crisp & Un-washed) */}
+                        <img
+                          src={item.avatarUrl}
+                          alt={item.name}
+                          className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+                          loading="lazy"
+                        />
 
-                      {/* Client Portrait Photo (Full Bleed, 100% Height, Crisp & Un-washed) */}
-                      <img
-                        src={item.avatarUrl}
-                        alt={item.name}
-                        className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
-                        loading="lazy"
-                      />
+                        {/* Short, localized bottom-only fade that stays strictly below chin/shoulders */}
+                        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#DCE7E0] via-[#DCE7E0]/85 to-transparent pointer-events-none" />
 
-                      {/* Short, localized bottom-only fade that stays strictly below chin/shoulders */}
-                      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#DCE7E0] via-[#DCE7E0]/85 to-transparent pointer-events-none" />
-
-                      {/* Light Mode Resting Typography */}
-                      <div className="absolute bottom-5 left-5 right-5 z-10 pointer-events-none space-y-0.5">
-                        <h3 className="text-base sm:text-lg font-bold text-[#0B0B0B] tracking-tight leading-tight">
-                          {item.name}
-                        </h3>
-                        <p className="text-xs font-semibold text-[#15803D] tracking-tight truncate">
-                          {item.role} &bull; {item.company}
-                        </p>
+                        {/* Light Mode Resting Typography */}
+                        <div className="absolute bottom-5 left-5 right-5 z-10 pointer-events-none space-y-0.5">
+                          <h3 className="text-base sm:text-lg font-bold text-[#0B0B0B] tracking-tight leading-tight">
+                            {item.name}
+                          </h3>
+                          <p className="text-xs font-semibold text-[#15803D] tracking-tight truncate">
+                            {item.role} &bull; {item.company}
+                          </p>
+                        </div>
                       </div>
-                    </div>
+                    )}
 
                     {/* Active / Revealed State: Rich Forest/Studio Emerald Gradient + Grid Surface (Dark Mode & Light Mode) */}
                     <motion.div
                       initial={false}
                       animate={{ opacity: isRevealed ? 1 : 0 }}
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-[#1A6B27] via-[#124D1C] to-[#0B3312] dark:from-[#1A6B27] dark:via-[#124D1C] dark:to-[#0B3312] [html.light_&]:from-[#16A34A] [html.light_&]:via-[#15803D] [html.light_&]:to-[#116631]"
+                      className={`absolute inset-0 z-10 pointer-events-none bg-gradient-to-b ${
+                        isDark
+                          ? 'from-[#1A6B27] via-[#124D1C] to-[#0B3312]'
+                          : 'from-[#16A34A] via-[#15803D] to-[#116631]'
+                      }`}
                     >
                       {/* Architectural grid overlay */}
                       <div
