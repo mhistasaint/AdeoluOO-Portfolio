@@ -193,20 +193,20 @@ export default function TestimonialsSection() {
                     }`}
                   >
                     {/* Base State: Portrait with emerald backlight & vignette */}
-                    <div className="absolute inset-0 z-0 overflow-hidden bg-[#0A0D0B] [html.light_&]:bg-[#F1F5F9]">
+                    <div className="absolute inset-0 z-0 overflow-hidden bg-[#0A0D0B] [html.light_&]:bg-gradient-to-b [html.light_&]:from-[#EEF2F6] [html.light_&]:via-[#F8FAFC] [html.light_&]:to-[#FFFFFF]">
                       {/* Subtle radial emerald studio backlight behind subject */}
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(34,255,0,0.18),transparent_68%)] [html.light_&]:bg-[radial-gradient(circle_at_50%_35%,rgba(21,128,61,0.15),transparent_65%)]" />
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(34,255,0,0.18),transparent_68%)] [html.light_&]:bg-[radial-gradient(circle_at_50%_30%,rgba(21,128,61,0.12),transparent_60%)]" />
 
                       {/* Client Portrait Photo */}
                       <img
                         src={item.avatarUrl}
                         alt={item.name}
-                        className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 opacity-90 pointer-events-none"
+                        className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 opacity-90 [html.light_&]:opacity-85 pointer-events-none"
                         loading="lazy"
                       />
 
-                      {/* Bottom Dark Gradient Vignette for text legibility */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
+                      {/* Bottom Gradient Fade for text legibility: Pure dark obsidian vignette in Dark Mode, crisp white/frosted fade in Light Mode */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent [html.light_&]:from-white [html.light_&]:via-white/95 [html.light_&]:to-transparent pointer-events-none" />
                     </div>
 
                     {/* Active / Revealed State: Signature Rich Emerald Gradient + Grid Surface */}
@@ -214,11 +214,11 @@ export default function TestimonialsSection() {
                       initial={false}
                       animate={{ opacity: isRevealed ? 1 : 0 }}
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-[#1A6B27] via-[#124D1C] to-[#0B3312] dark:from-[#1A6B27] dark:via-[#124D1C] dark:to-[#0B3312] [html.light_&]:from-[#16A34A] [html.light_&]:via-[#15803D] [html.light_&]:to-[#116631]"
+                      className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-b from-[#1A6B27] via-[#124D1C] to-[#0B3312] dark:from-[#1A6B27] dark:via-[#124D1C] dark:to-[#0B3312] [html.light_&]:from-[#DCFCE7] [html.light_&]:via-[#ECFDF5] [html.light_&]:to-[#FFFFFF]"
                     >
                       {/* Architectural grid overlay */}
                       <div
-                        className="absolute inset-0 opacity-15 pointer-events-none"
+                        className="absolute inset-0 opacity-15 [html.light_&]:opacity-10 pointer-events-none"
                         style={{
                           backgroundImage: `linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px),
                                             linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)`,
@@ -227,11 +227,11 @@ export default function TestimonialsSection() {
                       />
 
                       {/* Radial green bloom */}
-                      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,255,0,0.2),transparent_70%)]" />
+                      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(34,255,0,0.2),transparent_70%)] [html.light_&]:bg-[radial-gradient(ellipse_at_top,rgba(21,128,61,0.15),transparent_70%)]" />
                     </motion.div>
 
                     {/* Card Content Layer */}
-                    <div className="relative z-20 w-full h-full p-5 sm:p-6 flex flex-col justify-between pointer-events-none">
+                    <div className="relative z-20 w-full h-full p-4 sm:p-5 flex flex-col justify-between pointer-events-none">
                       {/* Top Area: Status indicator & Name/Role when revealed */}
                       <div className="flex items-start justify-between gap-2">
                         <motion.div
@@ -242,10 +242,10 @@ export default function TestimonialsSection() {
                           transition={{ duration: 0.3 }}
                           className="space-y-0.5"
                         >
-                          <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight">
+                          <h3 className="text-sm sm:text-base font-bold text-white dark:text-white [html.light_&]:text-[#0B0B0B] tracking-tight leading-tight">
                             {item.name}
                           </h3>
-                          <p className="text-xs font-medium text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#86EFAC] tracking-tight">
+                          <p className="text-[11px] sm:text-xs font-medium text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#15803D] tracking-tight">
                             {item.role} &bull; {item.company}
                           </p>
                         </motion.div>
@@ -257,9 +257,9 @@ export default function TestimonialsSection() {
                             scale: isRevealed ? 1 : 0.8,
                           }}
                           transition={{ duration: 0.25 }}
-                          className="text-white shrink-0"
+                          className="text-white dark:text-white [html.light_&]:text-[#15803D] shrink-0"
                         >
-                          <Quote className="w-6 h-6 rotate-180" />
+                          <Quote className="w-5 h-5 sm:w-6 sm:h-6 rotate-180" />
                         </motion.div>
                       </div>
 
@@ -274,27 +274,27 @@ export default function TestimonialsSection() {
                           transition={{ duration: 0.25 }}
                           className="space-y-0.5"
                         >
-                          <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight drop-shadow-sm">
+                          <h3 className="text-base sm:text-lg font-bold text-white dark:text-white [html.light_&]:text-[#0B0B0B] tracking-tight leading-tight drop-shadow-sm [html.light_&]:drop-shadow-none">
                             {item.name}
                           </h3>
-                          <p className="text-xs font-semibold text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#86EFAC] tracking-tight drop-shadow-sm">
+                          <p className="text-xs font-semibold text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#15803D] tracking-tight drop-shadow-sm [html.light_&]:drop-shadow-none">
                             {item.role} &bull; {item.company}
                           </p>
                         </motion.div>
 
-                        {/* Revealed Full Testimonial Quote in Bottom Half */}
+                        {/* Revealed Full Testimonial Quote in Bottom Half (Never Truncated) */}
                         <motion.div
                           animate={{
                             opacity: isRevealed ? 1 : 0,
                             y: isRevealed ? 0 : 16,
                           }}
                           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                          className={`absolute bottom-0 left-0 right-0 space-y-2 ${
+                          className={`absolute bottom-0 left-0 right-0 space-y-1.5 ${
                             isRevealed ? 'block' : 'hidden'
                           }`}
                         >
-                          <div className="w-8 h-0.5 bg-[#22FF00]/70 dark:bg-[#22FF00]/70 [html.light_&]:bg-white/80 rounded-full mb-2" />
-                          <p className="text-xs sm:text-[13px] leading-relaxed text-white/95 font-normal tracking-normal line-clamp-6">
+                          <div className="w-7 h-0.5 bg-[#22FF00]/70 dark:bg-[#22FF00]/70 [html.light_&]:bg-[#15803D] rounded-full mb-1.5" />
+                          <p className="text-[11px] sm:text-xs leading-relaxed text-white/95 dark:text-white/95 [html.light_&]:text-[#1F2937] font-normal tracking-normal">
                             &ldquo;{item.quote}&rdquo;
                           </p>
                         </motion.div>
