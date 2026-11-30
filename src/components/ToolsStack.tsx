@@ -73,9 +73,19 @@ const tools: ToolItem[] = [
   {
     name: 'Google AI Studio',
     icon: () => (
-      <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
-        {/* Google AI Studio dual-teardrop S mark: top wedge tapering right, bottom wedge tapering left */}
-        <path d="M12 2.2C8.2 2.2 4.5 4.8 4.5 9c0 3.6 2.8 5.8 7.5 7.2 3.6 1.1 5.5 2.4 5.5 4.6 0 2.2-2.1 3.4-4.8 3.4-3.5 0-5.8-1.8-6.2-4.5l-3.3.6C4 24.2 7.5 26.2 12.7 26.2c4.8 0 8.8-2.6 8.8-6.9 0-4.1-3.3-6.1-8-7.5-3.4-1-5-2.2-5-4.3 0-1.9 1.8-3.3 4.5-3.3 2.8 0 4.8 1.4 5.3 3.6l3.2-.8C20.6 3.6 17 2.2 12 2.2z" />
+      <svg className="w-full h-full" viewBox="0 0 24 24" fill="none">
+        {/* Rounded-corner square outline with open top-right corner */}
+        <path
+          d="M13.5 3H6.5A3.5 3.5 0 0 0 3 6.5v11A3.5 3.5 0 0 0 6.5 21h11a3.5 3.5 0 0 0 3.5-3.5v-7"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        {/* Crisp four-point Gemini sparkle star positioned directly in the open top-right gap */}
+        <path
+          d="M18.5 2.5c.2 2.3 1.8 3.9 4.1 4.1-2.3.2-3.9 1.8-4.1 4.1-.2-2.3-1.8-3.9-4.1-4.1 2.3-.2 3.9-1.8 4.1-4.1z"
+          fill="currentColor"
+        />
       </svg>
     ),
   },
