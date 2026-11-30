@@ -69,14 +69,14 @@ export default function ServicesSection() {
 
       {/* Main Container: 90°-Rotated Left Label + Cards */}
       <div className="flex flex-col lg:flex-row items-stretch gap-3 sm:gap-5 lg:gap-6 xl:gap-8">
-        {/* Desktop 90° Rotated SERVICES Display Heading (Natural geometric display, not stretched) */}
+        {/* Desktop 90° Rotated SERVICES Display Heading (Exact 460px span from top edge to bottom edge, clean unwarped) */}
         <div className="hidden lg:flex items-center justify-center shrink-0 w-16 xl:w-20 h-[460px] select-none">
           <div
             style={{
               writingMode: 'vertical-rl',
               transform: 'rotate(180deg)',
             }}
-            className="text-4xl xl:text-5xl font-black uppercase tracking-[0.18em] leading-none text-[#22FF00]/[0.22] dark:text-[#22FF00]/[0.22] [html.light_&]:text-[#15803D]/25 select-none"
+            className="font-['Bebas_Neue',sans-serif] uppercase tracking-[0.22em] text-[54px] xl:text-[60px] leading-none whitespace-nowrap text-[#22FF00]/[0.22] dark:text-[#22FF00]/[0.22] [html.light_&]:text-[#15803D]/25 select-none"
           >
             SERVICES
           </div>
@@ -106,7 +106,7 @@ export default function ServicesSection() {
                   isExpanded
                     ? 'border-[#22FF00] dark:border-[#22FF00] [html.light_&]:border-[#15803D] shadow-[0_0_30px_rgba(34,255,0,0.18)] dark:shadow-[0_0_30px_rgba(34,255,0,0.18)] [html.light_&]:shadow-[0_10px_25px_-5px_rgba(21,128,61,0.2)]'
                     : 'border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35 hover:border-[#22FF00]/60 dark:hover:border-[#22FF00]/60 [html.light_&]:hover:border-[#15803D]/60'
-                } bg-gradient-to-b from-[#112B18] via-[#0C1F11] to-[#0A140D] dark:from-[#112B18] dark:via-[#0C1F11] dark:to-[#0A140D] [html.light_&]:from-[#DCFCE7] [html.light_&]:via-[#E8F8EE] [html.light_&]:to-[#F2FBF5]`}
+                } bg-gradient-to-b from-[#112B18] via-[#0C1F11] to-[#0A140D] dark:from-[#112B18] dark:via-[#0C1F11] dark:to-[#0A140D] [html.light_&]:bg-[#E3F5E9]`}
               >
                 {/* Collapsed Vertical State (Visible when not expanded) */}
                 <AnimatePresence>
@@ -117,15 +117,16 @@ export default function ServicesSection() {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.25 }}
-                      className="relative z-10 w-full h-full flex flex-col justify-between p-4 xl:p-5 select-none"
+                      className="relative z-10 w-full h-full flex flex-col items-center justify-center select-none"
                     >
-                      {/* Top Row: Subtle status dot */}
-                      <div className="flex items-center justify-between w-full">
-                        <div className="w-2 h-2 rounded-full bg-[#22FF00] dark:bg-[#22FF00] [html.light_&]:bg-[#15803D] opacity-75 shadow-[0_0_8px_rgba(34,255,0,0.6)] [html.light_&]:shadow-none" />
+                      {/* Top-Left Pinned Status Dot */}
+                      <div className="absolute top-5 left-5 pointer-events-none">
+                        <div className="w-2 h-2 rounded-full bg-[#22FF00] dark:bg-[#22FF00] [html.light_&]:bg-[#15803D] opacity-80 shadow-[0_0_8px_rgba(34,255,0,0.6)] [html.light_&]:shadow-none" />
                       </div>
 
-                      {/* Upper Half: Centered Custom Vector Emblem with glowing polygon accent */}
-                      <div className="flex-1 flex items-center justify-center pt-2 pb-4">
+                      {/* Dead-Center Column: Centered Diamond Emblem + Centered Rotated Service Title */}
+                      <div className="flex flex-col items-center justify-center gap-6">
+                        {/* Centered Diamond Emblem with subtle accent backdrop */}
                         <div className="relative w-20 h-20 flex items-center justify-center">
                           {/* Subtle glowing polygon/grid backdrop accent */}
                           <div className="absolute inset-0 rounded-xl bg-[#22FF00]/5 dark:bg-[#22FF00]/5 [html.light_&]:bg-[#15803D]/10 border border-[#22FF00]/20 dark:border-[#22FF00]/20 [html.light_&]:border-[#15803D]/25 rotate-45 transition-transform duration-500 group-hover:rotate-90 group-hover:scale-105" />
@@ -185,24 +186,24 @@ export default function ServicesSection() {
                             </svg>
                           )}
                         </div>
-                      </div>
 
-                      {/* Lower Half: Rotated Service Title */}
-                      <div className="flex-1 flex flex-col justify-end items-start pb-2">
+                        {/* Dead-Center Rotated Service Title */}
                         <div
                           style={{
                             writingMode: 'vertical-rl',
                             transform: 'rotate(180deg)',
                           }}
-                          className="text-lg xl:text-xl font-bold tracking-[-0.02em] text-white dark:text-white [html.light_&]:text-[#0B0B0B] pl-0.5 leading-none"
+                          className="text-lg xl:text-xl font-bold tracking-[-0.02em] text-white dark:text-white [html.light_&]:text-[#0B0B0B] leading-none select-none"
                         >
                           {service.title}
                         </div>
                       </div>
 
-                      {/* Bottom-left diagonal arrow badge */}
-                      <div className="flex items-center justify-center w-7 h-7 rounded-full bg-black/20 dark:bg-black/35 [html.light_&]:bg-[#15803D]/15 border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#15803D] group-hover:scale-110 transition-transform">
-                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      {/* Bottom-Left Pinned Diagonal Arrow Badge */}
+                      <div className="absolute bottom-5 left-5 pointer-events-none">
+                        <div className="flex items-center justify-center w-7 h-7 rounded-full bg-black/20 dark:bg-black/35 [html.light_&]:bg-[#15803D]/15 border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#15803D] group-hover:scale-110 transition-transform">
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </div>
                       </div>
                     </motion.div>
                   )}

@@ -76,7 +76,7 @@ html.light {
   --accent-glow: rgba(21, 128, 61, 0.2);
 
   /* Service Card Solid Plain Sage-Green Tokens (Light Mode) */
-  --card-service-bg: #DCFCE7;
+  --card-service-bg: #E3F5E9;
   --card-service-border: rgba(21, 128, 61, 0.30);
   --card-service-border-hover: rgba(21, 128, 61, 0.60);
   --card-service-border-active: #15803D;
