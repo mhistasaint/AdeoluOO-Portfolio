@@ -117,73 +117,70 @@ export default function ServicesSection() {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.25 }}
-                      className="relative z-10 w-full h-full flex flex-col items-center justify-center select-none"
+                      className="relative z-10 w-full h-full select-none"
                     >
                       {/* Top-Left Pinned Status Dot */}
                       <div className="absolute top-5 left-5 pointer-events-none">
                         <div className="w-2.5 h-2.5 rounded-full bg-[#22FF00] shadow-[0_0_10px_rgba(34,255,0,0.8)]" />
                       </div>
 
-                      {/* Dead-Center Column: Centered Circular Double-Ring Badge + Centered Rotated Service Title */}
-                      <div className="flex flex-col items-center justify-center gap-7">
-                        {/* Circular Double-Ring Badge framing each service icon */}
-                        <div className="relative w-[76px] h-[76px] flex items-center justify-center">
-                          {/* Outer Circular Ring */}
-                          <div className="absolute inset-0 rounded-full border border-[#22FF00]/50 dark:border-[#22FF00]/50 [html.light_&]:border-white/50" />
-                          {/* Inner Circular Glow Ring */}
-                          <div className="absolute inset-1.5 rounded-full border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-white/30 bg-[#22FF00]/5 dark:bg-[#22FF00]/5 [html.light_&]:bg-white/10" />
+                      {/* Decoupled Fixed Top Position: Circular Double-Ring Badge sitting at the exact same Y coordinate */}
+                      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-20 h-20 flex items-center justify-center">
+                        {/* Outer Circular Ring */}
+                        <div className="absolute inset-0 rounded-full border border-[#22FF00]/50 dark:border-[#22FF00]/50 [html.light_&]:border-white/50" />
+                        {/* Inner Circular Glow Ring */}
+                        <div className="absolute inset-1.5 rounded-full border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-white/30 bg-[#22FF00]/5 dark:bg-[#22FF00]/5 [html.light_&]:bg-white/10" />
 
-                          {/* Graphic Design Icon */}
-                          {service.id === 'graphic-design' && (
-                            <svg viewBox="0 0 40 40" className="relative z-10 w-8 h-8 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
-                              <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
-                              <path d="M20 9 L27 18 L22 27 L18 27 L13 18 Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-                              <line x1="20" y1="9" x2="20" y2="20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                              <circle cx="20" cy="21" r="1.5" fill="currentColor" />
-                            </svg>
-                          )}
+                        {/* Graphic Design Icon */}
+                        {service.id === 'graphic-design' && (
+                          <svg viewBox="0 0 40 40" className="relative z-10 w-8 h-8 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
+                            <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
+                            <path d="M20 9 L27 18 L22 27 L18 27 L13 18 Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                            <line x1="20" y1="9" x2="20" y2="20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                            <circle cx="20" cy="21" r="1.5" fill="currentColor" />
+                          </svg>
+                        )}
 
-                          {/* Logo Design: Hexagon/Polygon + Geometric Monogram A */}
-                          {service.id === 'logo-design' && (
-                            <svg viewBox="0 0 40 40" className="relative z-10 w-9 h-9 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
-                              <polygon points="20,6 32,13 32,27 20,34 8,27 8,13" fill="none" stroke="currentColor" strokeWidth="1.4" />
-                              <path d="M13 26 L20 11 L27 26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                              <line x1="16" y1="21" x2="24" y2="21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                              <circle cx="20" cy="17" r="1.5" fill="currentColor" />
-                            </svg>
-                          )}
+                        {/* Logo Design: Hexagon/Polygon + Geometric Monogram A */}
+                        {service.id === 'logo-design' && (
+                          <svg viewBox="0 0 40 40" className="relative z-10 w-9 h-9 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
+                            <polygon points="20,6 32,13 32,27 20,34 8,27 8,13" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                            <path d="M13 26 L20 11 L27 26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                            <line x1="16" y1="21" x2="24" y2="21" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                            <circle cx="20" cy="17" r="1.5" fill="currentColor" />
+                          </svg>
+                        )}
 
-                          {/* Website Design: Browser wireframe with </> code */}
-                          {service.id === 'website-design' && (
-                            <svg viewBox="0 0 40 40" className="relative z-10 w-8 h-8 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
-                              <rect x="8" y="10" width="24" height="20" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                              <line x1="8" y1="16" x2="32" y2="16" stroke="currentColor" strokeWidth="1" opacity="0.5" />
-                              <path d="M15 21 L12 23.5 L15 26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                              <path d="M25 21 L28 23.5 L25 26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                              <line x1="21.5" y1="19.5" x2="18.5" y2="27.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                            </svg>
-                          )}
+                        {/* Website Design: Browser wireframe with </> code */}
+                        {service.id === 'website-design' && (
+                          <svg viewBox="0 0 40 40" className="relative z-10 w-8 h-8 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
+                            <rect x="8" y="10" width="24" height="20" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                            <line x1="8" y1="16" x2="32" y2="16" stroke="currentColor" strokeWidth="1" opacity="0.5" />
+                            <path d="M15 21 L12 23.5 L15 26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                            <path d="M25 21 L28 23.5 L25 26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                            <line x1="21.5" y1="19.5" x2="18.5" y2="27.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                          </svg>
+                        )}
 
-                          {/* Branding: Compass / Star Identity Mark */}
-                          {service.id === 'branding' && (
-                            <svg viewBox="0 0 40 40" className="relative z-10 w-8 h-8 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
-                              <circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
-                              <polygon points="20,10 23,17 30,20 23,23 20,30 17,23 10,20 17,17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-                              <circle cx="20" cy="20" r="2.5" fill="currentColor" />
-                            </svg>
-                          )}
-                        </div>
+                        {/* Branding: Compass / Star Identity Mark */}
+                        {service.id === 'branding' && (
+                          <svg viewBox="0 0 40 40" className="relative z-10 w-8 h-8 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
+                            <circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
+                            <polygon points="20,10 23,17 30,20 23,23 20,30 17,23 10,20 17,17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                            <circle cx="20" cy="20" r="2.5" fill="currentColor" />
+                          </svg>
+                        )}
+                      </div>
 
-                        {/* Dead-Center Rotated Service Title */}
-                        <div
-                          style={{
-                            writingMode: 'vertical-rl',
-                            transform: 'rotate(180deg)',
-                          }}
-                          className="text-lg xl:text-xl font-bold tracking-[-0.02em] text-white leading-none select-none"
-                        >
-                          {service.title}
-                        </div>
+                      {/* Rotated Vertical Service Title Cleanly Positioned Below in Lower Half */}
+                      <div
+                        style={{
+                          writingMode: 'vertical-rl',
+                          transform: 'rotate(180deg)',
+                        }}
+                        className="absolute bottom-14 left-1/2 -translate-x-1/2 text-lg xl:text-xl font-bold tracking-[-0.02em] text-white leading-none select-none"
+                      >
+                        {service.title}
                       </div>
 
                       {/* Bottom-Left Pinned Diagonal Arrow Badge */}
@@ -252,7 +249,7 @@ export default function ServicesSection() {
         </div>
 
         {/* Mobile & Tablet Interactive Cards (< 1024px) */}
-        <div className="lg:hidden flex flex-col gap-2.5 sm:gap-3.5 w-full">
+        <div className="lg:hidden flex flex-col gap-3 w-full">
           {services.map((service) => {
             const isExpanded = mobileExpandedId === service.id;
 
@@ -260,26 +257,58 @@ export default function ServicesSection() {
               <div
                 key={service.id}
                 onClick={() => setMobileExpandedId(isExpanded ? '' : service.id)}
-                className={`rounded-xl sm:rounded-2xl border transition-all duration-300 overflow-hidden cursor-pointer ${
+                className={`relative rounded-2xl border transition-all duration-300 overflow-hidden cursor-pointer select-none ${
                   isExpanded
-                    ? 'border-[#22FF00] dark:border-[#22FF00] [html.light_&]:border-[#15803D] shadow-[0_0_20px_rgba(34,255,0,0.15)] dark:shadow-[0_0_20px_rgba(34,255,0,0.15)] [html.light_&]:shadow-[0_10px_25px_-5px_rgba(21,128,61,0.2)]'
-                    : 'border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35'
-                } bg-gradient-to-b from-[#112B18] via-[#0C1F11] to-[#0A140D] dark:from-[#112B18] dark:via-[#0C1F11] dark:to-[#0A140D] [html.light_&]:from-[#DCFCE7] [html.light_&]:via-[#E8F8EE] [html.light_&]:to-[#F2FBF5]`}
+                    ? 'border-[#22FF00] dark:border-[#22FF00] [html.light_&]:border-[#15803D] shadow-[0_0_24px_rgba(34,255,0,0.2)] dark:shadow-[0_0_24px_rgba(34,255,0,0.2)] [html.light_&]:shadow-[0_10px_25px_-5px_rgba(21,128,61,0.2)] bg-[#0C1F11] dark:bg-[#0C1F11] [html.light_&]:bg-[#DCFCE7]'
+                    : 'border-[#22FF00]/45 dark:border-[#22FF00]/45 [html.light_&]:border-[#15803D] bg-gradient-to-r from-[#1A6B27] via-[#124D1C] to-[#0B3312] dark:from-[#1A6B27] dark:via-[#124D1C] dark:to-[#0B3312] [html.light_&]:from-[#16A34A] [html.light_&]:via-[#15803D] [html.light_&]:to-[#116631]'
+                }`}
               >
-                {/* Header Row (Always visible) */}
-                <div className="p-3.5 sm:p-5 flex items-center justify-between">
-                  <h3 className="text-base sm:text-xl font-bold tracking-[-0.02em] text-white dark:text-white [html.light_&]:text-[#0B0B0B]">
-                    {service.title}
-                  </h3>
+                {/* Header Row (Always visible with circular double-ring emblem & title) */}
+                <div className="p-3.5 sm:p-4 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    {/* Double-Ring Circular Emblem Badge */}
+                    <div className="relative w-11 h-11 rounded-full flex items-center justify-center shrink-0">
+                      <div className="absolute inset-0 rounded-full border border-[#22FF00]/50 dark:border-[#22FF00]/50 [html.light_&]:border-white/50" />
+                      <div className="absolute inset-1 rounded-full border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-white/30 bg-[#22FF00]/10 dark:bg-[#22FF00]/10 [html.light_&]:bg-white/10" />
 
+                      {service.id === 'graphic-design' && (
+                        <svg viewBox="0 0 40 40" className="relative z-10 w-5 h-5 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
+                          <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
+                          <path d="M20 9 L27 18 L22 27 L18 27 L13 18 Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                          <line x1="20" y1="9" x2="20" y2="20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                        </svg>
+                      )}
+                      {service.id === 'logo-design' && (
+                        <svg viewBox="0 0 40 40" className="relative z-10 w-5 h-5 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
+                          <polygon points="20,6 32,13 32,27 20,34 8,27 8,13" fill="none" stroke="currentColor" strokeWidth="1.4" />
+                          <path d="M13 26 L20 11 L27 26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      )}
+                      {service.id === 'website-design' && (
+                        <svg viewBox="0 0 40 40" className="relative z-10 w-5 h-5 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
+                          <rect x="8" y="10" width="24" height="20" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                          <path d="M15 21 L12 23.5 L15 26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                          <path d="M25 21 L28 23.5 L25 26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                        </svg>
+                      )}
+                      {service.id === 'branding' && (
+                        <svg viewBox="0 0 40 40" className="relative z-10 w-5 h-5 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-white">
+                          <circle cx="20" cy="20" r="13" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" opacity="0.6" />
+                          <polygon points="20,10 23,17 30,20 23,23 20,30 17,23 10,20 17,17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                        </svg>
+                      )}
+                    </div>
+
+                    <h3 className="text-base sm:text-lg font-bold tracking-tight text-white dark:text-white [html.light_&]:text-white truncate">
+                      {service.title}
+                    </h3>
+                  </div>
+
+                  {/* Right side: Arrow Badge */}
                   <div className="flex items-center gap-2">
-                    <span
-                      className={`text-xs font-mono transition-transform duration-300 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#15803D] ${
-                        isExpanded ? 'rotate-90' : ''
-                      }`}
-                    >
-                      →
-                    </span>
+                    <div className="flex items-center justify-center w-7 h-7 rounded-full bg-black/35 border border-[#22FF00]/40 text-[#22FF00] [html.light_&]:border-white/50 [html.light_&]:text-white shrink-0">
+                      <ArrowUpRight className={`w-3.5 h-3.5 transition-transform duration-300 ${isExpanded ? 'rotate-90' : ''}`} />
+                    </div>
                   </div>
                 </div>
 
@@ -291,10 +320,10 @@ export default function ServicesSection() {
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="px-3.5 pb-4 sm:px-5 sm:pb-5 space-y-2.5 sm:space-y-3.5 border-t border-[#22FF00]/25 dark:border-[#22FF00]/25 [html.light_&]:border-[#15803D]/25 pt-3"
+                      className="px-3.5 pb-4 sm:px-5 sm:pb-5 space-y-3 border-t border-[#22FF00]/25 dark:border-[#22FF00]/25 [html.light_&]:border-[#15803D]/25 pt-3"
                     >
                       {/* Visual Preview */}
-                      <div className="w-full h-32 sm:h-44 rounded-lg sm:rounded-xl overflow-hidden border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35 bg-[var(--bg-primary)]">
+                      <div className="w-full h-36 sm:h-48 rounded-xl overflow-hidden border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35 bg-[var(--bg-primary)]">
                         <img
                           src={service.illustration}
                           alt={service.title}
