@@ -197,7 +197,7 @@ export default function TestimonialsSection() {
                           : 'border-[#15803D] shadow-[0_12px_30px_-5px_rgba(21,128,61,0.3)]'
                         : isDark
                           ? 'border-[#22FF00]/20 hover:border-[#22FF00]/60 bg-[#0D140F]'
-                          : 'border-[#15803D]/20 hover:border-[#15803D]/60 bg-[#DCE7E0]'
+                          : 'border-[#E2E8F0] hover:border-[#15803D]/60 bg-white shadow-sm'
                     }`}
                   >
                     {/* Dark Mode Resting State: Seamless Full-Bleed Portrait + Deep Emerald Backlight + Dark Vignette */}
@@ -228,11 +228,8 @@ export default function TestimonialsSection() {
                         </div>
                       </div>
                     ) : (
-                      /* Light Mode Resting State: Seamless Full-Bleed Portrait + Studio-Sage Radial Backlight + Localized Fade */
-                      <div className="absolute inset-0 z-0 overflow-hidden bg-[#DCE7E0]">
-                        {/* Soft, subtle studio-sage radial backdrop behind portrait */}
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(21,128,61,0.10)_0%,rgba(220,231,224,0.95)_80%)]" />
-
+                      /* Light Mode Resting State: Seamless Full-Bleed Portrait + Pure White Base + Localized Fade */
+                      <div className="absolute inset-0 z-0 overflow-hidden bg-white">
                         {/* Client Portrait Photo (Full Bleed, 100% Height, Crisp & Un-washed) */}
                         <img
                           src={item.avatarUrl}
@@ -242,7 +239,7 @@ export default function TestimonialsSection() {
                         />
 
                         {/* Short, localized bottom-only fade that stays strictly below chin/shoulders */}
-                        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#DCE7E0] via-[#DCE7E0]/85 to-transparent pointer-events-none" />
+                        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-white via-white/90 to-transparent pointer-events-none" />
 
                         {/* Light Mode Resting Typography */}
                         <div className="absolute bottom-5 left-5 right-5 z-10 pointer-events-none space-y-0.5">
