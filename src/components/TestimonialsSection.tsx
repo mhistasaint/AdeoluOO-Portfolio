@@ -189,15 +189,15 @@ export default function TestimonialsSection() {
                     className={`group relative aspect-[3/4] w-full rounded-2xl overflow-hidden cursor-pointer border transition-all duration-500 select-none shadow-md ${
                       isRevealed
                         ? 'border-[#22FF00] dark:border-[#22FF00] [html.light_&]:border-[#15803D] shadow-[0_0_28px_rgba(34,255,0,0.22)] [html.light_&]:shadow-[0_12px_30px_-5px_rgba(21,128,61,0.3)]'
-                        : 'border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] hover:border-[#22FF00]/60 dark:hover:border-[#22FF00]/60 [html.light_&]:hover:border-[#15803D]/60'
+                        : 'border-[#22FF00]/20 dark:border-[#22FF00]/20 [html.light_&]:border-[#15803D]/20 hover:border-[#22FF00]/60 dark:hover:border-[#22FF00]/60 [html.light_&]:hover:border-[#15803D]/60'
                     }`}
                   >
-                    {/* Dark Mode Resting State: Full-bleed portrait with studio backlight & dark vignette */}
-                    <div className="absolute inset-0 z-0 overflow-hidden bg-[#0A0D0B] hidden dark:block">
-                      {/* Subtle radial emerald studio backlight behind subject */}
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(34,255,0,0.18),transparent_68%)]" />
+                    {/* Dark Mode Resting State: Seamless Full-Bleed Portrait + Deep Emerald Backlight + Dark Vignette */}
+                    <div className="absolute inset-0 z-0 overflow-hidden bg-[#0D140F] hidden dark:block">
+                      {/* Deep emerald radial studio backlight behind portrait */}
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(34,255,0,0.16)_0%,rgba(11,11,11,0.95)_75%)]" />
 
-                      {/* Client Portrait Photo */}
+                      {/* Client Portrait Photo (Full Bleed, 100% Height) */}
                       <img
                         src={item.avatarUrl}
                         alt={item.name}
@@ -205,38 +205,42 @@ export default function TestimonialsSection() {
                         loading="lazy"
                       />
 
-                      {/* Bottom Dark Gradient Vignette for text legibility in Dark Mode */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
+                      {/* Smooth dark bottom vignette */}
+                      <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#090D0A] via-[#090D0A]/75 to-transparent pointer-events-none" />
 
-                      {/* Dark Mode Resting Name & Role at Bottom-Left */}
+                      {/* Dark Mode Resting Typography */}
                       <div className="absolute bottom-5 left-5 right-5 z-10 pointer-events-none space-y-0.5">
                         <h3 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight drop-shadow-sm">
                           {item.name}
                         </h3>
-                        <p className="text-xs font-semibold text-[#22FF00] tracking-tight drop-shadow-sm">
+                        <p className="text-xs font-medium text-[#22FF00] tracking-tight drop-shadow-sm">
                           {item.role} &bull; {item.company}
                         </p>
                       </div>
                     </div>
 
-                    {/* Light Mode Resting State: Two crisp distinct zones (Top 100% crisp portrait + Bottom solid white nameplate) */}
-                    <div className="absolute inset-0 z-0 overflow-hidden flex flex-col bg-[#E8EEF2] dark:hidden">
-                      {/* Top Portrait Area (100% clarity, zero white fog covering face or chest) */}
-                      <div className="flex-1 relative overflow-hidden bg-[#E5E9EC]">
-                        <img
-                          src={item.avatarUrl}
-                          alt={item.name}
-                          className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
-                          loading="lazy"
-                        />
-                      </div>
+                    {/* Light Mode Resting State: Seamless Full-Bleed Portrait + Studio-Sage Radial Backlight + Localized Fade (No White Box, No Hard Split) */}
+                    <div className="absolute inset-0 z-0 overflow-hidden bg-[#DCE7E0] dark:hidden">
+                      {/* Soft, subtle studio-sage radial backdrop behind portrait */}
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(21,128,61,0.10)_0%,rgba(220,231,224,0.95)_80%)]" />
 
-                      {/* Bottom Solid Light Nameplate Bar */}
-                      <div className="bg-white px-5 py-4 border-t border-[#E2E8F0] shrink-0 pointer-events-none space-y-0.5">
-                        <h3 className="text-sm sm:text-base font-bold text-[#0B0B0B] tracking-tight leading-tight">
+                      {/* Client Portrait Photo (Full Bleed, 100% Height, Crisp & Un-washed) */}
+                      <img
+                        src={item.avatarUrl}
+                        alt={item.name}
+                        className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+                        loading="lazy"
+                      />
+
+                      {/* Short, localized bottom-only fade that stays strictly below chin/shoulders */}
+                      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#DCE7E0] via-[#DCE7E0]/85 to-transparent pointer-events-none" />
+
+                      {/* Light Mode Resting Typography */}
+                      <div className="absolute bottom-5 left-5 right-5 z-10 pointer-events-none space-y-0.5">
+                        <h3 className="text-base sm:text-lg font-bold text-[#0B0B0B] tracking-tight leading-tight">
                           {item.name}
                         </h3>
-                        <p className="text-xs font-medium text-[#15803D] tracking-tight truncate">
+                        <p className="text-xs font-semibold text-[#15803D] tracking-tight truncate">
                           {item.role} &bull; {item.company}
                         </p>
                       </div>
