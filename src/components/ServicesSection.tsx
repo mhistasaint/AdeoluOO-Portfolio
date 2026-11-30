@@ -58,11 +58,11 @@ export default function ServicesSection() {
       className="relative py-10 sm:py-16 md:py-20 px-4 sm:px-6 md:px-12 max-w-[1440px] mx-auto border-t border-[var(--border-subtle)]"
     >
       {/* Mobile / Tablet Header (< 1024px) */}
-      <div className="lg:hidden mb-6 sm:mb-8 space-y-1.5 sm:space-y-2">
-        <h2 className="text-4xl sm:text-5xl font-black tracking-tight uppercase bg-gradient-to-r from-[var(--accent-text)] via-[var(--accent-text)]/75 to-[var(--accent-text)]/40 bg-clip-text text-transparent">
-          SERVICES
+      <div className="lg:hidden text-center flex flex-col items-center mx-auto mb-6 sm:mb-8 space-y-2 max-w-xl">
+        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white dark:text-white [html.light_&]:text-[#0B0B0B] text-center">
+          Services
         </h2>
-        <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#4B5563] leading-relaxed text-center">
           Strategic visual design, brand systems, and web experiences crafted for ambitious brands.
         </p>
       </div>
