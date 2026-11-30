@@ -64,11 +64,11 @@ export default function FaqSection() {
         className="space-y-8 sm:space-y-12"
       >
         {/* Section Header */}
-        <div className="space-y-3 sm:space-y-4 text-center flex flex-col items-center max-w-2xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)]">
+        <div className="space-y-3 sm:space-y-4 text-center flex flex-col items-center max-w-5xl w-full mx-auto">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] lg:whitespace-nowrap">
             Frequently Asked Questions
           </h2>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed lg:whitespace-nowrap">
             Direct answers to common questions regarding timelines, scope, deliverables, and booking a sprint.
           </p>
         </div>

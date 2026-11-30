@@ -160,12 +160,12 @@ export default function ContactSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6 }}
-        className="space-y-3 sm:space-y-4 mb-10 sm:mb-14 md:mb-16 text-center flex flex-col items-center mx-auto max-w-2xl"
+        className="space-y-3 sm:space-y-4 mb-10 sm:mb-14 md:mb-16 text-center flex flex-col items-center mx-auto max-w-5xl w-full"
       >
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.08]">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.08] lg:whitespace-nowrap">
           Let&apos;s Build Something Unstoppable.
         </h2>
-        <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+        <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed lg:whitespace-nowrap">
           Have an upcoming brand identity transformation, high-impact publication, or strategic creative endeavor? Transmit your project brief below.
         </p>
       </motion.div>

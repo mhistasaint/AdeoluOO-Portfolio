@@ -116,11 +116,11 @@ export default function TestimonialsSection() {
     <section id="testimonials" className="py-12 sm:py-16 md:py-24 border-t border-[var(--border-subtle)] relative overflow-hidden bg-[var(--bg-primary)] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Section Header */}
-        <div className="space-y-2 sm:space-y-3 mb-10 sm:mb-16 md:mb-20 text-center flex flex-col items-center mx-auto max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)]">
+        <div className="space-y-2 sm:space-y-3 mb-10 sm:mb-16 md:mb-20 text-center flex flex-col items-center mx-auto max-w-5xl w-full">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] lg:whitespace-nowrap">
             Client Testimonials
           </h2>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed lg:whitespace-nowrap">
             Direct feedback from founders, creative directors, and brands that built their visual presence with Adeolu.
           </p>
         </div>

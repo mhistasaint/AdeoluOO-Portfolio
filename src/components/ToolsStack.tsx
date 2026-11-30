@@ -147,11 +147,11 @@ export default function ToolsStack() {
         className="space-y-10 sm:space-y-16"
       >
         {/* Section Header */}
-        <div className="space-y-3 sm:space-y-4 text-center flex flex-col items-center mx-auto max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)]">
+        <div className="space-y-3 sm:space-y-4 text-center flex flex-col items-center mx-auto max-w-5xl w-full">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] lg:whitespace-nowrap">
             Tools &amp; Stack
           </h2>
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed lg:whitespace-nowrap">
             Proficiency across creative production tools and modern engineering environments, ensuring zero friction between creative conception and production-grade delivery.
           </p>
         </div>

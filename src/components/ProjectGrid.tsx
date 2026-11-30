@@ -113,14 +113,13 @@ export default function ProjectGrid() {
       {/* ================= Centered Section Intro & Category Filter Bar ================= */}
       <div className="flex flex-col items-center text-center mb-12 sm:mb-16 md:mb-20 space-y-4">
         {/* Centered Heading */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)]">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] lg:whitespace-nowrap">
           Featured projects
         </h2>
 
-        {/* Short 2-line Subtitle */}
-        <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-xl leading-relaxed">
-          Curated visual identities, editorial monographs, and responsive digital interfaces
-          engineered with uncompromising attention to typography and structure.
+        {/* Short Subtitle on 1 line on desktop */}
+        <p className="text-xs sm:text-sm text-[var(--text-secondary)] w-full max-w-5xl mx-auto leading-relaxed lg:whitespace-nowrap">
+          Curated visual identities, editorial monographs, and responsive digital interfaces engineered with uncompromising attention to typography and structure.
         </p>
 
         {/* Clean Category Filter Pills: single row flex-nowrap on mobile or overflow-x-auto */}
