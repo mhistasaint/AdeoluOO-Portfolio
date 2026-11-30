@@ -69,17 +69,30 @@ export default function ServicesSection() {
 
       {/* Main Container: 90°-Rotated Left Label + Cards */}
       <div className="flex flex-col lg:flex-row items-stretch gap-3 sm:gap-5 lg:gap-6 xl:gap-8">
-        {/* Desktop 90° Rotated SERVICES Display Heading (Exact 460px span from top edge to bottom edge, clean unwarped) */}
-        <div className="hidden lg:flex items-center justify-center shrink-0 w-20 xl:w-24 h-[460px] select-none">
-          <div
-            style={{
-              writingMode: 'vertical-rl',
-              transform: 'rotate(180deg)',
-            }}
-            className="font-['Bebas_Neue',sans-serif] uppercase tracking-[0.16em] text-[78px] xl:text-[84px] leading-none whitespace-nowrap text-[#22FF00]/[0.28] dark:text-[#22FF00]/[0.28] [html.light_&]:text-[#15803D]/30 select-none"
+        {/* Desktop 90° Rotated SERVICES Display Heading (Exact 460px flush SVG) */}
+        <div className="hidden lg:flex h-[460px] w-[76px] shrink-0 items-center justify-center select-none" aria-hidden="true">
+          <svg
+            viewBox="0 0 80 460"
+            className="h-full w-full overflow-visible text-[#22FF00]/25 [html.light_&]:text-[#15803D]/30"
           >
-            SERVICES
-          </div>
+            <text
+              x="40"
+              y="230"
+              textAnchor="middle"
+              dominantBaseline="central"
+              transform="rotate(-90 40 230)"
+              textLength="452"
+              lengthAdjust="spacingAndGlyphs"
+              style={{
+                fontFamily: "'Anton', 'Bebas Neue', sans-serif",
+                fontSize: "78px",
+                fontWeight: 900,
+                fill: "currentColor",
+              }}
+            >
+              SERVICES
+            </text>
+          </svg>
         </div>
 
         {/* Desktop Accordion Row (lg:flex) */}
