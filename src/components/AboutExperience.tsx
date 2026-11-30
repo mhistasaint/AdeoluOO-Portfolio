@@ -19,22 +19,19 @@ export default function AboutExperience() {
             About Adeolu<span className="text-[var(--accent-text)]">OO</span>
           </h2>
 
-          {/* Full 5-Paragraph Biography (Comfortably readable max-w-5xl) */}
+          {/* Tighter 4-Paragraph Biography (Comfortably readable max-w-5xl) */}
           <div className="w-full max-w-5xl mx-auto space-y-4 sm:space-y-5 text-sm sm:text-base lg:text-[17px] leading-relaxed text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#374151] mb-10 sm:mb-12 text-center">
             <p>
-              Adeolu Olumide Oluwole is a graphic designer, brand strategist, and creative entrepreneur with a passion for turning ideas into meaningful visual and digital experiences.
+              Adeolu Olumide Oluwole is a graphic designer, brand strategist and creative entrepreneur passionate about turning ideas into meaningful visual and digital experiences.
             </p>
             <p>
-              His work spans graphic design, brand identity, visual communication, creative direction, and website design and development. He enjoys translating ideas into compelling visuals, building distinctive brand identities, and creating designs that communicate effectively. Beyond aesthetics, he approaches design with an understanding of purpose, audience, positioning, and the objectives a creative solution is meant to achieve. He is equally interested in the technical side of bringing ideas to life, combining design thinking with web technologies to create functional, engaging and responsive digital experiences.
+              His expertise spans graphic design, brand identity, visual communication, creative direction, and website design and development. He combines creativity, strategic thinking and technical skills to build distinctive brands, communicate ideas and create functional digital experiences.
             </p>
             <p>
-              He is also the founder of Chazon Creative Agency, a creative venture focused on helping ambitious businesses build purposeful, distinctive and enduring brands. Through Chazon, he explores the intersection of creativity, strategy, business and technology, with a vision to build solutions that create lasting value.
+              He is the founder of Chazon Creative Agency, where he works towards helping ambitious businesses build purposeful and enduring brands through creative and digital solutions.
             </p>
             <p>
-              Beyond his professional pursuits, Adeolu is a believer, writer, music enthusiast, singer and songwriter. He is curious about ideas and enjoys reading, learning, and exploring subjects such as leadership, business, history, culture, technology, and personal development. He has a growing interest in human development and nation-building, particularly in contributing to a better society and creating opportunities for others. Above all, his faith in God shapes his values, perspective, and understanding of purpose.
-            </p>
-            <p>
-              He is a continuous learner, constantly developing his abilities, expanding his perspective, and exploring new possibilities. He believes in growth, purposeful work, and using whatever gifts and opportunities he has to make a meaningful contribution.
+              Beyond his professional pursuits, Adeolu is a believer, writer, singer and songwriter with interests in leadership, business, technology, history, culture and personal development. His faith in God shapes his values and sense of purpose, while his aspirations extend to human development and nation-building.
             </p>
           </div>
         </motion.div>
