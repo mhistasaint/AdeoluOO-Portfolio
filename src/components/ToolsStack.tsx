@@ -11,8 +11,10 @@ const tools: ToolItem[] = [
     name: 'CorelDraw',
     icon: () => (
       <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
-        {/* CorelDRAW iconic vector pen-nib & balloon silhouette */}
-        <path d="M12 2C7.03 2 3 6.03 3 11c0 3.73 2.29 6.93 5.56 8.28v1.89c0 .46.37.83.83.83h5.22c.46 0 .83-.37.83-.83v-1.89C18.71 17.93 21 14.73 21 11c0-4.97-4.03-9-9-9zm-1.11 18.5h2.22v-.89h-2.22v.89zm1.11-17C16.14 3.5 19.5 6.86 19.5 11c0 3.2-2.02 5.95-4.89 7.03l-.44.17v.8H9.83v-.8l-.44-.17C6.52 16.95 4.5 14.2 4.5 11c0-4.14 3.36-7.5 7.5-7.5zm0 1.5c-3.1 0-4.8 2.8-4.8 5.8 0 2.2 1.1 4.5 2.5 5.7.4-.7.9-1.6 1.4-2.8-.8-.6-1.4-1.6-1.4-2.7 0-1.8 1-3.2 2.3-3.2s2.3 1.4 2.3 3.2c0 1.1-.6 2.1-1.4 2.7.5 1.2 1 2.1 1.4 2.8 1.4-1.2 2.5-3.5 2.5-5.7 0-3-1.7-5.8-4.8-5.8z" />
+        {/* Striped Hot-Air Balloon with curved vertical panel ribs + small separate trapezoidal basket underneath */}
+        <path d="M12 2C7.3 2 3.8 5.7 3.8 10.3c0 3.2 1.6 5.8 4 7.6.7.5 1.4 1.1 1.7 1.9h5c.3-.8 1-1.4 1.7-1.9 2.4-1.8 4-4.4 4-7.6C20.2 5.7 16.7 2 12 2zm-1.1 16.4c-.6-.4-1.3-.9-1.9-1.5C7.2 15.3 6.3 13.2 6.3 10.3c0-3.3 2.1-5.8 4.6-6.4v14.5zm2.2 0V3.9c2.5.6 4.6 3.1 4.6 6.4 0 2.9-.9 5-2.7 6.6-.6.6-1.3 1.1-1.9 1.5z" />
+        {/* Trapezoidal basket underneath */}
+        <path d="M9.8 21h4.4l-.6 1.8H10.4l-.6-1.8z" />
       </svg>
     ),
   },
@@ -44,9 +46,18 @@ const tools: ToolItem[] = [
   {
     name: 'Figma',
     icon: () => (
-      <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
-        {/* Authentic 5-element geometric Figma mark */}
-        <path d="M8 2h4v4H8a2 2 0 1 1 0-4zm4 4h4a2 2 0 1 1 0 4h-4V6zm-4 4h4v4H8a2 2 0 1 1 0-4zm4 4h4a2 2 0 1 1 0 4h-4v-4zm-4 4h4v2a2 2 0 1 1-4 0v-2z" />
+      <svg className="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+        {/* Clean geometric outline/stroke version of the Figma mark */}
+        {/* Top left half-pill */}
+        <path d="M12 2.5H8.5a3 3 0 0 0 0 6H12v-6z" />
+        {/* Top right half-pill */}
+        <path d="M12 2.5h3.5a3 3 0 0 1 0 6H12v-6z" />
+        {/* Middle left half-pill */}
+        <path d="M12 8.5H8.5a3 3 0 0 0 0 6H12v-6z" />
+        {/* Middle right circle */}
+        <circle cx="15.5" cy="11.5" r="3" />
+        {/* Bottom teardrop loop */}
+        <path d="M12 14.5H8.5a3 3 0 0 0 3 3v-3z" />
       </svg>
     ),
   },
@@ -63,9 +74,8 @@ const tools: ToolItem[] = [
     name: 'Google AI Studio',
     icon: () => (
       <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
-        {/* Authentic four-point Gemini / AI Studio sparkle star with secondary small sparkle */}
-        <path d="M11.5 1.5c.2 4.6 3.9 8.3 8.5 8.5-4.6.2-8.3 3.9-8.5 8.5-.2-4.6-3.9-8.3-8.5-8.5 4.6-.2 8.3-3.9 8.5-8.5z" />
-        <path d="M19 15c.1 2.2 1.8 3.9 4 4-2.2.1-3.9 1.8-4 4-.1-2.2-1.8-3.9-4-4 2.2-.1 3.9-1.8 4-4z" />
+        {/* Google AI Studio dual-teardrop S mark: top wedge tapering right, bottom wedge tapering left */}
+        <path d="M12 2.2C8.2 2.2 4.5 4.8 4.5 9c0 3.6 2.8 5.8 7.5 7.2 3.6 1.1 5.5 2.4 5.5 4.6 0 2.2-2.1 3.4-4.8 3.4-3.5 0-5.8-1.8-6.2-4.5l-3.3.6C4 24.2 7.5 26.2 12.7 26.2c4.8 0 8.8-2.6 8.8-6.9 0-4.1-3.3-6.1-8-7.5-3.4-1-5-2.2-5-4.3 0-1.9 1.8-3.3 4.5-3.3 2.8 0 4.8 1.4 5.3 3.6l3.2-.8C20.6 3.6 17 2.2 12 2.2z" />
       </svg>
     ),
   },
@@ -73,22 +83,18 @@ const tools: ToolItem[] = [
     name: 'Antigravity',
     icon: () => (
       <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
-        {/* Sleek geometric upward delta / A vector mark */}
-        <path d="M12 2L21 19h-4.2l-4.8-9.6L7.2 19H3L12 2zm0 13.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z" />
+        {/* Smooth curved arch / organic A silhouette with rounded apex, gently flaring legs, and smooth concave arch underneath */}
+        <path d="M12 2.2c-3.1 0-5.5 3.8-6.8 9.5-.9 4-1.6 7.6-2.2 9.5-.3.8.3 1.6 1.2 1.6h3.4c.7 0 1.3-.5 1.5-1.2.6-2.4 1.4-4.8 2.9-4.8s2.3 2.4 2.9 4.8c.2.7.8 1.2 1.5 1.2h3.4c.9 0 1.5-.8 1.2-1.6-.6-1.9-1.3-5.5-2.2-9.5-1.3-5.7-3.7-9.5-6.8-9.5z" />
       </svg>
     ),
   },
   {
     name: 'Claude',
     icon: () => (
-      <svg className="w-full h-full fill-none stroke-current" viewBox="0 0 24 24">
-        {/* Anthropic Claude radial starburst / asterisk */}
-        <g strokeWidth="2.4" strokeLinecap="round">
-          <line x1="12" y1="3" x2="12" y2="21" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
-          <line x1="5.6" y1="18.4" x2="18.4" y2="5.6" />
-        </g>
+      <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
+        {/* Anthropic Claude 12-ray radial starburst in flat monochrome currentColor */}
+        <path d="M12 2.5a1.2 1.2 0 0 1 1.2 1.2v2.8a1.2 1.2 0 1 1-2.4 0V3.7A1.2 1.2 0 0 1 12 2.5zm0 13.8a1.2 1.2 0 0 1 1.2 1.2v2.8a1.2 1.2 0 1 1-2.4 0v-2.8a1.2 1.2 0 0 1 1.2-1.2zm9.5-4.3a1.2 1.2 0 0 1-1.2 1.2h-2.8a1.2 1.2 0 1 1 0-2.4h2.8a1.2 1.2 0 0 1 1.2 1.2zm-13.8 0a1.2 1.2 0 0 1-1.2 1.2H3.7a1.2 1.2 0 1 1 0-2.4h2.8a1.2 1.2 0 0 1 1.2 1.2zm11.4 6.7a1.2 1.2 0 0 1-1.7 0l-2-2a1.2 1.2 0 1 1 1.7-1.7l2 2a1.2 1.2 0 0 1 0 1.7zm-9.8-9.8a1.2 1.2 0 0 1-1.7 0l-2-2a1.2 1.2 0 0 1 1.7-1.7l2 2a1.2 1.2 0 0 1 0 1.7zm9.8-3.4a1.2 1.2 0 0 1 0 1.7l-2 2a1.2 1.2 0 1 1-1.7-1.7l2-2a1.2 1.2 0 0 1 1.7 0zm-9.8 9.8a1.2 1.2 0 0 1 0 1.7l-2 2a1.2 1.2 0 1 1-1.7-1.7l2-2a1.2 1.2 0 0 1 1.7 0z" />
+        <circle cx="12" cy="12" r="2.2" />
       </svg>
     ),
   },
