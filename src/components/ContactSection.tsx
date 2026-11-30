@@ -154,6 +154,22 @@ export default function ContactSection() {
         )}
       </AnimatePresence>
 
+      {/* Section Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.6 }}
+        className="space-y-3 sm:space-y-4 mb-10 sm:mb-14 md:mb-16 text-center flex flex-col items-center mx-auto max-w-2xl"
+      >
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.08]">
+          Let&apos;s Build Something Unstoppable.
+        </h2>
+        <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+          Have an upcoming brand identity transformation, high-impact publication, or strategic creative endeavor? Transmit your project brief below.
+        </p>
+      </motion.div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
         {/* Left Column: Context & Quick-Connect Cards */}
         <motion.div
@@ -163,15 +179,6 @@ export default function ContactSection() {
           transition={{ duration: 0.6 }}
           className="lg:col-span-5 space-y-6 sm:space-y-8"
         >
-          <div className="space-y-3 sm:space-y-4">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.08]">
-              Let&apos;s Build Something Unstoppable.
-            </h2>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-              Have an upcoming brand identity transformation, high-impact publication, or strategic creative endeavor? Transmit your project brief below.
-            </p>
-          </div>
-
           {/* Quick-Connect Cards */}
           <div className="space-y-2.5 sm:space-y-4">
             {/* Quick-Connect: Direct Email with Copy */}

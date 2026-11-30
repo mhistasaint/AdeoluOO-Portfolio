@@ -13,14 +13,14 @@ export default function AboutExperience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
-          className="space-y-6 sm:space-y-8 w-full"
+          className="space-y-6 sm:space-y-8 w-full flex flex-col items-center text-center"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.08]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[-0.04em] text-[var(--text-primary)] leading-[1.08] text-center">
             About Adeolu<span className="text-[var(--accent-text)]">OO</span>
           </h2>
 
           {/* Full 5-Paragraph Biography */}
-          <div className="w-full space-y-4 sm:space-y-5 text-sm sm:text-base lg:text-[17px] leading-relaxed text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#374151] mb-10 sm:mb-12">
+          <div className="w-full max-w-4xl mx-auto space-y-4 sm:space-y-5 text-sm sm:text-base lg:text-[17px] leading-relaxed text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#374151] mb-10 sm:mb-12 text-center">
             <p>
               Adeolu Olumide Oluwole is a graphic designer, brand strategist, and creative entrepreneur with a passion for turning ideas into meaningful visual and digital experiences.
             </p>

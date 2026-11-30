@@ -64,7 +64,7 @@ export default function FaqSection() {
         className="space-y-8 sm:space-y-12"
       >
         {/* Section Header */}
-        <div className="space-y-3 sm:space-y-4 text-center max-w-2xl mx-auto">
+        <div className="space-y-3 sm:space-y-4 text-center flex flex-col items-center max-w-2xl mx-auto">
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-[var(--text-primary)]">
             Frequently Asked Questions
           </h2>
