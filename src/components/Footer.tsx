@@ -15,7 +15,7 @@ export default function Footer() {
     <footer className="w-full bg-[var(--bg-primary)] border-t border-[var(--border-subtle)] py-10 sm:py-14 md:py-16 px-4 sm:px-6 md:px-12 transition-colors duration-300">
       <div className="max-w-[1440px] mx-auto space-y-8 sm:space-y-12">
         {/* Main Footer Row */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 sm:gap-8">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
           {/* Left: Brand Monogram + Title */}
           <div className="flex items-center gap-3">
             <a
@@ -56,7 +56,7 @@ export default function Footer() {
           </nav>
 
           {/* Right: Circular Social / Connect Buttons */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center justify-center lg:justify-end gap-3 w-full lg:w-auto">
             {/* Email */}
             <a
               href="mailto:adeolu@adeolu.design"

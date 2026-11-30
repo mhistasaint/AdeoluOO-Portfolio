@@ -127,26 +127,26 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
-          className="lg:col-span-5 flex flex-col justify-between gap-6 sm:gap-8"
+          className="lg:col-span-5 flex flex-col justify-between gap-6 sm:gap-8 items-center text-center lg:items-start lg:text-left"
         >
           {/* Top Editorial Heading & Subtitle */}
-          <div className="space-y-4">
-            <h2 className="text-4xl sm:text-5xl xl:text-[56px] font-bold tracking-tight leading-[1.08] text-left text-white dark:text-white [html.light_&]:text-[#0B0B0B]">
+          <div className="space-y-4 w-full">
+            <h2 className="text-4xl sm:text-5xl xl:text-[56px] font-bold tracking-tight leading-[1.08] text-center lg:text-left text-white dark:text-white [html.light_&]:text-[#0B0B0B]">
               Let&apos;s Build
               <br />
               Something
               <br />
               Unstoppable.
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#4B5563] text-left max-w-lg">
+            <p className="text-sm sm:text-base leading-relaxed text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#4B5563] text-center lg:text-left mx-auto lg:mx-0 max-w-lg">
               Have an upcoming brand identity transformation, high-impact publication, or strategic creative endeavor? Transmit your project brief below.
             </p>
           </div>
 
           {/* Middle & Bottom Cards Container */}
-          <div className="space-y-4">
+          <div className="space-y-4 w-full">
             {/* Middle Direct-Email CTA Card */}
-            <div className="rounded-2xl p-5 sm:p-6 border flex items-center justify-between gap-4 bg-[#121613] dark:bg-[#121613] [html.light_&]:bg-white border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] shadow-sm">
+            <div className="rounded-2xl p-5 sm:p-6 border flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between sm:text-left gap-4 bg-[#121613] dark:bg-[#121613] [html.light_&]:bg-white border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] shadow-sm">
               <p className="text-xs sm:text-sm font-medium leading-snug text-white dark:text-white [html.light_&]:text-[#0B0B0B]">
                 What you want to inquire about is not stated? Reach out to me directly
               </p>
@@ -159,7 +159,7 @@ export default function ContactSection() {
             </div>
 
             {/* Bottom Compact Status Pill Bar */}
-            <div className="rounded-2xl px-5 py-3.5 border flex items-center justify-between gap-4 text-xs bg-[#121613] dark:bg-[#121613] [html.light_&]:bg-white border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#64748B] shadow-sm">
+            <div className="rounded-2xl px-5 py-3.5 border flex items-center justify-center sm:justify-between gap-4 text-xs bg-[#121613] dark:bg-[#121613] [html.light_&]:bg-white border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#64748B] shadow-sm">
               <div className="flex items-center gap-2">
                 <Clock className="w-3.5 h-3.5 text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#15803D] shrink-0" />
                 <span className="font-medium text-white/90 dark:text-white/90 [html.light_&]:text-[#0B0B0B]">
