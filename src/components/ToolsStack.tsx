@@ -10,168 +10,84 @@ const tools: ToolItem[] = [
   {
     name: 'CorelDraw',
     icon: () => (
-      <svg className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" viewBox="0 0 36 36" fill="none">
-        <defs>
-          <radialGradient id="corel-glow" cx="40%" cy="35%" r="65%">
-            <stop offset="0%" stopColor="#38EF7D" />
-            <stop offset="60%" stopColor="#11998E" />
-            <stop offset="100%" stopColor="#0B5345" />
-          </radialGradient>
-          <linearGradient id="corel-rib" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#A8FF78" />
-            <stop offset="100%" stopColor="#78E08F" />
-          </linearGradient>
-        </defs>
-        {/* Hot-air balloon / vector pen silhouette */}
-        <path
-          d="M18 3C10.82 3 5 8.82 5 16C5 21.6 8.5 26.3 13.5 28.1V31C13.5 31.8 14.2 32.5 15 32.5H21C21.8 32.5 22.5 31.8 22.5 31V28.1C27.5 26.3 31 21.6 31 16C31 8.82 25.18 3 18 3Z"
-          fill="url(#corel-glow)"
-        />
-        {/* CorelDRAW balloon contour ribbons */}
-        <path
-          d="M18 3C14 7 12 12 12 18C12 23 13.5 26.5 15 28.5"
-          stroke="url(#corel-rib)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          opacity="0.85"
-        />
-        <path
-          d="M18 3C22 7 24 12 24 18C24 23 22.5 26.5 21 28.5"
-          stroke="url(#corel-rib)"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          opacity="0.85"
-        />
-        <path
-          d="M18 3V28.5"
-          stroke="#FFFFFF"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-          opacity="0.9"
-        />
-        {/* Basket base */}
-        <path
-          d="M15 30H21"
-          stroke="#FFFFFF"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
+      <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
+        {/* CorelDRAW iconic vector pen-nib & balloon silhouette */}
+        <path d="M12 2C7.03 2 3 6.03 3 11c0 3.73 2.29 6.93 5.56 8.28v1.89c0 .46.37.83.83.83h5.22c.46 0 .83-.37.83-.83v-1.89C18.71 17.93 21 14.73 21 11c0-4.97-4.03-9-9-9zm-1.11 18.5h2.22v-.89h-2.22v.89zm1.11-17C16.14 3.5 19.5 6.86 19.5 11c0 3.2-2.02 5.95-4.89 7.03l-.44.17v.8H9.83v-.8l-.44-.17C6.52 16.95 4.5 14.2 4.5 11c0-4.14 3.36-7.5 7.5-7.5zm0 1.5c-3.1 0-4.8 2.8-4.8 5.8 0 2.2 1.1 4.5 2.5 5.7.4-.7.9-1.6 1.4-2.8-.8-.6-1.4-1.6-1.4-2.7 0-1.8 1-3.2 2.3-3.2s2.3 1.4 2.3 3.2c0 1.1-.6 2.1-1.4 2.7.5 1.2 1 2.1 1.4 2.8 1.4-1.2 2.5-3.5 2.5-5.7 0-3-1.7-5.8-4.8-5.8z" />
       </svg>
     ),
   },
   {
     name: 'Photoshop',
     icon: () => (
-      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[#001E36] border border-[#31A8FF]/40 flex items-center justify-center font-bold text-xs sm:text-sm text-[#31A8FF] font-sans tracking-tight shrink-0 shadow-sm">
-        Ps
-      </div>
+      <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
+        {/* Clean typographic Ps monogram inside rounded-corner stroke frame */}
+        <path
+          d="M4.5 3h15c.83 0 1.5.67 1.5 1.5v15c0 .83-.67 1.5-1.5 1.5h-15c-.83 0-1.5-.67-1.5-1.5v-15C3 3.67 3.67 3 4.5 3zm14.8 16.3V4.7H4.7v14.6h14.6z"
+          fillRule="evenodd"
+        />
+        {/* P letter */}
+        <path d="M7 7.5h3.6c1.6 0 2.7.9 2.7 2.3 0 1.5-1.1 2.3-2.7 2.3H8.7v4.4H7V7.5zm1.7 3.2h1.7c.6 0 1.1-.3 1.1-.9 0-.5-.5-.9-1.1-.9H8.7v1.8z" />
+        {/* s letter */}
+        <path d="M15.4 12.2c-.9 0-1.5.4-1.5 1.1 0 1.2 2.9.8 2.9 2.9 0 1.3-1 2-2.3 2-1.3 0-2.2-.7-2.3-1.8l1.3-.2c.1.6.5 1 1.1 1 .6 0 1-.3 1-.8 0-1.2-2.9-.8-2.9-2.9 0-1.3 1-2 2.3-2 1.1 0 1.9.5 2.1 1.5l-1.3.2c-.1-.5-.5-.7-.9-.7z" />
+      </svg>
     ),
   },
   {
     name: 'Canva',
     icon: () => (
-      <svg className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" viewBox="0 0 36 36" fill="none">
-        <defs>
-          <linearGradient id="canva-grad-unified" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#00C4CC" />
-            <stop offset="100%" stopColor="#7D2AE8" />
-          </linearGradient>
-        </defs>
-        <circle cx="18" cy="18" r="16.5" fill="url(#canva-grad-unified)" />
-        <path
-          d="M23 13C21.6 11.5 18.5 11 16.2 12.8C13.2 15.1 13 20.2 15.5 23.2C17.5 25.5 21 25.4 22.8 23.4"
-          stroke="#FFFFFF"
-          strokeWidth="2.8"
-          strokeLinecap="round"
-        />
+      <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
+        {/* Authentic Canva calligraphic C loop glyph */}
+        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm3.8 13.8c-1.3 1.4-3.3 1.7-4.9.7-2.1-1.3-2.8-4-1.8-6.3.8-1.8 2.5-3 4.5-3 1.6 0 2.9.7 3.5 1.8l-1.5 1c-.4-.7-1.2-1.1-2-1.1-1.3 0-2.4.9-2.8 2.1-.6 1.7 0 3.7 1.5 4.5 1 .6 2.3.4 3.1-.4l.4 1.1v-.4z" />
       </svg>
     ),
   },
   {
     name: 'Figma',
     icon: () => (
-      <svg className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" viewBox="0 0 38 38" fill="none">
-        <path d="M19 19C19 16.2386 16.7614 14 14 14H9V19H14C16.7614 19 19 16.2386 19 19Z" fill="#F24E1E" />
-        <path d="M19 19C19 21.7614 16.7614 24 14 24H9V19H14C16.7614 19 19 21.7614 19 19Z" fill="#0ACF83" />
-        <path d="M19 14C19 11.2386 21.2386 9 24 9H29V14H24C21.2386 14 19 11.2386 19 14Z" fill="#FF7262" />
-        <path d="M19 9C19 11.7614 16.7614 14 14 14H9V9H14C16.7614 9 19 11.7614 19 9Z" fill="#F24E1E" />
-        <path d="M19 19C19 21.7614 21.2386 24 24 24C26.7614 24 29 21.7614 29 19C29 16.2386 26.7614 14 24 14C21.2386 14 19 16.2386 19 19Z" fill="#1ABCFE" />
-        <path d="M9 24C9 26.7614 11.2386 29 14 29C16.7614 29 19 26.7614 19 24V19H14C11.2386 19 9 21.2386 9 24Z" fill="#A259FF" />
+      <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
+        {/* Authentic 5-element geometric Figma mark */}
+        <path d="M8 2h4v4H8a2 2 0 1 1 0-4zm4 4h4a2 2 0 1 1 0 4h-4V6zm-4 4h4v4H8a2 2 0 1 1 0-4zm4 4h4a2 2 0 1 1 0 4h-4v-4zm-4 4h4v2a2 2 0 1 1-4 0v-2z" />
       </svg>
     ),
   },
   {
     name: 'VS Code',
     icon: () => (
-      <svg className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" viewBox="0 0 36 36" fill="none">
-        <path
-          d="M26.5 7.5L19.8 13L13 8L8.5 11.2V24.8L13 28L19.8 23L26.5 28.5L29.5 26.8V9.2L26.5 7.5Z"
-          fill="#007ACC"
-        />
-        <path d="M19.8 13L13 18L19.8 23V13Z" fill="#24A0ED" />
-        <path d="M26.5 7.5L19.8 13V23L26.5 28.5L29.5 26.8V9.2L26.5 7.5Z" fill="#0065A9" />
+      <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
+        {/* Authentic folded Visual Studio Code ribbon mark */}
+        <path d="M17.5 2.5l-6.8 5.7L6.5 4.5 3 6.8v10.4l3.5 2.3 4.2-3.7 6.8 5.7 3-1.5V4l-3-1.5zm-.5 4.7v9.6l-5-4.8 5-4.8zM5 8.7l3 2.3-3 2.3V8.7z" />
       </svg>
     ),
   },
   {
     name: 'Google AI Studio',
     icon: () => (
-      <svg className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" viewBox="0 0 36 36" fill="none">
-        <defs>
-          <linearGradient id="gemini-sparkle" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#1A73E8" />
-            <stop offset="50%" stopColor="#4285F4" />
-            <stop offset="100%" stopColor="#8AB4F8" />
-          </linearGradient>
-        </defs>
-        {/* Subtle rounded container */}
-        <rect x="2" y="2" width="32" height="32" rx="8" fill="#1A1F2C" stroke="#4285F4" strokeOpacity="0.4" strokeWidth="1" />
-        {/* Gemini 4-point sparkle mark */}
-        <path
-          d="M18 6C18 12.6274 12.6274 18 6 18C12.6274 18 18 23.3726 18 30C18 23.3726 23.3726 18 30 18C23.3726 18 18 12.6274 18 6Z"
-          fill="url(#gemini-sparkle)"
-        />
+      <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
+        {/* Authentic four-point Gemini / AI Studio sparkle star with secondary small sparkle */}
+        <path d="M11.5 1.5c.2 4.6 3.9 8.3 8.5 8.5-4.6.2-8.3 3.9-8.5 8.5-.2-4.6-3.9-8.3-8.5-8.5 4.6-.2 8.3-3.9 8.5-8.5z" />
+        <path d="M19 15c.1 2.2 1.8 3.9 4 4-2.2.1-3.9 1.8-4 4-.1-2.2-1.8-3.9-4-4 2.2-.1 3.9-1.8 4-4z" />
       </svg>
     ),
   },
   {
     name: 'Antigravity',
     icon: () => (
-      <svg className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" viewBox="0 0 36 36" fill="none">
-        <rect
-          x="2"
-          y="2"
-          width="32"
-          height="32"
-          rx="8"
-          className="fill-[#101912] [html.light_&]:fill-[#E8F5E9] stroke-[#22FF00]/40 [html.light_&]:stroke-[#15803D]/40"
-          strokeWidth="1"
-        />
-        {/* Upward Delta / A Vector Mark */}
-        <path
-          d="M18 9L27 26H22.5L18 17L13.5 26H9L18 9Z"
-          className="fill-[#22FF00] [html.light_&]:fill-[#15803D]"
-        />
-        <circle
-          cx="18"
-          cy="22.5"
-          r="1.8"
-          className="fill-white [html.light_&]:fill-white"
-        />
+      <svg className="w-full h-full fill-current" viewBox="0 0 24 24">
+        {/* Sleek geometric upward delta / A vector mark */}
+        <path d="M12 2L21 19h-4.2l-4.8-9.6L7.2 19H3L12 2zm0 13.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z" />
       </svg>
     ),
   },
   {
     name: 'Claude',
     icon: () => (
-      <svg className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" viewBox="0 0 36 36" fill="none">
-        <rect x="2" y="2" width="32" height="32" rx="8" fill="#251A17" stroke="#D97757" strokeOpacity="0.35" strokeWidth="1" />
+      <svg className="w-full h-full fill-none stroke-current" viewBox="0 0 24 24">
         {/* Anthropic Claude radial starburst / asterisk */}
-        <g stroke="#D97757" strokeWidth="2.5" strokeLinecap="round">
-          <line x1="18" y1="9" x2="18" y2="27" />
-          <line x1="9" y1="18" x2="27" y2="18" />
-          <line x1="11.5" y1="11.5" x2="24.5" y2="24.5" />
-          <line x1="11.5" y1="24.5" x2="24.5" y2="11.5" />
+        <g strokeWidth="2.4" strokeLinecap="round">
+          <line x1="12" y1="3" x2="12" y2="21" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
+          <line x1="5.6" y1="18.4" x2="18.4" y2="5.6" />
         </g>
       </svg>
     ),
@@ -180,7 +96,7 @@ const tools: ToolItem[] = [
 
 export default function ToolsStack() {
   return (
-    <section className="py-12 sm:py-16 md:py-24 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[var(--border-subtle)]">
+    <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[var(--border-subtle)]">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -198,24 +114,37 @@ export default function ToolsStack() {
           </p>
         </div>
 
-        {/* Unified Tools Container: 2x4 on mobile, balanced center wrap on desktop */}
-        <div className="p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-sm">
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-wrap lg:items-center lg:justify-center gap-4 sm:gap-6 lg:gap-8">
-            {tools.map((tool) => {
-              const Icon = tool.icon;
-              return (
-                <div
-                  key={tool.name}
-                  className="flex items-center gap-3 px-3.5 sm:px-4 py-2.5 rounded-xl bg-[#141414] dark:bg-[#141414] [html.light_&]:bg-white border border-[#262626] dark:border-[#262626] [html.light_&]:border-[#E2E8F0] shadow-sm hover:border-[var(--accent-text)] transition-colors group justify-start sm:justify-center"
-                >
+        {/* Clean, Bare Monochrome Icon Row (Single Horizontal Line on Desktop, Grid on Mobile) */}
+        <div className="flex flex-wrap lg:flex-nowrap items-center justify-center gap-7 sm:gap-10 lg:gap-12 mt-6 sm:mt-8 select-none">
+          {tools.map((tool) => {
+            const Icon = tool.icon;
+            return (
+              <div
+                key={tool.name}
+                tabIndex={0}
+                role="img"
+                aria-label={tool.name}
+                className="group relative flex items-center justify-center p-2 rounded-lg cursor-pointer focus:outline-none"
+              >
+                {/* Bare Monochrome Vector SVG Icon */}
+                <div className="w-7 h-7 sm:w-8 sm:h-8 text-white/55 dark:text-white/55 [html.light_&]:text-[#0B0B0B]/55 group-hover:text-[#22FF00] dark:group-hover:text-[#22FF00] [html.light_&]:group-hover:text-[#15803D] group-focus:text-[#22FF00] dark:group-focus:text-[#22FF00] [html.light_&]:group-focus:text-[#15803D] group-hover:scale-110 group-focus:scale-110 transition-all duration-300 flex items-center justify-center">
                   <Icon />
-                  <span className="text-xs sm:text-sm font-semibold text-white dark:text-white [html.light_&]:text-[#0B0B0B] tracking-tight group-hover:text-[var(--accent-text)] transition-colors whitespace-nowrap">
+                </div>
+
+                {/* Sleek Floating Micro-Tooltip on Hover / Focus / Tap */}
+                <div
+                  role="tooltip"
+                  className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-[#161616] dark:bg-[#161616] [html.light_&]:bg-white border border-[#2E2E2E] dark:border-[#2E2E2E] [html.light_&]:border-[#CBD5E1] shadow-lg opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus:opacity-100 group-focus:translate-y-0 group-active:opacity-100 group-active:translate-y-0 transition-all duration-200 z-30 whitespace-nowrap"
+                >
+                  <span className="text-[11px] font-medium tracking-tight text-white dark:text-white [html.light_&]:text-[#0B0B0B]">
                     {tool.name}
                   </span>
+                  {/* Subtle Tooltip Arrow */}
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-[1px] border-4 border-transparent border-t-[#2E2E2E] dark:border-t-[#2E2E2E] [html.light_&]:border-t-[#CBD5E1]" />
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
         </div>
       </motion.div>
     </section>
