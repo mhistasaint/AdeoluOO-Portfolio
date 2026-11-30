@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Layers, DollarSign, Award, Clock } from 'lucide-react';
 
@@ -60,14 +61,17 @@ const metrics: MetricItem[] = [
 ];
 
 export default function MetricsStrip() {
+  const [activeMetricIndex, setActiveMetricIndex] = useState<number>(0);
+
   return (
     <section className="py-10 sm:py-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
+      {/* ================= DESKTOP 4-COLUMN CARDS (lg:grid) ================= */}
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6 }}
-        className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
+        className="hidden lg:grid lg:grid-cols-4 gap-5"
       >
         {metrics.map((item, index) => {
           const Icon = item.icon;
@@ -79,20 +83,20 @@ export default function MetricsStrip() {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               whileHover={{ y: -4 }}
-              className="p-3 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/40 transition-all duration-300 flex flex-col justify-between min-h-[120px] sm:min-h-[160px] md:min-h-[175px] group shadow-sm hover:shadow-md"
+              className="p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-fill)]/40 transition-all duration-300 flex flex-col justify-between min-h-[175px] group shadow-sm hover:shadow-md"
             >
               {/* Top row: Label + Muted icon badge */}
-              <div className="flex items-center justify-between gap-1.5 sm:gap-2">
-                <span className="text-[9px] sm:text-[11px] font-mono font-semibold tracking-wider text-[var(--text-secondary)] uppercase line-clamp-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-mono font-semibold tracking-wider text-[var(--text-secondary)] uppercase line-clamp-1">
                   {item.label}
                 </span>
-                <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-muted)] group-hover:text-[var(--accent-text)] group-hover:border-[var(--accent-fill)]/40 transition-colors shrink-0">
-                  <Icon className="w-3 h-3 sm:w-4 sm:h-4" />
+                <div className="w-8 h-8 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-muted)] group-hover:text-[var(--accent-text)] group-hover:border-[var(--accent-fill)]/40 transition-colors shrink-0">
+                  <Icon className="w-4 h-4" />
                 </div>
               </div>
 
               {/* Big Stat Value */}
-              <div className="my-1 sm:my-3 text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-[-0.04em]">
+              <div className="my-3 text-4xl lg:text-5xl font-extrabold tracking-[-0.04em]">
                 {item.valueHighlight ? (
                   <>
                     {item.valueHighlight.prefix && (
@@ -111,10 +115,50 @@ export default function MetricsStrip() {
               </div>
 
               {/* Description */}
-              <p className="text-[10px] sm:text-xs text-[var(--text-secondary)] font-medium leading-tight sm:leading-relaxed line-clamp-2 sm:line-clamp-none">
+              <p className="text-xs text-[var(--text-secondary)] font-medium leading-relaxed">
                 {item.description}
               </p>
             </motion.div>
+          );
+        })}
+      </motion.div>
+
+      {/* ================= MOBILE & TABLET STACKED HORIZONTAL BANDS (< 1024px) ================= */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.6 }}
+        className="lg:hidden flex flex-col rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface)] divide-y divide-[var(--border-subtle)] shadow-sm"
+      >
+        {metrics.map((item, index) => {
+          const isActive = activeMetricIndex === index;
+
+          return (
+            <div
+              key={item.id}
+              onClick={() => setActiveMetricIndex(index)}
+              className={`px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 transition-all duration-300 cursor-pointer select-none ${
+                isActive
+                  ? 'bg-[#0E2414] dark:bg-[#0E2414] [html.light_&]:bg-[#E3F5E9] border-l-4 border-l-[#22FF00] dark:border-l-[#22FF00] [html.light_&]:border-l-[#15803D]'
+                  : 'bg-transparent border-l-4 border-l-transparent hover:bg-black/5 dark:hover:bg-white/5'
+              }`}
+            >
+              {/* Left Side: Label & Standout Green Figure */}
+              <div className="flex flex-col items-start gap-0.5 min-w-0">
+                <span className="text-[9px] sm:text-[10px] font-mono font-bold tracking-wider text-[var(--text-secondary)] uppercase truncate">
+                  {item.label}
+                </span>
+                <span className="text-2xl sm:text-3xl font-black tracking-tight text-[#22FF00] dark:text-[#22FF00] [html.light_&]:text-[#15803D] leading-none">
+                  {item.value}
+                </span>
+              </div>
+
+              {/* Right Side: Concise 1-2 line supporting description */}
+              <p className="text-[11px] sm:text-xs leading-snug text-right text-[var(--text-secondary)] max-w-[165px] sm:max-w-[220px]">
+                {item.description}
+              </p>
+            </div>
           );
         })}
       </motion.div>
