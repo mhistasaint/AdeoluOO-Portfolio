@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Layers, DollarSign, Award, Clock } from 'lucide-react';
 
@@ -61,8 +60,6 @@ const metrics: MetricItem[] = [
 ];
 
 export default function MetricsStrip() {
-  const [activeMetricIndex, setActiveMetricIndex] = useState<number>(0);
-
   return (
     <section className="py-10 sm:py-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto">
       {/* ================= DESKTOP 4-COLUMN CARDS (lg:grid) ================= */}
@@ -129,19 +126,20 @@ export default function MetricsStrip() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6 }}
-        className="lg:hidden flex flex-col rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-surface)] divide-y divide-[var(--border-subtle)] shadow-sm"
+        className="lg:hidden flex flex-col rounded-2xl overflow-hidden border border-[#22FF00]/20 dark:border-[#22FF00]/20 [html.light_&]:border-[#15803D]/20 divide-y divide-[#22FF00]/15 dark:divide-[#22FF00]/15 [html.light_&]:divide-[#15803D]/15 shadow-sm"
       >
         {metrics.map((item, index) => {
-          const isActive = activeMetricIndex === index;
+          // Row 1 (0) & Row 3 (2): bg-[#121814] in dark, bg-[#FFFFFF] in light
+          // Row 2 (1) & Row 4 (3): bg-[#17211A] in dark, bg-[#F1F8F3] in light
+          const isEvenRow = index % 2 === 0;
 
           return (
             <div
               key={item.id}
-              onClick={() => setActiveMetricIndex(index)}
-              className={`px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 transition-all duration-300 cursor-pointer select-none ${
-                isActive
-                  ? 'bg-[#0E2414] dark:bg-[#0E2414] [html.light_&]:bg-[#E3F5E9] border-l-4 border-l-[#22FF00] dark:border-l-[#22FF00] [html.light_&]:border-l-[#15803D]'
-                  : 'bg-transparent border-l-4 border-l-transparent hover:bg-black/5 dark:hover:bg-white/5'
+              className={`px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 sm:gap-4 select-none ${
+                isEvenRow
+                  ? 'bg-[#121814] dark:bg-[#121814] [html.light_&]:bg-[#FFFFFF]'
+                  : 'bg-[#17211A] dark:bg-[#17211A] [html.light_&]:bg-[#F1F8F3]'
               }`}
             >
               {/* Left Side: Label & Standout Green Figure */}
