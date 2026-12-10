@@ -17,10 +17,10 @@ export default function Footer() {
         {/* Main Footer Row */}
         <div className="flex flex-col items-center text-center lg:flex-row lg:items-center lg:justify-between lg:text-left gap-6 sm:gap-8">
           {/* Left: Brand Monogram + Title */}
-          <div className="flex items-center justify-center lg:justify-start">
+          <div className="flex items-center justify-center mx-auto lg:mx-0 lg:justify-start">
             <a
               href="#home"
-              className="flex items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] rounded-full"
+              className="inline-flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] rounded-full"
               aria-label="Adeolu OO - Back to top"
             >
               <img
@@ -28,7 +28,7 @@ export default function Footer() {
                 alt="ao monogram"
                 className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
               />
-              <div className="space-y-0.5 text-center lg:text-left">
+              <div className="flex flex-col items-start text-left space-y-0.5">
                 <span className="block text-base sm:text-lg font-bold tracking-[-0.03em] text-[var(--text-primary)]">
                   Adeolu OO
                 </span>
