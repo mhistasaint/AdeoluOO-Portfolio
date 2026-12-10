@@ -20,19 +20,19 @@ export default function Footer() {
           <div className="flex items-center justify-center mx-auto lg:mx-0 lg:justify-start">
             <a
               href="#home"
-              className="inline-flex items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] rounded-full"
+              className="flex flex-col items-center text-center lg:flex-row lg:items-center lg:text-left gap-2.5 lg:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] rounded-full"
               aria-label="Adeolu OO - Back to top"
             >
               <img
                 src="/images/logo-mark.svg?v=2"
                 alt="ao monogram"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
+                className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0 mx-auto lg:mx-0"
               />
-              <div className="flex flex-col items-start text-left space-y-0.5">
-                <span className="block text-base sm:text-lg font-bold tracking-[-0.03em] text-[var(--text-primary)]">
+              <div className="flex flex-col items-center text-center lg:items-start lg:text-left space-y-0.5">
+                <span className="block text-base sm:text-lg font-bold tracking-[-0.03em] text-[var(--text-primary)] text-center lg:text-left">
                   Adeolu OO
                 </span>
-                <span className="block text-[11px] sm:text-xs font-medium text-[var(--text-secondary)] tracking-tight">
+                <span className="block text-[11px] sm:text-xs font-medium text-[var(--text-secondary)] tracking-tight text-center lg:text-left">
                   Creative Strategist &amp; Visual Designer
                 </span>
               </div>
