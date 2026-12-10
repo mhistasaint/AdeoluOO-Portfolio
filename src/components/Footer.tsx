@@ -15,12 +15,12 @@ export default function Footer() {
     <footer className="w-full bg-[var(--bg-primary)] border-t border-[var(--border-subtle)] py-10 sm:py-14 md:py-16 px-4 sm:px-6 md:px-12 transition-colors duration-300">
       <div className="max-w-[1440px] mx-auto space-y-8 sm:space-y-12">
         {/* Main Footer Row */}
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8">
+        <div className="flex flex-col items-center text-center lg:flex-row lg:items-center lg:justify-between lg:text-left gap-6 sm:gap-8">
           {/* Left: Brand Monogram + Title */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center justify-center lg:justify-start">
             <a
               href="#home"
-              className="flex items-center gap-3 sm:gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] rounded-full"
+              className="flex items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-fill)] rounded-full"
               aria-label="Adeolu OO - Back to top"
             >
               <img
@@ -28,7 +28,7 @@ export default function Footer() {
                 alt="ao monogram"
                 className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
               />
-              <div className="space-y-0.5">
+              <div className="space-y-0.5 text-center lg:text-left">
                 <span className="block text-base sm:text-lg font-bold tracking-[-0.03em] text-[var(--text-primary)]">
                   Adeolu OO
                 </span>
@@ -42,7 +42,7 @@ export default function Footer() {
           {/* Center: Clean Nav Links */}
           <nav
             aria-label="Footer Navigation"
-            className="flex flex-wrap items-center gap-4 sm:gap-6 md:gap-8"
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-5 sm:gap-6 md:gap-8"
           >
             {navLinks.map((link) => (
               <a
@@ -128,12 +128,12 @@ export default function Footer() {
         <div className="h-[1px] w-full bg-[var(--border-subtle)]" />
 
         {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-[11px] sm:text-xs font-medium">
-          <p className="text-[var(--text-secondary)] tracking-tight text-center sm:text-left">
+        <div className="flex flex-col items-center justify-center text-center gap-1.5 text-[11px] sm:text-xs font-medium">
+          <p className="text-[var(--text-secondary)] tracking-tight text-center">
             &copy; {currentYear} Adeolu Olumide Oluwole. All rights reserved.
           </p>
 
-          <p className="font-bold tracking-tight text-center sm:text-right">
+          <p className="font-bold tracking-tight text-center">
             <span className="text-[var(--text-primary)]">God. </span>
             <span className="text-[var(--accent-text)]">Graphics. </span>
             <span className="text-[var(--text-primary)]">Growth.</span>
