@@ -170,7 +170,7 @@ export const brandData: BrandData = {
     description:
       "I help brands that want to be seen build a presence that's impossible to ignore: clean, intentional, and globally premium. No fluff. No noise. Just visuals that speak louder than words and also convert.",
     logoMark: '/images/logo-mark.svg',
-    heroPortrait: '/images/hero-portrait.png',
+    heroPortrait: '/images/hero-portrait.webp',
   },
   tokens: brandTokens,
   navigation: [

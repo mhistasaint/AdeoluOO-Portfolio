@@ -212,6 +212,7 @@ export default function TestimonialsSection() {
                           alt={item.name}
                           className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 opacity-90 pointer-events-none"
                           loading="lazy"
+                          decoding="async"
                         />
 
                         {/* Smooth dark bottom vignette */}
@@ -236,6 +237,7 @@ export default function TestimonialsSection() {
                           alt={item.name}
                           className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
                           loading="lazy"
+                          decoding="async"
                         />
 
                         {/* Short, localized bottom-only fade that stays strictly below chin/shoulders */}

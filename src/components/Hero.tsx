@@ -77,7 +77,7 @@ export default function Hero() {
           {portraitMissing && (
             <div className="absolute inset-x-0 top-1/3 flex justify-center">
               <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 px-3 py-1 font-mono text-[11px] text-[var(--text-muted)]">
-                Drop your cut-out at /public/images/hero-portrait.png
+                Drop your cut-out at /public/images/hero-portrait.webp
               </span>
             </div>
           )}
