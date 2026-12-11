@@ -6,7 +6,6 @@ interface ServiceItem {
   id: string;
   title: string;
   description: string;
-  deliverables: string[];
   illustration: string;
 }
 
@@ -16,7 +15,6 @@ const services: ServiceItem[] = [
     title: 'Graphic Design',
     description:
       'Custom editorial layouts, campaign visuals, print collateral, and high-converting marketing assets crafted with mathematical precision.',
-    deliverables: ['Print & Editorial', 'Campaign Visuals', 'Social Systems'],
     illustration: '/images/service-graphic.svg',
   },
   {
@@ -24,7 +22,6 @@ const services: ServiceItem[] = [
     title: 'Logo Design',
     description:
       'Distinct, timeless brand marks, monograms, and geometric identity systems built for instant recognition across digital and physical mediums.',
-    deliverables: ['Brand Marks', 'Monograms', 'Vector Grids'],
     illustration: '/images/service-logo.svg',
   },
   {
@@ -32,7 +29,6 @@ const services: ServiceItem[] = [
     title: 'Website Design',
     description:
       'Intentional, conversion-focused web interfaces and interactive digital experiences engineered to elevate brand authority.',
-    deliverables: ['UI/UX Systems', 'Responsive Web', 'Interactive Prototypes'],
     illustration: '/images/service-web.svg',
   },
   {
@@ -40,7 +36,6 @@ const services: ServiceItem[] = [
     title: 'Branding',
     description:
       'End-to-end visual identity architecture, typography systems, color strategy, and brand guidelines that position ambitious businesses globally.',
-    deliverables: ['Visual Identity', 'Brand Strategy', 'Style Guidelines'],
     illustration: '/images/service-branding.svg',
   },
 ];
@@ -215,10 +210,10 @@ export default function ServicesSection() {
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.98 }}
                       transition={{ duration: 0.35, delay: 0.08 }}
-                      className="relative z-10 w-full h-full p-6 flex flex-col justify-between"
+                      className="relative z-10 w-full h-full p-6 lg:p-7 flex flex-col justify-between"
                     >
                       {/* Framed Visual Preview Window (flex-1 to fill space down to text) */}
-                      <div className="relative flex-1 min-h-0 w-full mb-4 rounded-xl overflow-hidden border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35 bg-[var(--bg-primary)] shadow-inner group">
+                      <div className="relative flex-1 min-h-0 w-full mb-5 rounded-xl overflow-hidden border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35 bg-[var(--bg-primary)] shadow-inner group">
                         <img
                           src={service.illustration}
                           alt={service.title}
@@ -230,28 +225,14 @@ export default function ServicesSection() {
                         </div>
                       </div>
 
-                      {/* Content Row: Title, Description & Tags */}
-                      <div className="space-y-3 shrink-0">
-                        <div>
-                          <h3 className="text-xl xl:text-2xl font-bold tracking-[-0.03em] text-white dark:text-white [html.light_&]:text-[#0B0B0B]">
-                            {service.title}
-                          </h3>
-                          <p className="mt-1 text-xs xl:text-sm text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#374151] leading-relaxed line-clamp-2">
-                            {service.description}
-                          </p>
-                        </div>
-
-                        {/* Deliverable Tag Pills */}
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {service.deliverables.map((pill) => (
-                            <span
-                              key={pill}
-                              className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/20 dark:bg-black/35 [html.light_&]:bg-[#15803D]/10 border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35 text-[#D4D4D4] dark:text-[#D4D4D4] [html.light_&]:text-[#15803D] hover:border-[#22FF00] dark:hover:border-[#22FF00] [html.light_&]:hover:border-[#15803D] transition-colors"
-                            >
-                              {pill}
-                            </span>
-                          ))}
-                        </div>
+                      {/* Content Row: Title & Description anchored at bottom-left */}
+                      <div className="flex flex-col gap-2 shrink-0 text-left">
+                        <h3 className="text-xl xl:text-2xl font-bold tracking-[-0.03em] text-white dark:text-white [html.light_&]:text-[#0B0B0B]">
+                          {service.title}
+                        </h3>
+                        <p className="text-xs xl:text-sm text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#374151] leading-relaxed">
+                          {service.description}
+                        </p>
                       </div>
                     </motion.div>
                   )}
@@ -312,14 +293,26 @@ export default function ServicesSection() {
                       )}
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-bold tracking-tight text-white dark:text-white [html.light_&]:text-white truncate">
+                    <h3
+                      className={`text-base sm:text-lg font-bold tracking-tight truncate ${
+                        isExpanded
+                          ? 'text-white dark:text-white [html.light_&]:text-[#0B0B0B]'
+                          : 'text-white'
+                      }`}
+                    >
                       {service.title}
                     </h3>
                   </div>
 
                   {/* Right side: Arrow Badge */}
                   <div className="flex items-center gap-2">
-                    <div className="flex items-center justify-center w-7 h-7 rounded-full bg-black/35 border border-[#22FF00]/40 text-[#22FF00] [html.light_&]:border-white/50 [html.light_&]:text-white shrink-0">
+                    <div
+                      className={`flex items-center justify-center w-7 h-7 rounded-full border shrink-0 ${
+                        isExpanded
+                          ? 'bg-black/35 border-[#22FF00]/40 text-[#22FF00] [html.light_&]:bg-[#15803D]/10 [html.light_&]:border-[#15803D]/40 [html.light_&]:text-[#15803D]'
+                          : 'bg-black/35 border-[#22FF00]/40 text-[#22FF00] [html.light_&]:border-white/50 [html.light_&]:text-white'
+                      }`}
+                    >
                       <ArrowUpRight className={`w-3.5 h-3.5 transition-transform duration-300 ${isExpanded ? 'rotate-90' : ''}`} />
                     </div>
                   </div>
@@ -333,10 +326,10 @@ export default function ServicesSection() {
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="px-3.5 pb-4 sm:px-5 sm:pb-5 space-y-3 border-t border-[#22FF00]/25 dark:border-[#22FF00]/25 [html.light_&]:border-[#15803D]/25 pt-3"
+                      className="p-5 sm:p-6 flex flex-col gap-4 sm:gap-5 border-t border-[#22FF00]/25 dark:border-[#22FF00]/25 [html.light_&]:border-[#15803D]/25"
                     >
                       {/* Visual Preview */}
-                      <div className="w-full h-36 sm:h-48 rounded-xl overflow-hidden border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35 bg-[var(--bg-primary)]">
+                      <div className="w-full h-44 sm:h-56 rounded-xl overflow-hidden border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35 bg-[var(--bg-primary)]">
                         <img
                           src={service.illustration}
                           alt={service.title}
@@ -344,19 +337,13 @@ export default function ServicesSection() {
                         />
                       </div>
 
-                      <p className="text-xs sm:text-sm text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#374151] leading-relaxed">
-                        {service.description}
-                      </p>
-
-                      <div className="flex flex-wrap gap-1.5 pt-0.5">
-                        {service.deliverables.map((pill) => (
-                          <span
-                            key={pill}
-                            className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-black/20 dark:bg-black/35 [html.light_&]:bg-[#15803D]/10 border border-[#22FF00]/30 dark:border-[#22FF00]/30 [html.light_&]:border-[#15803D]/35 text-[#D4D4D4] dark:text-[#D4D4D4] [html.light_&]:text-[#15803D]"
-                          >
-                            {pill}
-                          </span>
-                        ))}
+                      <div className="flex flex-col gap-2 text-left">
+                        <h4 className="text-lg sm:text-xl font-bold tracking-[-0.02em] text-white dark:text-white [html.light_&]:text-[#0B0B0B]">
+                          {service.title}
+                        </h4>
+                        <p className="text-sm text-[#A3A3A3] dark:text-[#A3A3A3] [html.light_&]:text-[#374151] leading-relaxed">
+                          {service.description}
+                        </p>
                       </div>
                     </motion.div>
                   )}
